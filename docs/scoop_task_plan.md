@@ -3,9 +3,13 @@
 **Branch:** `dec2branch` · **Scene:** `trossen_arm_mujoco/assets/wxai/scene_wxai_paper.xml`
 **Arm:** `wxai_compliant.xml` (6 position-actuated joints + 1 position-actuated gripper)
 
-**Task.** Slide the compliant finger under an edge of the 10 cm × 10 cm, 80 gsm sheet lying at
-x ∈ [0.25, 0.35], y ∈ [−0.05, 0.05] on the table (z = 0). Close the gripper on the sheet, then lift it
-0.5 m off the table.
+**Task.** The 10 cm × 10 cm, 80 gsm sheet lies at x ∈ [0.25, 0.35], y ∈ [−0.05, 0.05] on the table
+(z = 0). Scoop its **right edge** (y = −0.05: the robot's right, looking from the base along +x) with
+the gripper ideally **perpendicular to the table**, fingers pointing down, and the **gripper's centre
+on the edge**. The opening is capped at **30 mm**, so the **left finger** rests on the paper about
+15 mm in from the edge and the **right (compliant) finger** rests on the table about 15 mm outside
+it. Closing the gripper slides the compliant finger under the edge and pinches the sheet against
+the left finger. Then lift the sheet 0.5 m off the table.
 
 All figures and numbers below come from
 [`task_space_analysis.py`](../trossen_arm_mujoco/scripts/task_space_analysis.py). Rerun it to
@@ -18,6 +22,11 @@ MUJOCO_GL=egl .venv/bin/python trossen_arm_mujoco/scripts/task_space_analysis.py
 Raw numbers are in [`figures/summary.json`](figures/summary.json).
 
 ![Scoop and lift poses found by the IK + validity pipeline](figures/scene_poses.png)
+
+*Left: the side-pinch pose at the middle of the right edge. Middle: close-up from the far side of
+the table, so the right edge is on the left of the image. The compliant finger is on the table
+outside the edge and the left finger is on the paper. Right: the lift pose, 0.5 m up with the
+gripper level.*
 
 ---
 
@@ -35,7 +44,7 @@ $$\mathcal{C} = \underbrace{[q_0,\dots,q_5]}_{\text{arm}} \times \underbrace{g}_
 | q3 wrist pitch | −y | ±90° | 100 / 5 / 7 N·m |
 | q4 wrist yaw | −z | ±90° | 50 / 5 / 7 N·m |
 | q5 wrist roll | x | ±180° | 50 / 5 / 7 N·m |
-| g gripper | slide | 0 … 44 mm per carriage (mirrored) | 1000 / 50 / 400 N |
+| g gripper | slide | joint 0 … 44 mm per carriage (mirrored); **actuator capped at 15.6 mm** = 30 mm between the finger inner faces | 1000 / 50 / 400 N |
 | θ_f compliant distal finger | hinge | 0 … 80°, **unactuated** (k = 0.0036 N·m/rad) | — |
 
 The controllable space is the 7 actuated position setpoints. θ_f is a passive state that the
@@ -47,9 +56,9 @@ near-singular configurations (§2).
 
 *(a) Each joint's range, shaded by the fraction of uniform samples that are valid at that value.
 q4 near ±90° is almost never valid: that is the wrist singularity, where the q5 axis lines up with
-the q3 axis. (b) A 2-D slice through q1–q2 with the wrist held at a scoop-like setting. Folding the
-shoulder down with the elbow closed drives the arm into the table. The diagonal band is a
-singular configuration. (c) The smallest singular value of the scaled Jacobian. Of 60 000 uniform
+the q3 axis. (b) A 2-D slice through q1–q2 with the wrist held at the scoop pose's setting
+(q3 = −0.89, q4 = q5 = 0). A nearly closed elbow (q2 ≲ 0.2 rad) self-collides, and folding the
+shoulder far forward puts links on the table. The diagonal band is a singular configuration. (c) The smallest singular value of the scaled Jacobian. Of 60 000 uniform
 samples, 58.5 % are valid, 7.3 % self-collide, 17.2 % put a non-finger link on the table, and
 17.0 % are near-singular.*
 
@@ -71,44 +80,58 @@ workspace. Points below z = 0 lie behind the table's back edge, where no table i
 The task is not specified as an arbitrary SE(3) pose. It is specified by a small set of
 **task coordinates** that map onto an EE pose and a gripper setpoint:
 
-| Symbol | Meaning | Range explored |
-|---|---|---|
-| s | Contact point on the sheet's perimeter (which edge, and where along it) | 4 edges × 9 points |
-| ψ | Approach yaw in the table plane (nominally the edge's inward normal) | edge normal |
-| α | Attack angle: the gripper's pointing axis pitched down from horizontal | 0 … 60° |
-| φ | Roll of the finger-opening axis (90° = vertical, with the compliant finger underneath) | 30 … 90° |
-| h | Lower-fingertip clearance above the table | 3 mm in the figures |
-| d | Insertion depth under the sheet | phase-dependent |
-| g | Gripper aperture | open → closed |
-| Δz | Lift height of the grasped sheet | 0 → 0.5 m |
+| Symbol | Meaning | Nominal | Range explored |
+|---|---|---|---|
+| x_e | Contact point along the right edge (y = −0.05) | 0.30 (middle) | 0.15 … 0.45 m |
+| h | Fingertip clearance above the table | 3 mm | — |
+| pitch | Tilt about world y. 90° = pointing straight down; lower = fingertips away from the base | 90° | 45 … 135° |
+| β | Lean about the edge (world x). Positive = fingertips angled in under the paper | 0° | −45 … 45° |
+| ψ | Yaw of the finger-opening axis away from the edge normal | 0° | — |
+| g | Gripper opening between the finger inner faces, centred on `ee_site` | 30 mm (cap) → closed | — |
+| Δz, pitch(z) | Lift height and the gripper pitch along the way | 0 → 0.5 m, 90° → 0° | map in (d) |
 
-The EE target is `R = Rz(ψ)·Ry(α)·Rx(φ)`, with position chosen so that the lower fingertip sits
-at the edge point s at height h. The task runs in four phases: **approach** to a pre-scoop pose
-above the edge, **scoop** (slide in by d while keeping the fingertip in light contact with the
-table), **grasp** (close g), and **lift** (Δz = 0.5 m, re-orienting on the way up).
+The EE target is `R = Rz(ψ)·Rx(β)·Ry(pitch)`, with `ee_site` at (x_e, −0.05, h). `ee_site` sits
+midway between the fingertips (within 0.6 mm), so this puts the gripper's centre on the edge. With
+pitch = 90°, the fingers point down and the opening axis lies along world +y. That puts the
+compliant (right) finger 15 mm outside the edge on the table and the left finger 15 mm inside it
+on the paper.
+
+The task runs in four phases:
+1. **Approach** to a pre-pinch pose a few centimetres above the edge.
+2. **Descend** until both fingertips touch: the left finger on the paper, the right finger on the
+   table.
+3. **Close** g while keeping light downward force. The compliant finger slides along the table,
+   its distal hinge deflects, and it slips under the edge, pinching the sheet against the left
+   finger.
+4. **Lift** 0.5 m, rotating the gripper toward level on the way up.
 
 ![Task space](figures/task_space.png)
 
-*(a) The task coordinates in the approach plane. (b) Feasibility of the scoop pose (IK converged
-**and** the solution is valid) for a radial approach, by fingertip x and attack angle. (c) For each
-point on the perimeter, the smallest valid α for an edge-normal approach. (d) Roll against attack
-angle at the near edge.*
+*(a) The task coordinates, looking from the base. (b) Feasibility of the pinch pose (IK converged
+**and** the solution is valid) along the right edge, by lean β, with pitch at 90°. (c) Tilt tolerance
+around perpendicular (the star) at the middle of the edge. (d) Valid gripper pitches by height
+above the grasp, with a linear pitch schedule that the IK tracked continuously from the grasp to
+0.5 m. The two isolated valid cells near 75° are a different arm configuration that the continuous
+lift can't reach.*
 
-**What the analysis shows. These are design constraints, not tuning choices:**
+**What the analysis shows:**
 
-1. **Attack angle α ≳ 30° is needed with the fingers stacked vertically.** At shallower angles,
-   `link_6`'s collision box hits the table. That box is the gripper housing, which extends ±9.4 cm
-   along the finger-opening axis. Changing the roll φ does not open up shallower angles in any
-   useful way. This box may be more conservative than the real housing, so check it against the
-   CAD before treating 30° as a hard limit. It decides how flat the scoop can be.
-2. **The lift requires re-orientation.** At z ≈ 0.54 m above the sheet, only level or pitched-up
-   gripper poses (α ≤ 0) are valid. Pitched-down poses fail IK. The lift phase therefore has to
-   rotate α from about 35° to about 0°, with the sheet hanging from the pinch.
-3. **Not every edge can be scooped.** The near edge (x = 0.25) and both side edges are feasible at
-   α = 30–45°. The far edge (x = 0.35), approached back toward the base, has no valid solution up
-   to α = 60° at roll 90° (28/36 perimeter points are feasible). Domain randomization of the sheet's
-   pose should keep at least one scoopable edge facing the arm, or the policy has to rotate or slide
-   the sheet first.
+1. **The perpendicular pinch is feasible along the whole right edge.** Every contact point from
+   x = 0.15 to 0.45 m is valid at pitch 90°, β = 0, which covers the paper's span with margin.
+   That leaves room to randomize the sheet's position along x.
+2. **There is a wide tolerance around perpendicular.** At the middle of the edge, pitch is valid
+   from 45° to 120° and lean from −37.5° to +37.5°. Past about ±40°, the outer finger carriage or
+   wrist reaches the table. Tilting in both directions at once shrinks the region, as figure (c)
+   shows. "Ideally perpendicular" can therefore be a soft target, such as a reward term or
+   controller setpoint, rather than a hard constraint.
+3. **The lift requires re-orientation.** Pointing straight down, the gripper only stays valid up to
+   about 0.15 m above the grasp. The higher it goes, the closer to level it must be: about 45° at
+   0.4 m and 15° or less at 0.5 m. A linear schedule, 90° at the grasp to 0° at 0.5 m, is valid at
+   every step when the IK tracks it continuously from the grasp. The lift phase should therefore
+   rotate the pinch line while climbing, with the sheet hanging from the pinch.
+4. **The gripper housing is no longer a constraint.** In the previous near-edge task, `link_6`'s
+   ±9.4 cm collision box forced an attack angle of at least 30°. With the fingers pointing down,
+   that box sits well above the table.
 
 ---
 
@@ -132,7 +155,7 @@ in joint space (or slerp + lerp in SE(3) followed by IK) and run the same checks
 ### 2.2 Pipeline
 
 ```
- task coords (s, ψ, α, φ, h, d, g, Δz)   ──► target EE pose(s)
+ task coords (x_e, h, pitch, β, ψ, g, Δz)    ──► target EE pose(s)
                     │
                     ▼
  multi-start damped-least-squares IK (seeds: library nearest neighbours, then random)
@@ -151,8 +174,8 @@ in joint space (or slerp + lerp in SE(3) followed by IK) and run the same checks
 ```
 
 Record the rejection reason for every failed sample. Those labels are what make
-figures (b)–(d) in §1.3 possible, and they show which constraint to relax, for example the
-housing collision box.
+figures (b)–(d) in §1.3 possible, and they show which constraint to relax. In (b) and (c), for
+example, it is the wrist hitting the table when the gripper leans outward.
 
 ### 2.3 Strategies the solver can pull from
 
@@ -162,14 +185,14 @@ housing collision box.
    cheap, so they give broad coverage. Use them for **diverse episode resets** and for seeding IK.
    The weakness is that they rarely land on the exact scoop orientation.
 2. **Task-parameterized sampling + IK.** Sample the task coordinates from the feasible ranges
-   found above: α ∈ [30°, 60°], φ near 90°, near and side edges, h ∈ [0, 5] mm, d ∈ [0, 3] cm.
-   For the lift, sample Δz ∈ [0, 0.5] m with α ≤ 0 at the top. Convert to an EE pose, solve
-   multi-start IK, then validate. This produces exactly the poses the task needs: pre-scoop,
-   scoop-contact, grasp, and lift **waypoints**, plus **goal poses** for goal-conditioned PPO.
-   It is also where the curriculum lives. Start with a large α and a pre-lifted edge, then anneal
-   toward a small α and a flat sheet.
+   found above: x_e along the right edge, pitch around 90° (e.g. ±15°), β ∈ [−15°, 30°],
+   a small offset of the centre from the edge (±3 mm), h ∈ [0, 5] mm, and g ≤ 30 mm. For the lift, sample Δz ∈ [0, 0.5] m with the pitch inside the
+   valid band of figure (d). Convert to an EE pose, solve multi-start IK, then validate. This
+   produces exactly the poses the task needs: pre-pinch, contact, grasp, and lift **waypoints**,
+   plus **goal poses** for goal-conditioned PPO. It is also where the curriculum lives. Start with
+   the edge pre-lifted (or the compliant finger already under it), then move toward a flat sheet.
 3. **Precomputed reachability map + experience archive.** Voxelize the region above the table
-   (1 cm cells) and, for each cell, store the orientation bins (ψ, α, φ) that have a valid solution,
+   (1 cm cells) and, for each cell, store the orientation bins (pitch, β, ψ) that have a valid solution,
    along with the q's from strategies 1–2. Lookups are then O(1) feasibility queries with warm
    starts for IK, which matters inside a training loop. Add the poses visited in **successful**
    rollouts to the archive. Perturbing and re-validating them gives "start from a state that worked"
@@ -204,9 +227,9 @@ third options.
 | ID | Controller | Output | Why it might matter for the scoop |
 |---|---|---|---|
 | C0 | **None.** The policy commands joint positions or Δq directly. | q_cmd | The baseline: is an outer loop worth having at all? |
-| C1 | **Cartesian DLS differential IK.** This is the existing `src/controller.py`. | q_cmd = q + K·J⁺·e_x | Turns actions into the task frame (Δx, Δα), so the attack angle and clearance are directly controllable. |
-| C2 | **Cartesian admittance** (M·ẍ_c + D·ẋ_c + K·(x_c − x_ref) = F_ext) followed by C1 | q_cmd | The fingertip yields when it presses on the table instead of jamming or digging in. |
-| C3 | **Hybrid force/position via admittance.** Regulate the force F_n* (about 0.5–2 N) along the table normal, and control position along the other axes. | q_cmd | The core scoop behaviour: keep the finger pressed lightly on the table while sliding under the edge. |
+| C1 | **Cartesian DLS differential IK.** This is the existing `src/controller.py`. | q_cmd = q + K·J⁺·e_x | Turns actions into the task frame (Δx, Δpitch, Δβ), so the tilt and fingertip clearance are directly controllable. |
+| C2 | **Cartesian admittance** (M·ẍ_c + D·ẋ_c + K·(x_c − x_ref) = F_ext) followed by C1 | q_cmd | The fingertips yield when they press on the table and the paper instead of jamming or digging in. |
+| C3 | **Hybrid force/position via admittance.** Regulate the force F_n* (about 0.5–2 N) along the table normal, and control position along the other axes. | q_cmd | The core scoop behaviour: keep both fingertips pressed lightly down while the gripper closes, so the compliant finger stays on the table and slides under the edge instead of riding over it. |
 | C4 | **Setpoint-offset force control.** q_cmd = q_ref + Kp⁻¹·Jᵀ·F_des. | q_cmd | The cheapest way to get a desired contact force out of a position servo. It depends on knowing kp, so calibrate it on hardware. |
 | C5 | **Task-state feedback on the sheet.** For example, PI on the measured edge-lift height or on insertion depth d, using paper vertex positions in sim or a camera on hardware. | Δx_ref fed to C1–C3 | Closes the loop on what actually matters: whether the finger is under the sheet. |
 
@@ -244,8 +267,7 @@ unknown.
   normal force above a cap, joint-limit and σ_min margins, and action rate. Alternatively, sparse
   reward with demos from I0.
 - **Initial-state distribution and curriculum:** the sheet's pose and yaw (keeping a scoopable
-  edge, see §1.3), resets drawn from the pose library (§2.3), a pre-lifted edge early in training,
-  and annealed α.
+  edge, see §1.3), resets drawn from the pose library (§2.3), and a pre-lifted edge early in training.
 - **Domain randomization:**
   - Paper: friction, bending stiffness (`young`, `thickness`), mass.
   - Table: friction.
@@ -301,9 +323,10 @@ and log all seeds, scene parameters, and git SHAs per run.
 
 ## 4. Open items
 
-- Check `link_6`'s gripper-housing collision box (±9.4 cm along the opening axis) against the CAD.
-  It is what sets α ≳ 30°.
-- Tune the compliant finger's hinge stiffness before Stage 1. It changes how the finger slides
-  under the sheet.
+- The 30 mm cap lives in the gripper actuator's `ctrlrange` in `wxai_compliant.xml`, so it applies
+  to every controller using that model. The real arm needs the same limit set in its driver or
+  controller.
+- Check that the compliant distal hinge bends the right way to slip **under** the edge when the
+  carriage closes, rather than folding up over it. Tune its stiffness before Stage 1.
 - Confirm which effort/current signals the real Trossen driver exposes. That decides whether
   C2–C4 can run on hardware or need a wrist F/T sensor.

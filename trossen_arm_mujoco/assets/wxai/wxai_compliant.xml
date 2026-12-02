@@ -152,7 +152,9 @@
     <position name="joint_3" joint="joint_3" kp="100" kv="5" ctrlrange="-1.5708 1.5708" forcerange="-7 7"/>
     <position name="joint_4" joint="joint_4" kp="50" kv="5" ctrlrange="-1.5708 1.5708" forcerange="-7 7"/>
     <position name="joint_5" joint="joint_5" kp="50" kv="5" ctrlrange="-3.14159 3.14159" forcerange="-7 7"/>
-    <position name="left_gripper" joint="left_carriage_joint" kp="1000" kv="50" ctrlrange="0 0.044" forcerange="-400 400"/>
+    <!-- Opening capped for the paper task: 0.0156 m per carriage = 30 mm between the finger inner
+         faces (the joints still allow 0.044 m). -->
+    <position name="left_gripper" joint="left_carriage_joint" kp="1000" kv="50" ctrlrange="0 0.0156" forcerange="-400 400"/>
   </actuator>
 
   <!-- <keyframe>

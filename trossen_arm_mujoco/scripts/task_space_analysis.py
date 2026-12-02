@@ -2,7 +2,7 @@
 
 Samples the WXAI compliant arm in scene_wxai_paper.xml, labels every configuration
 as valid / self-collision / non-finger table contact / near-singular, solves IK for
-scoop poses along the paper edge, and writes the figures used in docs/scoop_task_plan.md.
+side-pinch scoop poses along the paper's right edge and for the lift, and writes the figures used in docs/scoop_task_plan.md.
 
     MUJOCO_GL=egl python trossen_arm_mujoco/scripts/task_space_analysis.py
 """
@@ -23,7 +23,7 @@ SCENE = ROOT / "trossen_arm_mujoco/assets/wxai/scene_wxai_paper.xml"
 OUT = ROOT / "docs/figures"
 
 ARM_DOF = 6
-GRIP_OPEN = 0.044
+GRIP_OPEN = 0.0156  # per carriage: 30 mm between the finger inner faces (actuator ctrlrange cap)
 # Bodies allowed to touch the table (the fingers) and the base, which rests on it.
 FINGER_BODIES = {"finger_proximal_right", "finger_distal_right", "carriage_left", "carriage_right"}
 ARM_BODIES = {
@@ -36,6 +36,8 @@ SIGMA_MIN = 0.02  # m: below this the scaled Jacobian is treated as near-singula
 # Paper: 10 cm square centred at (0.30, 0) on the table (z = 0).
 PAPER_CENTER = np.array([0.30, 0.0])
 PAPER_HALF = 0.05
+# The task scoops the sheet's right edge: the robot's right (-y) looking from the base along +x.
+RIGHT_EDGE_Y = PAPER_CENTER[1] - PAPER_HALF
 LIFT_HEIGHT = 0.5
 
 INVALID_NAMES = ["valid", "self-collision", "table contact (non-finger)", "near-singular"]
@@ -108,35 +110,41 @@ class Arm:
         return q, False
 
 
-def scoop_rotation(yaw, attack, roll=np.pi / 2):
-    """EE x-axis points along the approach (yaw in the table plane, pitched down by
-    `attack`); roll = +90 deg makes the opening axis vertical with the compliant
-    right finger underneath."""
-    cz, sz = np.cos(yaw), np.sin(yaw)
-    cy, sy = np.cos(attack), np.sin(attack)
-    cx, sx = np.cos(roll), np.sin(roll)
-    Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
-    Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
-    Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
-    return Rz @ Ry @ Rx
+def _rot(axis, a):
+    c, s = np.cos(a), np.sin(a)
+    if axis == "x":
+        return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+    if axis == "y":
+        return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 
 
-# Lower fingertip relative to ee_site in the EE frame, gripper fully open (from FK).
-LOWER_TIP_OFFSET = np.array([0.0, -0.048, 0.0])
+def gripper_rotation(pitch=np.pi / 2, lean=0.0, yaw=0.0):
+    """EE frame for the side pinch at the right edge.
+
+    pitch = 90 deg points the fingers (EE x-axis) straight down with the opening axis
+    (EE y-axis) along world +y. Centred on the right edge, the compliant right finger
+    sits on the table outside it and the left finger sits on the paper. pitch = 0 is level,
+    fingers pointing away from the base. lean tilts the gripper about the edge (world x;
+    positive angles the fingertips in under the paper), yaw turns the opening axis off
+    the edge normal."""
+    return _rot("z", yaw) @ _rot("x", lean) @ _rot("y", pitch)
 
 
-def scoop_target(edge_xy, yaw, attack, clearance=0.003, roll=np.pi / 2):
-    R = scoop_rotation(yaw, attack, roll)
-    tip_world = np.array([edge_xy[0], edge_xy[1], clearance])
-    return tip_world - R @ LOWER_TIP_OFFSET, R
+def scoop_target(edge_x, pitch=np.pi / 2, lean=0.0, yaw=0.0, clearance=0.003):
+    """EE pose with the gripper centre (ee_site, midway between the fingertips) on the
+    right edge at height `clearance`: at 30 mm open each finger is 15 mm to one side."""
+    R = gripper_rotation(pitch, lean, yaw)
+    return np.array([edge_x, RIGHT_EDGE_Y, clearance]), R
 
 
-def solve_valid(arm, p, R, rng, starts=12):
+def solve_valid(arm, p, R, rng, starts=12, seed=None):
     """Multi-start IK. Returns (q, 0) on a valid solution, else (None, label) with the
     label of the last converged-but-invalid solution, or -1 if IK never converged."""
     label = -1
-    for _ in range(starts):
-        q, ok = arm.ik(p, R, rng.uniform(arm.lo, arm.hi))
+    for k in range(starts):
+        q0 = seed if (k == 0 and seed is not None) else rng.uniform(arm.lo, arm.hi)
+        q, ok = arm.ik(p, R, q0)
         if ok:
             label = arm.classify(q)
             if label == 0:
@@ -196,13 +204,13 @@ def fig_joint_space(arm, Q, labels, sig, rng):
     grid = np.empty((n, n), dtype=int)
     for a, q1 in enumerate(q1s):
         for b, q2 in enumerate(q2s):
-            grid[b, a] = arm.classify(np.array([0.0, q1, q2, 0.6, 0.0, 1.57]))
+            grid[b, a] = arm.classify(np.array([0.0, q1, q2, -0.89, 0.0, 0.0]))
     cmap = matplotlib.colors.ListedColormap(COLORS)
     ax.imshow(grid, origin="lower", extent=[q1s[0], q1s[-1], q2s[0], q2s[-1]],
               cmap=cmap, vmin=-0.5, vmax=3.5, aspect="auto", interpolation="nearest")
     ax.set_xlabel("q1 shoulder (rad)")
     ax.set_ylabel("q2 elbow (rad)")
-    ax.set_title("(b) Slice q1-q2  (q0=0, q3=0.6, q4=0, q5=π/2)")
+    ax.set_title("(b) Slice q1-q2  (q0=0, q3=-0.89, q4=0, q5=0)")
     handles = [Rectangle((0, 0), 1, 1, fc=c) for c in COLORS]
     ax.legend(handles, INVALID_NAMES, loc="upper right", fontsize=7, framealpha=0.9)
 
@@ -267,161 +275,178 @@ def fig_workspace(P, labels):
 
 
 def scoop_feasibility(arm, rng):
-    """IK feasibility of the scoop pose over edge position and attack angle (radial
-    approach), and around the paper perimeter (approach normal to each edge)."""
-    xs = np.linspace(0.12, 0.55, 18)
-    attacks = np.deg2rad(np.linspace(0, 60, 13))
-    radial = np.full((len(attacks), len(xs)), -1)
-    for i, a in enumerate(attacks):
+    """Feasibility of the side-pinch pose along the right edge and around vertical,
+    and the highest valid lift for each gripper pitch."""
+    xs = np.linspace(0.15, 0.45, 13)
+    leans = np.deg2rad(np.linspace(-45, 45, 13))
+    along = np.full((len(leans), len(xs)), -1)
+    for i, b in enumerate(leans):
         for j, x in enumerate(xs):
-            p, R = scoop_target((x, 0.0), 0.0, a)
-            _, label = solve_valid(arm, p, R, rng)
-            radial[i, j] = label
+            _, along[i, j] = solve_valid(arm, *scoop_target(x, lean=b), rng)
 
-    # perimeter: walk the four edges, approach direction = inward normal
-    c, h = PAPER_CENTER, PAPER_HALF
-    pts, yaws = [], []
-    for s in np.linspace(-h, h, 9):
-        pts += [(c[0] - h, c[1] + s), (c[0] + h, c[1] + s), (c[0] + s, c[1] - h), (c[0] + s, c[1] + h)]
-        yaws += [0.0, np.pi, np.pi / 2, -np.pi / 2]
-    perim = []
-    for xy, yaw in zip(pts, yaws):
-        best = None
-        for a in np.deg2rad([10, 20, 30, 40, 50, 60]):
-            p, R = scoop_target(xy, yaw, a)
-            q, label = solve_valid(arm, p, R, rng, starts=8)
-            if label == 0:
-                best = np.rad2deg(a)
-                break
-        perim.append((xy, yaw, best))
+    pitches = np.deg2rad(np.linspace(45, 135, 13))
+    tilt = np.full((len(leans), len(pitches)), -1)
+    for i, b in enumerate(leans):
+        for j, a in enumerate(pitches):
+            _, tilt[i, j] = solve_valid(arm, *scoop_target(PAPER_CENTER[0], pitch=a, lean=b), rng)
 
-    # roll of the opening axis vs attack angle at the near edge
-    rolls = np.deg2rad(np.arange(30, 91, 10))
-    roll_map = np.full((len(attacks), len(rolls)), -1)
-    for i, a in enumerate(attacks):
-        for j, r in enumerate(rolls):
-            p, R = scoop_target((PAPER_CENTER[0] - PAPER_HALF, 0.0), 0.0, a, roll=r)
-            _, roll_map[i, j] = solve_valid(arm, p, R, rng, starts=8)
-    return xs, attacks, radial, perim, rolls, roll_map
+    # Lift: hold the grasp's xy. Map validity over (pitch, height), then check that a
+    # schedule rotating from pointing down to level can be followed continuously
+    # (each step warm-started from the last, as a tracking controller would).
+    p_grasp, _ = scoop_target(PAPER_CENTER[0])
+    lift_pitches = np.deg2rad(np.arange(0, 91, 7.5))
+    zs = np.arange(0.0, 0.601, 0.05)
+    lift_map = np.full((len(zs), len(lift_pitches)), -1)
+    for i, z in enumerate(zs):
+        for j, a in enumerate(lift_pitches):
+            p = np.array([p_grasp[0], p_grasp[1], p_grasp[2] + z])
+            _, lift_map[i, j] = solve_valid(arm, p, gripper_rotation(pitch=a), rng, starts=8)
+
+    q, _ = solve_valid(arm, p_grasp, gripper_rotation(), rng, starts=30)
+    path = []
+    for z in np.linspace(0.0, LIFT_HEIGHT, 51):
+        a = np.pi / 2 * (1 - z / LIFT_HEIGHT)  # 90 deg at the grasp -> level at 0.5 m
+        q_next, ok = arm.ik(np.array([p_grasp[0], p_grasp[1], p_grasp[2] + z]),
+                            gripper_rotation(pitch=a), q)
+        if not ok or arm.classify(q_next) != 0:
+            break
+        q = q_next
+        path.append((np.rad2deg(a), z))
+    return xs, leans, along, pitches, tilt, lift_pitches, zs, lift_map, path
 
 
-def fig_task_space(xs, attacks, radial, perim, rolls, roll_map):
+def fig_task_space(xs, leans, along, pitches, tilt, lift_pitches, zs, lift_map, path):
     fig = plt.figure(figsize=(14, 9.5))
     gs = fig.add_gridspec(2, 2)
 
-    # (a) schematic of the task parameters, side view through the approach plane
+    # (a) schematic: cross-section looking from the base along +x, so the robot's right
+    # (-y) is on the right of the panel. u = -y.
     ax = fig.add_subplot(gs[0, 0])
-    ax.add_patch(Rectangle((-0.06, -0.012), 0.2, 0.012, fc="#d9b38c", ec="#8d6e63"))
-    ax.plot([0.0, 0.1], [0.0008, 0.0008], color="k", lw=3)
-    ax.text(0.05, 0.004, "paper (0.1 mm)", ha="center", fontsize=8)
-    a = np.deg2rad(20)
-    tip = np.array([-0.004, 0.0])
-    d = np.array([np.cos(a), -np.sin(a)])
-    n = np.array([np.sin(a), np.cos(a)])
-    lower = [tip - 0.06 * d, tip, tip + 0.004 * n, tip - 0.06 * d + 0.006 * n]
-    upper_tip = tip + 0.045 * n + 0.01 * d
-    upper = [upper_tip - 0.06 * d, upper_tip, upper_tip + 0.005 * n, upper_tip - 0.06 * d + 0.006 * n]
-    ax.add_patch(Polygon(lower, fc="#264653", ec="k"))
-    ax.add_patch(Polygon(upper, fc="#2a9d8f", ec="k"))
-    ax.add_patch(FancyArrowPatch(tip - 0.09 * d, tip - 0.065 * d, arrowstyle="->", mutation_scale=12))
-    ax.plot([tip[0] - 0.09, tip[0] - 0.04], [tip[1], tip[1]], "k:", lw=0.8)
-    ax.text(tip[0] - 0.1, 0.012, "α attack", fontsize=9)
-    ax.annotate("", xy=(0.0, 0.07), xytext=(0.0, 0.02),
+    edge = -RIGHT_EDGE_Y
+    ax.add_patch(Rectangle((-0.07, -0.012), 0.2, 0.012, fc="#d9b38c", ec="#8d6e63"))
+    ax.plot([-0.05, edge], [0.0008, 0.0008], color="k", lw=3)
+    ax.text(0.0, 0.004, "paper", ha="center", fontsize=8)
+    fw, fh = 0.008, 0.06
+    half_gap = 0.015  # 30 mm between the finger inner faces, centred on the edge
+    r_u = edge + half_gap + fw / 2
+    l_u = edge - half_gap - fw / 2
+    ax.add_patch(Rectangle((l_u - fw / 2, 0.0015), fw, fh, fc="#2a9d8f", ec="k"))
+    ax.add_patch(Polygon([(r_u - fw / 2, 0.012), (r_u + fw / 2, 0.012), (r_u + fw / 2, 0.0),
+                          (r_u - fw / 2 - 0.008, 0.0), (r_u - fw / 2, 0.004)], fc="#264653", ec="k"))
+    ax.add_patch(Rectangle((r_u - fw / 2, 0.012), fw, fh - 0.0105, fc="#264653", ec="k"))
+    ax.add_patch(Rectangle((l_u - 0.012, 0.0615), r_u - l_u + 0.024, 0.02, fc="#555555", ec="k"))
+    ax.text((l_u + r_u) / 2, 0.0715, "gripper", color="w", ha="center", va="center", fontsize=7)
+    ax.plot([edge, edge], [0.0, 0.06], "k:", lw=0.8)
+    ax.text(edge, 0.048, "centre\non edge", ha="center", fontsize=7, color="0.3",
+            bbox=dict(fc="white", ec="none", pad=0.5))
+    for x0, dx in [(l_u + 0.006, 0.006), (r_u - 0.006, -0.006)]:
+        ax.annotate("", xy=(x0 + dx, 0.03), xytext=(x0, 0.03), arrowprops=dict(arrowstyle="->", lw=1.2))
+    ax.annotate("left finger\npins the sheet", xy=(l_u, 0.01), xytext=(l_u - 0.07, 0.03), fontsize=8,
+                arrowprops=dict(arrowstyle="-", lw=0.6))
+    ax.annotate("compliant right finger on the table,\nslides under the edge as it closes",
+                xy=(r_u - 0.008, 0.001), xytext=(0.0, -0.047), fontsize=8,
+                arrowprops=dict(arrowstyle="-", lw=0.6))
+    ax.annotate("", xy=(l_u + fw / 2, -0.018), xytext=(r_u - fw / 2, -0.018),
+                arrowprops=dict(arrowstyle="<->", lw=0.8))
+    ax.text(edge, -0.026, "≤ 30 mm open", ha="center", fontsize=8)
+    ax.annotate("", xy=(r_u + 0.03, 0.09), xytext=(r_u + 0.03, 0.03),
                 arrowprops=dict(arrowstyle="->", color="#e76f51", lw=1.5))
-    ax.text(0.004, 0.06, "lift Δz = 0.5 m", color="#e76f51", fontsize=9)
-    ax.annotate("g (aperture)", xy=(upper_tip[0] - 0.02, upper_tip[1]), xytext=(-0.115, 0.075), fontsize=8,
-                arrowprops=dict(arrowstyle="-", lw=0.6))
-    ax.annotate("compliant finger\nslides under edge", xy=(tip[0] - 0.03, tip[1] + 0.01),
-                xytext=(-0.12, -0.035), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
-    ax.annotate("h clearance, d insertion", xy=(0.006, 0.0), xytext=(0.03, -0.03), fontsize=8,
-                arrowprops=dict(arrowstyle="-", lw=0.6))
-    ax.set_xlim(-0.13, 0.12)
-    ax.set_ylim(-0.045, 0.09)
+    ax.text(r_u + 0.033, 0.06, "lift\n0.5 m", color="#e76f51", fontsize=9)
+    ax.text(edge, -0.0075, "right edge", ha="center", fontsize=7, color="0.3")
+    ax.text(-0.068, 0.098, "view from the base (+x into the page)\nβ: lean about the edge, "
+            "0 = perpendicular to the table", fontsize=8, va="top", color="0.3")
+    ax.set_xlim(-0.07, 0.13)
+    ax.set_ylim(-0.05, 0.1)
     ax.set_aspect("equal")
     ax.axis("off")
-    ax.set_title("(a) Task parameters in the approach plane")
+    ax.set_title("(a) Task parameters: side pinch at the right edge")
 
-    # (b) radial scoop feasibility
-    ax = fig.add_subplot(gs[0, 1])
     cmap = matplotlib.colors.ListedColormap(["#bbbbbb"] + COLORS)
-    dx = xs[1] - xs[0]
-    da = np.rad2deg(attacks[1] - attacks[0])
-    ax.imshow(radial, origin="lower", cmap=cmap, vmin=-1.5, vmax=3.5, aspect="auto",
-              extent=[xs[0] - dx / 2, xs[-1] + dx / 2, -da / 2, np.rad2deg(attacks[-1]) + da / 2],
-              interpolation="nearest")
-    ax.axvspan(0.25, 0.35, color="k", alpha=0.08)
-    ax.axvline(0.25, color="k", lw=1.2, ls="--")
-    ax.text(0.252, 57, "near edge\nx = 0.25", fontsize=8, va="top")
-    ax.set_xlabel("fingertip x on table (m), approach along +x")
-    ax.set_ylabel("attack angle α (deg)")
-    ax.set_title("(b) Scoop pose feasibility (IK + validity)")
     handles = [Rectangle((0, 0), 1, 1, fc=c) for c in ["#bbbbbb"] + COLORS]
-    ax.legend(handles, ["IK failed"] + INVALID_NAMES, fontsize=7, loc="upper right", framealpha=0.9)
+    labels = ["IK failed"] + INVALID_NAMES
+    lb = np.rad2deg(leans)
+    db = lb[1] - lb[0]
 
-    # (c) perimeter: smallest feasible attack angle for an edge-normal approach
+    # (b) along the edge vs lean
+    ax = fig.add_subplot(gs[0, 1])
+    dx = xs[1] - xs[0]
+    ax.imshow(along, origin="lower", cmap=cmap, vmin=-1.5, vmax=3.5, aspect="auto",
+              extent=[xs[0] - dx / 2, xs[-1] + dx / 2, lb[0] - db / 2, lb[-1] + db / 2],
+              interpolation="nearest")
+    ax.axvspan(PAPER_CENTER[0] - PAPER_HALF, PAPER_CENTER[0] + PAPER_HALF, color="k", alpha=0.08)
+    ax.axhline(0, color="k", lw=0.8, ls=":")
+    ax.text(0.252, lb[-1], "span of the\nright edge", fontsize=8, va="top")
+    ax.set_xlabel("contact point x along the right edge (m)")
+    ax.set_ylabel("lean β about the edge (deg; + = fingertips in under the paper)")
+    ax.set_title("(b) Side-pinch feasibility along the edge (pitch 90°)")
+    ax.legend(handles, labels, fontsize=7, loc="lower right", framealpha=0.9)
+
+    # (c) tolerance around perpendicular at the middle of the edge
     ax = fig.add_subplot(gs[1, 0])
-    c, h = PAPER_CENTER, PAPER_HALF
-    ax.add_patch(Rectangle((c[0] - h, c[1] - h), 2 * h, 2 * h, fc="#f5ecd7", ec="k"))
-    norm = plt.Normalize(10, 60)
-    for (x, y), yaw, best in perim:
-        u = 0.018 * np.array([np.cos(yaw), np.sin(yaw)])
-        col = "#bbbbbb" if best is None else plt.cm.plasma_r(norm(best))
-        ax.annotate("", xy=(x, y), xytext=(x - u[0], y - u[1]),
-                    arrowprops=dict(arrowstyle="->", color=col, lw=1.8))
-    ax.plot(0.0, 0.0, "k^", ms=8)
-    ax.text(0.01, 0.005, "base", fontsize=8)
-    ax.set_xlim(-0.02, 0.4)
-    ax.set_ylim(-0.12, 0.12)
-    ax.set_aspect("equal")
-    ax.set_xlabel("x (m)")
-    ax.set_ylabel("y (m)")
-    ax.set_title("(c) Edge-normal approaches, roll 90° (grey = none ≤ 60°)")
-    sm = plt.cm.ScalarMappable(cmap="plasma_r", norm=norm)
-    fig.colorbar(sm, ax=ax, fraction=0.05, label="smallest valid α (deg)")
+    pa = np.rad2deg(pitches)
+    dp = pa[1] - pa[0]
+    ax.imshow(tilt, origin="lower", cmap=cmap, vmin=-1.5, vmax=3.5, aspect="auto",
+              extent=[pa[0] - dp / 2, pa[-1] + dp / 2, lb[0] - db / 2, lb[-1] + db / 2],
+              interpolation="nearest")
+    ax.plot(90, 0, "w*", ms=14, mec="k", label="perpendicular to the table")
+    ax.set_xlabel("pitch (deg; 90 = pointing straight down, < 90 = fingertips away from base)")
+    ax.set_ylabel("lean β (deg)")
+    ax.set_title("(c) Tilt tolerance at the middle of the edge (x = 0.30)")
+    ax.legend(loc="lower right", fontsize=8)
 
-    # (d) roll of the opening axis vs attack angle at the near edge
+    # (d) lift: validity over (pitch, height) and the continuous reorienting path
     ax = fig.add_subplot(gs[1, 1])
-    dr = np.rad2deg(rolls[1] - rolls[0])
-    ax.imshow(roll_map, origin="lower", cmap=cmap, vmin=-1.5, vmax=3.5, aspect="auto",
-              extent=[np.rad2deg(rolls[0]) - dr / 2, np.rad2deg(rolls[-1]) + dr / 2,
-                      -da / 2, np.rad2deg(attacks[-1]) + da / 2], interpolation="nearest")
-    ax.set_xlabel("roll φ of finger-opening axis (deg; 90 = vertical, compliant finger down)")
-    ax.set_ylabel("attack angle α (deg)")
-    ax.set_title("(d) Roll vs attack at the near edge (x = 0.25, y = 0)")
+    lp = np.rad2deg(lift_pitches)
+    dl = lp[1] - lp[0]
+    dz = zs[1] - zs[0]
+    ax.imshow(lift_map, origin="lower", cmap=cmap, vmin=-1.5, vmax=3.5, aspect="auto",
+              extent=[lp[0] - dl / 2, lp[-1] + dl / 2, zs[0] - dz / 2, zs[-1] + dz / 2],
+              interpolation="nearest")
+    ax.axhline(LIFT_HEIGHT, color="#e76f51", ls="--", label="required lift 0.5 m")
+    if path:
+        pa_, pz_ = np.array(path).T
+        done = pz_[-1] >= LIFT_HEIGHT - 1e-9
+        ax.plot(pa_, pz_, "w-", lw=2.5)
+        ax.plot(pa_, pz_, "k--", lw=1.2,
+                label="linear pitch schedule, tracked continuously" + ("" if done else " (fails)"))
+    ax.set_xlabel("gripper pitch (deg; 90 = pointing down, 0 = level)")
+    ax.set_ylabel("height above the grasp (m)")
+    ax.set_title("(d) Lift above the grasp point: pitch vs height")
+    ax.legend(fontsize=8, loc="upper right")
     fig.tight_layout()
     fig.savefig(OUT / "task_space.png", dpi=150)
     plt.close(fig)
 
 
 def render_poses(arm, rng):
-    """Render the scene at the scoop pose (near edge, α = 35°) and at the lift pose
-    (gripper level: pitched-down lift poses at z = 0.5 m are out of reach)."""
-    p, R = scoop_target((0.25, 0.0), 0.0, np.deg2rad(35))
+    """Render the side pinch at the middle of the right edge (overview and close-up)
+    and the lift pose. The gripper is level at the top: pointing down, it can't
+    reach 0.5 m above the grasp."""
+    p, R = scoop_target(PAPER_CENTER[0])
     q_scoop, _ = solve_valid(arm, p, R, rng, starts=30)
-    R_lift = scoop_rotation(0.0, 0.0)
-    q_lift = None
-    for k in range(30):
-        q, ok = arm.ik(p + np.array([0, 0, LIFT_HEIGHT]), R_lift,
-                       q_scoop if k == 0 else rng.uniform(arm.lo, arm.hi))
-        if ok and arm.classify(q) == 0:
-            q_lift = q
-            break
+    q_lift, _ = solve_valid(arm, p + np.array([0, 0, LIFT_HEIGHT]), gripper_rotation(pitch=0.0),
+                            rng, starts=30, seed=q_scoop)
     renderer = mujoco.Renderer(arm.m, 480, 640)
-    cam = mujoco.MjvCamera()
-    cam.lookat[:] = [0.2, 0.0, 0.28]
-    cam.distance, cam.azimuth, cam.elevation = 1.5, 120, -12
-    imgs = []
-    for q in [q_scoop, q_lift]:
+    views = [
+        (q_scoop, [0.22, -0.02, 0.15], 1.1, 120, -20, "scoop pose: side pinch at the right edge"),
+        (q_scoop, [0.30, -0.05, 0.03], 0.32, 165, -15, "close-up: compliant finger (left) on the table,\nleft finger (right) on the paper"),
+        (q_lift, [0.2, -0.02, 0.3], 1.5, 120, -12, "lift pose (+0.5 m, gripper level)"),
+    ]
+    imgs, titles = [], []
+    for q, lookat, dist, az, el, title in views:
         if q is None:
             continue
         arm.set_q(q)
         mujoco.mj_forward(arm.m, arm.d)
+        cam = mujoco.MjvCamera()
+        cam.lookat[:] = lookat
+        cam.distance, cam.azimuth, cam.elevation = dist, az, el
         renderer.update_scene(arm.d, cam)
         imgs.append(renderer.render())
+        titles.append(title)
     renderer.close()
-    fig, axes = plt.subplots(1, len(imgs), figsize=(6 * len(imgs), 4.6))
-    for ax, img, t in zip(np.atleast_1d(axes), imgs, ["scoop pose (edge x=0.25, α=35°)",
-                                                      "lift pose (+0.5 m, α=0°)"]):
+    fig, axes = plt.subplots(1, len(imgs), figsize=(5.5 * len(imgs), 4.4))
+    for ax, img, t in zip(np.atleast_1d(axes), imgs, titles):
         ax.imshow(img)
         ax.set_title(t)
         ax.axis("off")
@@ -438,26 +463,28 @@ def main():
     Q, labels, P, sig = sample_joint_space(arm, 60000, rng)
     counts = fig_joint_space(arm, Q, labels, sig, rng)
     fig_workspace(P, labels)
-    xs, attacks, radial, perim, rolls, roll_map = scoop_feasibility(arm, rng)
-    fig_task_space(xs, attacks, radial, perim, rolls, roll_map)
+    xs, leans, along, pitches, tilt, lift_pitches, zs, lift_map, path = scoop_feasibility(arm, rng)
+    fig_task_space(xs, leans, along, pitches, tilt, lift_pitches, zs, lift_map, path)
     q_scoop, q_lift = render_poses(arm, rng)
 
     valid = P[labels == 0]
     near_sing = Q[labels == 3]
+    mid = np.argmin(np.abs(pitches - np.pi / 2))
     summary = {
         "samples": int(len(labels)),
         "fractions": dict(zip(INVALID_NAMES, map(float, counts))),
         "valid_reach_max_m": float(np.linalg.norm(valid[:, :2], axis=1).max()),
         "valid_z_max_m": float(valid[:, 2].max()),
         "near_singular_median_abs_q": np.median(np.abs(near_sing), axis=0).round(3).tolist(),
-        "radial_feasible_attack_deg_at_x0.25": np.rad2deg(
-            attacks[radial[:, np.argmin(np.abs(xs - 0.25))] == 0]).round(1).tolist(),
-        "near_edge_min_attack_deg_by_roll": {
-            int(round(np.rad2deg(r))): (float(np.rad2deg(attacks[roll_map[:, j] == 0].min()))
-                                        if (roll_map[:, j] == 0).any() else None)
-            for j, r in enumerate(rolls)},
-        "perimeter_feasible": sum(b is not None for _, _, b in perim),
-        "perimeter_total": len(perim),
+        "edge_x_valid_at_lean0": xs[along[np.argmin(np.abs(leans)), :] == 0].round(3).tolist(),
+        "lean_deg_valid_at_x0.30_pitch90": np.rad2deg(leans[tilt[:, mid] == 0]).round(1).tolist(),
+        "pitch_deg_valid_at_x0.30_lean0": np.rad2deg(
+            pitches[tilt[np.argmin(np.abs(leans)), :] == 0]).round(1).tolist(),
+        "lift_max_z_m_by_pitch_deg": {
+            f"{np.rad2deg(a):g}": (float(zs[lift_map[:, j] == 0].max())
+                                  if (lift_map[:, j] == 0).any() else None)
+            for j, a in enumerate(lift_pitches)},
+        "lift_path_reached_m": float(path[-1][1]) if path else 0.0,
         "q_scoop": None if q_scoop is None else q_scoop.round(3).tolist(),
         "q_lift": None if q_lift is None else q_lift.round(3).tolist(),
     }
