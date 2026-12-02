@@ -1,0 +1,309 @@
+# Scoop-and-lift a sheet of paper: spaces, pose generation, and experiment plan
+
+**Branch:** `dec2branch` · **Scene:** `trossen_arm_mujoco/assets/wxai/scene_wxai_paper.xml`
+**Arm:** `wxai_compliant.xml` (6 position-actuated joints + 1 position-actuated gripper)
+
+**Task.** Slide the compliant finger under an edge of the 10 cm × 10 cm, 80 gsm sheet lying at
+x ∈ [0.25, 0.35], y ∈ [−0.05, 0.05] on the table (z = 0). Close the gripper on the sheet, then lift it
+0.5 m off the table.
+
+All figures and numbers below come from
+[`task_space_analysis.py`](../trossen_arm_mujoco/scripts/task_space_analysis.py). Rerun it to
+regenerate them:
+
+```bash
+MUJOCO_GL=egl .venv/bin/python trossen_arm_mujoco/scripts/task_space_analysis.py
+```
+
+Raw numbers are in [`figures/summary.json`](figures/summary.json).
+
+![Scoop and lift poses found by the IK + validity pipeline](figures/scene_poses.png)
+
+---
+
+## 1. The three spaces
+
+### 1.1 Joint space (configuration space)
+
+$$\mathcal{C} = \underbrace{[q_0,\dots,q_5]}_{\text{arm}} \times \underbrace{g}_{\text{gripper}} \times \underbrace{\theta_f}_{\text{passive hinge}}$$
+
+| Joint | Axis | Range | Actuator (kp / kv / force limit) |
+|---|---|---|---|
+| q0 base yaw | z | ±175° | 200 / 10 / 27 N·m |
+| q1 shoulder | y | 0 … 180° | 200 / 10 / 27 N·m |
+| q2 elbow | −y | 0 … 135° | 200 / 10 / 27 N·m |
+| q3 wrist pitch | −y | ±90° | 100 / 5 / 7 N·m |
+| q4 wrist yaw | −z | ±90° | 50 / 5 / 7 N·m |
+| q5 wrist roll | x | ±180° | 50 / 5 / 7 N·m |
+| g gripper | slide | 0 … 44 mm per carriage (mirrored) | 1000 / 50 / 400 N |
+| θ_f compliant distal finger | hinge | 0 … 80°, **unactuated** (k = 0.0036 N·m/rad) | — |
+
+The controllable space is the 7 actuated position setpoints. θ_f is a passive state that the
+policy can only observe; it is the part of the hand that deflects as it slides under the paper.
+The valid subset 𝒞_free excludes self-collision, non-finger contact with the table, and
+near-singular configurations (§2).
+
+![Joint space](figures/joint_space.png)
+
+*(a) Each joint's range, shaded by the fraction of uniform samples that are valid at that value.
+q4 near ±90° is almost never valid: that is the wrist singularity, where the q5 axis lines up with
+the q3 axis. (b) A 2-D slice through q1–q2 with the wrist held at a scoop-like setting. Folding the
+shoulder down with the elbow closed drives the arm into the table. The diagonal band is a
+singular configuration. (c) The smallest singular value of the scaled Jacobian. Of 60 000 uniform
+samples, 58.5 % are valid, 7.3 % self-collide, 17.2 % put a non-finger link on the table, and
+17.0 % are near-singular.*
+
+### 1.2 Workspace
+
+The workspace is the set of end-effector positions (`ee_site`, at the fingertip) reachable by a
+**valid** configuration. Its maximum horizontal reach is 0.76 m and its maximum height is 0.84 m.
+The task only uses the part above the tabletop near the sheet, plus the column above the sheet up
+to z ≈ 0.55 m.
+
+![Workspace](figures/workspace.png)
+
+*(a) Top view of valid EE positions; the paper is the small square, and the dashed outline is the
+table. (b) Side view through y ≈ 0. The lift column above the sheet (red arrow) is inside the
+workspace. Points below z = 0 lie behind the table's back edge, where no table is in the way.*
+
+### 1.3 Task space
+
+The task is not specified as an arbitrary SE(3) pose. It is specified by a small set of
+**task coordinates** that map onto an EE pose and a gripper setpoint:
+
+| Symbol | Meaning | Range explored |
+|---|---|---|
+| s | Contact point on the sheet's perimeter (which edge, and where along it) | 4 edges × 9 points |
+| ψ | Approach yaw in the table plane (nominally the edge's inward normal) | edge normal |
+| α | Attack angle: the gripper's pointing axis pitched down from horizontal | 0 … 60° |
+| φ | Roll of the finger-opening axis (90° = vertical, with the compliant finger underneath) | 30 … 90° |
+| h | Lower-fingertip clearance above the table | 3 mm in the figures |
+| d | Insertion depth under the sheet | phase-dependent |
+| g | Gripper aperture | open → closed |
+| Δz | Lift height of the grasped sheet | 0 → 0.5 m |
+
+The EE target is `R = Rz(ψ)·Ry(α)·Rx(φ)`, with position chosen so that the lower fingertip sits
+at the edge point s at height h. The task runs in four phases: **approach** to a pre-scoop pose
+above the edge, **scoop** (slide in by d while keeping the fingertip in light contact with the
+table), **grasp** (close g), and **lift** (Δz = 0.5 m, re-orienting on the way up).
+
+![Task space](figures/task_space.png)
+
+*(a) The task coordinates in the approach plane. (b) Feasibility of the scoop pose (IK converged
+**and** the solution is valid) for a radial approach, by fingertip x and attack angle. (c) For each
+point on the perimeter, the smallest valid α for an edge-normal approach. (d) Roll against attack
+angle at the near edge.*
+
+**What the analysis shows. These are design constraints, not tuning choices:**
+
+1. **Attack angle α ≳ 30° is needed with the fingers stacked vertically.** At shallower angles,
+   `link_6`'s collision box hits the table. That box is the gripper housing, which extends ±9.4 cm
+   along the finger-opening axis. Changing the roll φ does not open up shallower angles in any
+   useful way. This box may be more conservative than the real housing, so check it against the
+   CAD before treating 30° as a hard limit. It decides how flat the scoop can be.
+2. **The lift requires re-orientation.** At z ≈ 0.54 m above the sheet, only level or pitched-up
+   gripper poses (α ≤ 0) are valid. Pitched-down poses fail IK. The lift phase therefore has to
+   rotate α from about 35° to about 0°, with the sheet hanging from the pinch.
+3. **Not every edge can be scooped.** The near edge (x = 0.25) and both side edges are feasible at
+   α = 30–45°. The far edge (x = 0.35), approached back toward the base, has no valid solution up
+   to α = 60° at roll 90° (28/36 perimeter points are feasible). Domain randomization of the sheet's
+   pose should keep at least one scoopable edge facing the arm, or the policy has to rotate or slide
+   the sheet first.
+
+---
+
+## 2. Generating valid end-effector poses
+
+### 2.1 Validity definition (as implemented in `Arm.classify`)
+
+A configuration q (and the EE pose it produces) is **valid** if it passes all three checks below.
+Each check runs `mj_kinematics` + `mj_collision` with the gripper at the commanded aperture.
+
+| Check | Rule | Notes |
+|---|---|---|
+| Self-collision | No contact between two arm bodies, except finger–finger | MuJoCo already filters parent–child pairs. Finger–finger contact is allowed because it is a closed grasp. |
+| Table contact | No contact between `table` and any arm body other than the fingers (`finger_proximal_right`, `finger_distal_right`, `carriage_left/right`) or `base_link` | The base rests on the table, so its contact is expected. Paper (flex) contacts are ignored. |
+| Singularity | σ_min([J_p; L·J_r]) ≥ 0.02 m, with L = 0.2 m | J is the 6×6 Jacobian of `ee_site`. Scaling by L puts rotation and translation on the same units. Add a joint-limit margin (e.g. 5°) alongside this check. |
+
+A pose that will be **tracked**, not just reached, must also have a valid **path** to it. Interpolate
+in joint space (or slerp + lerp in SE(3) followed by IK) and run the same checks every ~1 cm or
+~2°. Also reject any path whose σ_min dips below the threshold along the way.
+
+### 2.2 Pipeline
+
+```
+ task coords (s, ψ, α, φ, h, d, g, Δz)   ──► target EE pose(s)
+                    │
+                    ▼
+ multi-start damped-least-squares IK (seeds: library nearest neighbours, then random)
+                    │  converged within 2 mm / 2°?
+                    ▼
+ validity checks (self-collision, table contact, σ_min, limit margin)  ──► reject + label reason
+                    │
+                    ▼
+ path check from previous waypoint  ──► reject
+                    │
+                    ▼
+ pose library  {q, EE pose, task coords, σ_min, limit margin, phase}   (KD-tree on q and on EE pose)
+                    │
+                    ▼
+ consumers: episode resets · scripted/controller waypoints · PPO goal sampling · curriculum
+```
+
+Record the rejection reason for every failed sample. Those labels are what make
+figures (b)–(d) in §1.3 possible, and they show which constraint to relax, for example the
+housing collision box.
+
+### 2.3 Strategies the solver can pull from
+
+1. **Joint-space rejection sampling (forward, no IK).** Sample q uniformly within the joint
+   limits, run forward kinematics, and keep valid samples (about 58 % are kept). Optionally keep
+   only samples whose EE lies in a task region of interest. These are valid by construction and
+   cheap, so they give broad coverage. Use them for **diverse episode resets** and for seeding IK.
+   The weakness is that they rarely land on the exact scoop orientation.
+2. **Task-parameterized sampling + IK.** Sample the task coordinates from the feasible ranges
+   found above: α ∈ [30°, 60°], φ near 90°, near and side edges, h ∈ [0, 5] mm, d ∈ [0, 3] cm.
+   For the lift, sample Δz ∈ [0, 0.5] m with α ≤ 0 at the top. Convert to an EE pose, solve
+   multi-start IK, then validate. This produces exactly the poses the task needs: pre-scoop,
+   scoop-contact, grasp, and lift **waypoints**, plus **goal poses** for goal-conditioned PPO.
+   It is also where the curriculum lives. Start with a large α and a pre-lifted edge, then anneal
+   toward a small α and a flat sheet.
+3. **Precomputed reachability map + experience archive.** Voxelize the region above the table
+   (1 cm cells) and, for each cell, store the orientation bins (ψ, α, φ) that have a valid solution,
+   along with the q's from strategies 1–2. Lookups are then O(1) feasibility queries with warm
+   starts for IK, which matters inside a training loop. Add the poses visited in **successful**
+   rollouts to the archive. Perturbing and re-validating them gives "start from a state that worked"
+   resets, similar to Go-Explore.
+
+---
+
+## 3. Plan for testing feedback controllers with PPO
+
+### 3.1 Constraint: everything must output joint position setpoints
+
+The actuators are MuJoCo `position` actuators (τ = kp·(q_cmd − q) − kv·q̇, clipped to the force
+limit). The real arm has no torque mode. Every controller below is therefore an **outer loop**
+whose output is `q_cmd` (plus `g_cmd`), and the actuator PD acts as the inner loop. Torque-level
+schemes (computed torque, operational-space control, direct impedance control) are excluded.
+Compliance is obtained through **admittance**: the outer loop changes the position reference in
+response to measured force.
+
+Force measurements can come from three places:
+
+- MuJoCo contact forces on the finger geoms. This is privileged, so it is sim-only.
+- Joint efforts. In sim this is `data.actuator_force`; on the real arm it is the driver's effort
+  feedback.
+- The tracking error q_cmd − q, which, given kp, is a proxy for external torque.
+
+Use the joint-effort or tracking-error signal for anything meant to reach the real arm. Confirm
+which effort/current signals the Trossen driver actually exposes before relying on the second and
+third options.
+
+### 3.2 Controller candidates
+
+| ID | Controller | Output | Why it might matter for the scoop |
+|---|---|---|---|
+| C0 | **None.** The policy commands joint positions or Δq directly. | q_cmd | The baseline: is an outer loop worth having at all? |
+| C1 | **Cartesian DLS differential IK.** This is the existing `src/controller.py`. | q_cmd = q + K·J⁺·e_x | Turns actions into the task frame (Δx, Δα), so the attack angle and clearance are directly controllable. |
+| C2 | **Cartesian admittance** (M·ẍ_c + D·ẋ_c + K·(x_c − x_ref) = F_ext) followed by C1 | q_cmd | The fingertip yields when it presses on the table instead of jamming or digging in. |
+| C3 | **Hybrid force/position via admittance.** Regulate the force F_n* (about 0.5–2 N) along the table normal, and control position along the other axes. | q_cmd | The core scoop behaviour: keep the finger pressed lightly on the table while sliding under the edge. |
+| C4 | **Setpoint-offset force control.** q_cmd = q_ref + Kp⁻¹·Jᵀ·F_des. | q_cmd | The cheapest way to get a desired contact force out of a position servo. It depends on knowing kp, so calibrate it on hardware. |
+| C5 | **Task-state feedback on the sheet.** For example, PI on the measured edge-lift height or on insertion depth d, using paper vertex positions in sim or a camera on hardware. | Δx_ref fed to C1–C3 | Closes the loop on what actually matters: whether the finger is under the sheet. |
+
+Within each controller, treat its gains as parameters to sweep, not as fixed values: the IK step
+scale and damping, the admittance M/D/K, and F_n*. The actuator kp/kv belong in the domain
+randomization range rather than the controller design, since the real servo's gains are fixed or
+unknown.
+
+### 3.3 Ways to combine PPO with a controller
+
+| ID | Integration | PPO action | Notes |
+|---|---|---|---|
+| I0 | Controller only, with scripted phases using poses from §2 | — | A non-learning baseline that also produces demonstrations. |
+| I1 | PPO through the controller | Δx_ref (and Δg) at 10–20 Hz. The controller runs at the sim rate. | The most common setup. Action-space shaping comes from the controller. |
+| I2 | Residual RL | a = a_ctrl(s) + β·π(s), with β ∈ {0.1, 0.3}, optionally annealed | Learns corrections on top of a working scripted controller. Usually the most sample-efficient option. |
+| I3 | PPO picks controller parameters (variable impedance) | Δx_ref **and** admittance stiffness/damping and F_n* | Lets the policy decide when to be stiff and when to be compliant. |
+| I4 | Phase-hierarchical | PPO only in scoop + grasp. The controller does approach and lift. | Narrows learning to the contact-rich part of the task. |
+| I5 | PPO only (joint deltas, no outer loop) | Δq | The reference point for "does the controller help?". |
+
+### 3.4 Other variables to control or sweep
+
+- **Action representation:** absolute vs delta, joint vs Cartesian, action scale and clipping, and
+  low-pass filtering of actions.
+- **Control rates:** policy frequency (5 / 10 / 20 Hz) against the sim/controller rate
+  (500 Hz, timestep 0.002 s), and action repeat.
+- **Observations:**
+  - Proprioception: q, q̇, q_cmd − q, and θ_f.
+  - Force: an effort-based force estimate.
+  - Sheet state: paper keypoints, either privileged vertices or a reduced set such as corners and
+    edge midpoints.
+  - Phase indicator.
+  - Asymmetric actor-critic: a privileged critic with a deployable actor.
+- **Reward design:** dense shaping by phase (distance to the pre-scoop pose, finger under the
+  sheet, edge lift, grasp detected, lift height), penalties for non-finger table contact, table
+  normal force above a cap, joint-limit and σ_min margins, and action rate. Alternatively, sparse
+  reward with demos from I0.
+- **Initial-state distribution and curriculum:** the sheet's pose and yaw (keeping a scoopable
+  edge, see §1.3), resets drawn from the pose library (§2.3), a pre-lifted edge early in training,
+  and annealed α.
+- **Domain randomization:**
+  - Paper: friction, bending stiffness (`young`, `thickness`), mass.
+  - Table: friction.
+  - Arm: actuator kp/kv and force limits, the compliant hinge stiffness (still to be tuned per the
+    `wxai_compliant` commit note).
+  - Sensing and actuation: observation noise, action latency.
+- **Simulation fidelity:** the flex model's stiffness and timestep. The bending-matched
+  `young = 5e5` with 2 mm thickness is a stand-in for real paper. Check that conclusions hold at a
+  second setting.
+- **PPO hyperparameters:** hold these fixed across controller comparisons (number of envs, rollout
+  length, learning rate, entropy coefficient, clip range, GAE λ, network size). Retune only for
+  finalists so that the comparison stays fair.
+
+### 3.5 Metrics
+
+| Metric | Definition |
+|---|---|
+| Success | The sheet's lowest vertex is above z = 0.45 m and its centroid above 0.5 m − ε for ≥ 1 s, held in the gripper. |
+| Sample efficiency | Environment steps to reach 50 % and 80 % success, and area under the learning curve. |
+| Time to success | Seconds per successful episode. |
+| Safety | Peak finger–table normal force, any non-finger table contact, any self-collision, the minimum σ_min reached, and time within 5° of a joint limit. |
+| Sheet handling | Maximum flex edge strain or crumple proxy, and slip during the lift. |
+| Smoothness | Action rate, jerk, and q_cmd − q saturation (time at the force limit). |
+| Robustness | Success on a held-out randomization range and under perturbations (sheet nudged mid-episode, added latency). |
+
+### 3.6 Staged experiment design
+
+1. **Stage 0: infrastructure.** Build a Gym-style env around `scene_wxai_paper.xml` with the
+   success and safety metrics above, the pose library from §2, and logging of rejection reasons.
+   Check that the scripted I0 controller can complete the task at least sometimes. If it cannot,
+   fix the scene before any RL.
+2. **Stage 1: controller-only sweep** (cheap, with no learning). For C1–C4 under I0, grid- or
+   Bayesian-search the controller gains over about 200 randomized episodes each. This gives a
+   strong non-learned baseline per controller and good default gains for the RL stages.
+3. **Stage 2: screening.** Run each controller {C0, C1, C2, C3, C4} with each integration mode
+   {I1, I2, I4} that makes sense for it, using a fixed short budget (e.g. 20 M steps), 3 seeds, and
+   fixed PPO hyperparameters. Rank by IQM success and sample efficiency.
+4. **Stage 3: finalists.** Take the top 3 combinations, plus I5 as the reference, and run them at
+   the full budget with 5–10 seeds. Tune PPO hyperparameters lightly and equally for each.
+5. **Stage 4: ablations on the winner.** Vary one factor at a time: action representation,
+   policy rate, observation set (with or without force estimate, with or without sheet keypoints),
+   reward shaping vs sparse + demos, curriculum on/off, and I3 variable impedance on/off.
+6. **Stage 5: robustness and sim-to-real proxies.** Evaluate on widened randomization, a second
+   flex-stiffness setting, and added latency and noise. Keep only components that help under
+   these conditions, not just in the nominal case.
+
+**Statistics.** Evaluate each seed on the same 100 held-out initial conditions. Report the
+interquartile mean with 95 % stratified-bootstrap confidence intervals and performance profiles
+(e.g. using `rliable`). Treat a difference as real only if the confidence intervals separate. Fix
+and log all seeds, scene parameters, and git SHAs per run.
+
+---
+
+## 4. Open items
+
+- Check `link_6`'s gripper-housing collision box (±9.4 cm along the opening axis) against the CAD.
+  It is what sets α ≳ 30°.
+- Tune the compliant finger's hinge stiffness before Stage 1. It changes how the finger slides
+  under the sheet.
+- Confirm which effort/current signals the real Trossen driver exposes. That decides whether
+  C2–C4 can run on hardware or need a wrist F/T sensor.
