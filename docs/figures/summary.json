@@ -2,9 +2,9 @@
   "samples": 60000,
   "fractions": {
     "valid": 0.58465,
-    "self-collision": 0.0728,
+    "self-collision": 0.07278333333333334,
     "table contact (non-finger)": 0.1723,
-    "near-singular": 0.17025
+    "near-singular": 0.17026666666666668
   },
   "valid_reach_max_m": 0.7630789124816142,
   "valid_z_max_m": 0.8432943990079205,

@@ -1,4 +1,4 @@
-# Scoop-and-lift a sheet of paper: spaces, pose generation, and experiment plan
+# Scoop-and-lift a sheet of paper: spaces, pose and trajectory generation, and experiment plan
 
 **Branch:** `dec2branch` · **Scene:** `trossen_arm_mujoco/assets/wxai/scene_wxai_paper.xml`
 **Arm:** `wxai_compliant.xml` (6 position-actuated joints + 1 position-actuated gripper)
@@ -11,15 +11,18 @@ on the edge**. The opening is capped at **30 mm**, so the **left finger** rests 
 it. Closing the gripper slides the compliant finger under the edge and pinches the sheet against
 the left finger. Then lift the sheet 0.5 m off the table.
 
-All figures and numbers below come from
-[`task_space_analysis.py`](../trossen_arm_mujoco/scripts/task_space_analysis.py). Rerun it to
-regenerate them:
+The figures and numbers in §1–2 come from
+[`task_space_analysis.py`](../trossen_arm_mujoco/scripts/task_space_analysis.py), and those in §3
+from [`scoop_trajectories.py`](../trossen_arm_mujoco/scripts/scoop_trajectories.py). Rerun them to
+regenerate everything (about 2 and 3 minutes):
 
 ```bash
 MUJOCO_GL=egl .venv/bin/python trossen_arm_mujoco/scripts/task_space_analysis.py
+MUJOCO_GL=egl .venv/bin/python trossen_arm_mujoco/scripts/scoop_trajectories.py
 ```
 
-Raw numbers are in [`figures/summary.json`](figures/summary.json).
+Raw numbers are in [`figures/summary.json`](figures/summary.json) and
+[`figures/trajectories_summary.json`](figures/trajectories_summary.json).
 
 ![Scoop and lift poses found by the IK + validity pipeline](figures/scene_poses.png)
 
@@ -57,8 +60,12 @@ near-singular configurations (§2).
 *(a) Each joint's range, shaded by the fraction of uniform samples that are valid at that value.
 q4 near ±90° is almost never valid: that is the wrist singularity, where the q5 axis lines up with
 the q3 axis. (b) A 2-D slice through q1–q2 with the wrist held at the scoop pose's setting
-(q3 = −0.89, q4 = q5 = 0). A nearly closed elbow (q2 ≲ 0.2 rad) self-collides, and folding the
-shoulder far forward puts links on the table. The diagonal band is a singular configuration. (c) The smallest singular value of the scaled Jacobian. Of 60 000 uniform
+(q0 = −0.17, q3 = −0.89, q4 = 0, q5 = −0.17); the star is that pose. A nearly closed elbow
+(q2 ≲ 0.2 rad) self-collides, and leaning the shoulder further forward than the pinch pose puts
+the forearm or wrist on the table, so the pinch sits about 0.3 rad of q1 from that boundary. The
+yellow diagonal band is a singular surface. It splits the slice into two valid regions, and only the
+right-hand one contains the pinch (this matters for trajectories, §3). (c) The smallest singular
+value of the scaled Jacobian. Of 60 000 uniform
 samples, 58.5 % are valid, 7.3 % self-collide, 17.2 % put a non-finger link on the table, and
 17.0 % are near-singular.*
 
@@ -71,9 +78,13 @@ to z ≈ 0.55 m.
 
 ![Workspace](figures/workspace.png)
 
-*(a) Top view of valid EE positions; the paper is the small square, and the dashed outline is the
-table. (b) Side view through y ≈ 0. The lift column above the sheet (red arrow) is inside the
-workspace. Points below z = 0 lie behind the table's back edge, where no table is in the way.*
+*(a) Top view of valid EE positions; the paper is the small square, the scooped right edge is
+red, and the star is the side-pinch point. (b) Side view through the plane of the right edge
+(y = −0.05 ± 0.03 m). (c) Cross-section across the edge at x = 0.30 ± 0.03 m, seen from the base.
+In both (b) and (c) the lift column (red arrow) from the pinch point to +0.5 m stays inside the
+sampled workspace, and the lift target sits below the top of the workspace (about 0.84 m), so
+the lift is not at the edge of reach. Points below z = 0 in (b) lie behind the table's back edge,
+where no table is in the way.*
 
 ### 1.3 Task space
 
@@ -148,6 +159,11 @@ Each check runs `mj_kinematics` + `mj_collision` with the gripper at the command
 | Table contact | No contact between `table` and any arm body other than the fingers (`finger_proximal_right`, `finger_distal_right`, `carriage_left/right`) or `base_link` | The base rests on the table, so its contact is expected. Paper (flex) contacts are ignored. |
 | Singularity | σ_min([J_p; L·J_r]) ≥ 0.02 m, with L = 0.2 m | J is the 6×6 Jacobian of `ee_site`. Scaling by L puts rotation and translation on the same units. Add a joint-limit margin (e.g. 5°) alongside this check. |
 
+The singularity check matters only where the controller works in task space: descending,
+closing, and lifting the sheet. In the free-space approach, joint-space motion through a
+singularity is harmless for position servos, so a trajectory can apply the check per phase
+(§3.3).
+
 A pose that will be **tracked**, not just reached, must also have a valid **path** to it. Interpolate
 in joint space (or slerp + lerp in SE(3) followed by IK) and run the same checks every ~1 cm or
 ~2°. Also reject any path whose σ_min dips below the threshold along the way.
@@ -200,9 +216,126 @@ example, it is the wrist hitting the table when the gripper leans outward.
 
 ---
 
-## 3. Plan for testing feedback controllers with PPO
+## 3. Trajectory generation
 
-### 3.1 Constraint: everything must output joint position setpoints
+§2 gives valid **keyposes**. A trajectory connects them in time and is what the position actuators
+actually track: q_ref(t) for the six arm joints plus g_ref(t) for the gripper. Every method below
+produces the same output and goes through the same phases:
+
+| Phase | From → to | Duration | What matters |
+|---|---|---|---|
+| Approach | start → pre-pinch, 6 cm above the edge, pointing down | 2.5 s | Free space: stay valid, arrive in the right orientation |
+| Descend | pre-pinch → pinch, fingertips at the table | 1.5 s | Straight down, perpendicular, no sideways drift |
+| Close | gripper 30 mm → 0 (+0.3 s settle) | 1.3 s | Arm held still |
+| Lift | pinch → +0.5 m, gripper rotating from pointing down to level | 3.0 s | Peel the edge up first, stay valid with the sheet |
+| Hold | — | 1.0 s | — |
+
+Durations are the same for every method so that only the path differs. All segments use a
+minimum-jerk time profile (10τ³ − 15τ⁴ + 6τ⁵), so velocity and acceleration are zero at each
+keypose.
+
+### 3.1 Methods
+
+1. **Joint-space interpolation** (`joint`). Solve IK once for each keypose, chained so they share
+   one arm branch, and interpolate q with the min-jerk profile between them. This is the cheapest
+   method (≈ 30 ms per plan) and the smoothest for the servos. The EE path is not controlled
+   between keyposes: it is a curve, not a line.
+2. **Cartesian straight lines** (`cartesian`). Interpolate the EE position linearly and the
+   orientation by slerp, then track each 20 ms sample with damped-least-squares IK warm-started
+   from the previous one. That is what the C1 controller would do online. The lift becomes a
+   vertical line with the pitch moving linearly from 90° to 0°, the schedule found feasible in
+   §1.3(d).
+3. **Sampling-based planning + Cartesian contact moves** (`rrt`). RRT-Connect in the valid joint
+   space plus random shortcutting, retimed with min-jerk along joint arc length. It is used for
+   the free-space segments: the approach, and the lift after a 5 cm vertical Cartesian peel. The
+   descent is a straight Cartesian line, because that is where task-space control matters. The
+   approach planner may cross near-singular configurations, as noted in §2.1, but the lift
+   planner may not.
+
+Two further methods are worth adding once the environment exists. They were not run here:
+
+4. **Trajectory optimization** (CHOMP / TrajOpt style). Optimize the joint knots of the `joint` or
+   `rrt` trajectory to minimize jerk plus penalties on σ_min, table clearance and tilt during
+   contact, with the keyposes as constraints. This makes the strict-validity and smoothness
+   trade-offs explicit and tunable.
+5. **Learned or demonstration-based.** Fit dynamic movement primitives (DMPs) or a
+   probabilistic movement primitive to successful rollouts, so the trajectory generalizes over the
+   grasp point and the sheet pose. A further option is to let the PPO policy generate the
+   trajectory directly: I1 and I5 in §4.3, with a §3 trajectory as the residual base for I2.
+
+### 3.2 How they compare
+
+Each method planned from 5 start configurations × 5 grasp points along the right edge
+(x = 0.26–0.34 m). The starts were the home pose and 4 random valid configurations with the EE at
+least 10 cm above the table, standing in for "wherever the last attempt ended". Each plan was
+checked at every 20 ms sample with `Arm.classify`. The plan for the home start and the middle of
+the edge was also played on the position actuators in the full scene with the paper.
+
+![Trajectory comparison](figures/trajectories.png)
+
+*(a, b) EE paths for the nominal plan (start at home, grasp at the middle of the edge), from the
+side and from the base. (c) Distance from singularity along the nominal plan. (d) Tilt of the
+finger axis from straight down; it is ~0° through descend and close, and 90° at the top, where the
+gripper is level. (e) Joint tracking error of the position actuators when the plan is played in
+sim. (f) The sweep. "Strict" applies every validity check at every sample; "phase" skips the
+near-singular check in the free-space approach only.*
+
+**What the comparison shows:**
+
+1. **Joint space has separate regions, and that decides which planners work.** From the 3 random
+   starts that ended up on the other side of a singular surface (figure 1.1(b)), no plan was
+   strictly valid. Joint interpolation passes through σ_min ≈ 0.001–0.004 m, and RRT-Connect cannot
+   find a strictly valid path at all; with the singularity check removed, it finds one every time.
+   So a strict singularity check over the whole trajectory makes those starts unreachable.
+   Applying it per phase fixes this. With the phase-aware check, `joint` and `rrt` are valid for
+   all 25 plans.
+2. **Cartesian interpolation is local.** It failed on the same 15 plans: differential IK cannot
+   follow a straight line through a singularity, or across a large reorientation from a far start.
+   It is the right tool for the short descend and lift segments, and the wrong tool for getting
+   there.
+3. **In contact, the Cartesian segments are cleaner.** All three methods keep the gripper within
+   0.2° of perpendicular during descend and close. Sideways drift of the fingertips during the
+   descent is a median of 1.6 mm for joint interpolation, against 0.7 mm (`cartesian`) and 0.2 mm
+   (`rrt`'s Cartesian descent). At a 30 mm opening centred on a 50 mm half-width, 1.6 mm is
+   tolerable, but it grows with the descent height and with grasp points further from the base.
+4. **The lift paths differ a lot even though the endpoints are the same.** The Cartesian lift goes
+   straight up. Joint interpolation and the RRT lift swing out to x ≈ 0.37 m on the way up (a), which
+   drags the sheet sideways while it is still peeling off the table. That is the case for the
+   peel-first segment, and for the Cartesian or task-coordinate lift in general.
+5. **The servos track every plan.** In the nominal rollouts, no link other than the fingers
+   touched the table, and the peak joint tracking error was 0.06 rad (`joint`, `rrt`) to
+   0.075 rad (`cartesian`), largest during the fast part of the approach (e). The Cartesian plan
+   also has the highest peak joint speed (2.6 rad/s against 1.6), from the large reorientation
+   during the approach.
+6. **No plan lifted the sheet, and the trajectory is not the cause.** In all three rollouts the
+   fingers closed fully without capturing the edge. The compliant finger did not get under the
+   sheet: its hinge barely deflected, and the sheet was pushed about 3 mm instead. Commanding the
+   pinch 3, 6 and 10 mm below the table surface (with the `joint` method) did not change this. This
+   is the open item in §5 about the compliant finger and the hinge direction, and the reason C3
+   (force-regulated pressing) is in the controller plan. It has to be solved before the trajectory
+   or controller comparisons can be scored on success instead of kinematics.
+
+### 3.3 Recommendation
+
+Use a **hybrid**: plan free-space motion in joint space, and generate the contact and lift
+segments in task space.
+
+- **Approach:** joint interpolation from a start on the same side of the singular surface as the
+  pinch, and RRT-Connect otherwise, with the singularity check off in this phase only.
+- **Descend:** a Cartesian straight line, perpendicular, under C1 or C3.
+- **Lift:** a 5 cm vertical peel, then a Cartesian or task-coordinate lift that rotates the pitch
+  toward level inside the band of §1.3(d).
+- The optimization method (4) is worth adding only if the jerk, clearance or σ_min margins of this
+  hybrid turn out to matter in Stage 1. The learned method (5) is what §4 tests.
+
+For the PPO experiments, these trajectories give the scripted baseline (I0), the residual base
+(I2), and the phase structure for I4.
+
+---
+
+## 4. Plan for testing feedback controllers with PPO
+
+### 4.1 Constraint: everything must output joint position setpoints
 
 The actuators are MuJoCo `position` actuators (τ = kp·(q_cmd − q) − kv·q̇, clipped to the force
 limit). The real arm has no torque mode. Every controller below is therefore an **outer loop**
@@ -222,7 +355,7 @@ Use the joint-effort or tracking-error signal for anything meant to reach the re
 which effort/current signals the Trossen driver actually exposes before relying on the second and
 third options.
 
-### 3.2 Controller candidates
+### 4.2 Controller candidates
 
 | ID | Controller | Output | Why it might matter for the scoop |
 |---|---|---|---|
@@ -238,7 +371,7 @@ scale and damping, the admittance M/D/K, and F_n*. The actuator kp/kv belong in 
 randomization range rather than the controller design, since the real servo's gains are fixed or
 unknown.
 
-### 3.3 Ways to combine PPO with a controller
+### 4.3 Ways to combine PPO with a controller
 
 | ID | Integration | PPO action | Notes |
 |---|---|---|---|
@@ -249,7 +382,7 @@ unknown.
 | I4 | Phase-hierarchical | PPO only in scoop + grasp. The controller does approach and lift. | Narrows learning to the contact-rich part of the task. |
 | I5 | PPO only (joint deltas, no outer loop) | Δq | The reference point for "does the controller help?". |
 
-### 3.4 Other variables to control or sweep
+### 4.4 Other variables to control or sweep
 
 - **Action representation:** absolute vs delta, joint vs Cartesian, action scale and clipping, and
   low-pass filtering of actions.
@@ -281,7 +414,7 @@ unknown.
   length, learning rate, entropy coefficient, clip range, GAE λ, network size). Retune only for
   finalists so that the comparison stays fair.
 
-### 3.5 Metrics
+### 4.5 Metrics
 
 | Metric | Definition |
 |---|---|
@@ -293,7 +426,7 @@ unknown.
 | Smoothness | Action rate, jerk, and q_cmd − q saturation (time at the force limit). |
 | Robustness | Success on a held-out randomization range and under perturbations (sheet nudged mid-episode, added latency). |
 
-### 3.6 Staged experiment design
+### 4.6 Staged experiment design
 
 1. **Stage 0: infrastructure.** Build a Gym-style env around `scene_wxai_paper.xml` with the
    success and safety metrics above, the pose library from §2, and logging of rejection reasons.
@@ -321,12 +454,15 @@ and log all seeds, scene parameters, and git SHAs per run.
 
 ---
 
-## 4. Open items
+## 5. Open items
 
 - The 30 mm cap lives in the gripper actuator's `ctrlrange` in `wxai_compliant.xml`, so it applies
   to every controller using that model. The real arm needs the same limit set in its driver or
   controller.
-- Check that the compliant distal hinge bends the right way to slip **under** the edge when the
-  carriage closes, rather than folding up over it. Tune its stiffness before Stage 1.
+- **Blocking:** in sim, the compliant finger does not get under the sheet. With every trajectory
+  in §3, and with the pinch pressed up to 10 mm into the table, the fingers close fully past the
+  edge and only push the sheet about 3 mm. Check that the distal hinge bends the right way to slip
+  **under** the edge, rather than folding up over it. Then check the finger-tip geometry against
+  the sheet's 2 mm flex thickness, and tune the hinge stiffness, before Stage 1.
 - Confirm which effort/current signals the real Trossen driver exposes. That decides whether
   C2–C4 can run on hardware or need a wrist F/T sensor.

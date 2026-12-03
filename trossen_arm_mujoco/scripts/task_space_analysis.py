@@ -170,7 +170,7 @@ def draw_table_top(ax):
     ax.add_patch(Rectangle((c[0] - h, c[1] - h), 2 * h, 2 * h, fc="#f5ecd7", ec="k", lw=1.2, zorder=4))
 
 
-def fig_joint_space(arm, Q, labels, sig, rng):
+def fig_joint_space(arm, Q, labels, sig, q_ref):
     fig = plt.figure(figsize=(14, 4.6))
     gs = fig.add_gridspec(1, 3, width_ratios=[1.15, 1.0, 1.0])
 
@@ -196,7 +196,7 @@ def fig_joint_space(arm, Q, labels, sig, rng):
     sm = plt.cm.ScalarMappable(cmap="viridis", norm=plt.Normalize(0, 1))
     fig.colorbar(sm, ax=ax, fraction=0.04, pad=0.02, label="valid fraction")
 
-    # (b) shoulder-elbow slice with the wrist held at a scoop-like configuration
+    # (b) shoulder-elbow slice through the side-pinch pose: base yaw and wrist held at q_ref
     ax = fig.add_subplot(gs[1])
     n = 120
     q1s = np.linspace(arm.lo[1], arm.hi[1], n)
@@ -204,15 +204,18 @@ def fig_joint_space(arm, Q, labels, sig, rng):
     grid = np.empty((n, n), dtype=int)
     for a, q1 in enumerate(q1s):
         for b, q2 in enumerate(q2s):
-            grid[b, a] = arm.classify(np.array([0.0, q1, q2, -0.89, 0.0, 0.0]))
+            grid[b, a] = arm.classify(np.array([q_ref[0], q1, q2, *q_ref[3:]]))
     cmap = matplotlib.colors.ListedColormap(COLORS)
     ax.imshow(grid, origin="lower", extent=[q1s[0], q1s[-1], q2s[0], q2s[-1]],
               cmap=cmap, vmin=-0.5, vmax=3.5, aspect="auto", interpolation="nearest")
     ax.set_xlabel("q1 shoulder (rad)")
     ax.set_ylabel("q2 elbow (rad)")
-    ax.set_title("(b) Slice q1-q2  (q0=0, q3=-0.89, q4=0, q5=0)")
-    handles = [Rectangle((0, 0), 1, 1, fc=c) for c in COLORS]
-    ax.legend(handles, INVALID_NAMES, loc="upper right", fontsize=7, framealpha=0.9)
+    ax.plot(q_ref[1], q_ref[2], "w*", ms=15, mec="k")
+    ax.set_title("(b) Slice q1-q2 through the side-pinch pose\n"
+                 f"(q0={q_ref[0]:.2f}, q3={q_ref[3]:.2f}, q4={q_ref[4]:.2f}, q5={q_ref[5]:.2f})", fontsize=10)
+    handles = [Rectangle((0, 0), 1, 1, fc=c) for c in COLORS] + [
+        plt.Line2D([], [], marker="*", color="w", mec="k", ms=12, ls="")]
+    ax.legend(handles, INVALID_NAMES + ["side-pinch pose"], loc="upper right", fontsize=7, framealpha=0.9)
 
     # (c) category breakdown and singular-value distribution
     ax = fig.add_subplot(gs[2])
@@ -232,43 +235,68 @@ def fig_joint_space(arm, Q, labels, sig, rng):
     return counts
 
 
-def fig_workspace(P, labels):
+def fig_workspace(P, labels, p_pinch):
     valid = P[labels == 0]
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5.4))
+    fig, axes = plt.subplots(1, 3, figsize=(18, 5.6), gridspec_kw=dict(width_ratios=[1.1, 1.1, 0.9]))
 
+    # (a) top view
     ax = axes[0]
     draw_table_top(ax)
     h = ax.hexbin(valid[:, 0], valid[:, 1], gridsize=60, extent=(-0.7, 0.8, -0.75, 0.75),
                   mincnt=1, cmap="Blues", alpha=0.85)
     ax.plot(0, 0, "k^", ms=9, label="arm base", zorder=5)
+    ax.plot([PAPER_CENTER[0] - PAPER_HALF, PAPER_CENTER[0] + PAPER_HALF], [RIGHT_EDGE_Y] * 2,
+            color="#e76f51", lw=3, zorder=6, label="right edge (scooped)")
+    ax.plot(*p_pinch[:2], "w*", ms=13, mec="k", zorder=7, label="side-pinch point")
     ax.plot([], [], color="#8d6e63", ls="--", label="table edge")
     ax.set_aspect("equal")
     ax.set_xlim(-0.7, 0.8)
     ax.set_ylim(-0.75, 0.75)
     ax.set_xlabel("x (m)")
     ax.set_ylabel("y (m)")
-    ax.set_title("(a) Top view: valid EE positions (density)")
+    ax.set_title("(a) Top view: valid EE positions")
     fig.colorbar(h, ax=ax, fraction=0.04, label="samples")
     ax.legend(loc="lower left", fontsize=8)
 
+    lift_kw = dict(arrowprops=dict(arrowstyle="->", color="#e76f51", lw=1.8))
+
+    # (b) side view through the edge plane
     ax = axes[1]
-    sl = valid[np.abs(valid[:, 1]) < 0.05]
+    sl = valid[np.abs(valid[:, 1] - RIGHT_EDGE_Y) < 0.03]
     h = ax.hexbin(sl[:, 0], sl[:, 2], gridsize=55, extent=(-0.7, 0.8, -0.3, 0.85),
                   mincnt=1, cmap="Blues", alpha=0.85)
     ax.add_patch(Rectangle((-0.06, -0.03), 0.8, 0.03, fc="#d9b38c", ec="#8d6e63"))
-    ax.plot([0.25, 0.35], [0.002, 0.002], color="k", lw=3, label="paper")
-    ax.axhline(LIFT_HEIGHT, color="#e76f51", ls="--", lw=1.2, label="lift target z = 0.5 m")
-    ax.annotate("", xy=(0.30, LIFT_HEIGHT), xytext=(0.30, 0.02),
-                arrowprops=dict(arrowstyle="->", color="#e76f51", lw=1.5))
+    ax.plot([0.25, 0.35], [0.002, 0.002], color="k", lw=3, label="paper (right edge)")
+    ax.axhline(LIFT_HEIGHT, color="#e76f51", ls="--", lw=1.2, label="lift target +0.5 m")
+    ax.annotate("", xy=(p_pinch[0], p_pinch[2] + LIFT_HEIGHT), xytext=(p_pinch[0], 0.02), **lift_kw)
+    ax.plot(p_pinch[0], p_pinch[2], "w*", ms=13, mec="k")
     ax.plot(0, 0.0, "k^", ms=9)
     ax.set_aspect("equal")
     ax.set_xlim(-0.7, 0.8)
     ax.set_ylim(-0.3, 0.85)
     ax.set_xlabel("x (m)")
     ax.set_ylabel("z (m)")
-    ax.set_title("(b) Side view, slice |y| < 5 cm")
+    ax.set_title(f"(b) Side view through the edge plane, |y - ({RIGHT_EDGE_Y:.2f})| < 3 cm")
     fig.colorbar(h, ax=ax, fraction=0.04, label="samples")
     ax.legend(loc="upper left", fontsize=8)
+
+    # (c) cross-section across the edge, looking from the base (robot's right on the right)
+    ax = axes[2]
+    sl = valid[np.abs(valid[:, 0] - p_pinch[0]) < 0.03]
+    h = ax.hexbin(-sl[:, 1], sl[:, 2], gridsize=40, extent=(-0.6, 0.6, -0.05, 0.85),
+                  mincnt=1, cmap="Blues", alpha=0.85)
+    ax.add_patch(Rectangle((-0.6, -0.03), 1.2, 0.03, fc="#d9b38c", ec="#8d6e63"))
+    ax.plot([-PAPER_HALF, PAPER_HALF], [0.002, 0.002], color="k", lw=3)
+    ax.axhline(LIFT_HEIGHT, color="#e76f51", ls="--", lw=1.2)
+    ax.annotate("", xy=(-p_pinch[1], p_pinch[2] + LIFT_HEIGHT), xytext=(-p_pinch[1], 0.02), **lift_kw)
+    ax.plot(-p_pinch[1], p_pinch[2], "w*", ms=13, mec="k")
+    ax.set_aspect("equal")
+    ax.set_xlim(-0.6, 0.6)
+    ax.set_ylim(-0.05, 0.85)
+    ax.set_xlabel("-y (m)  (robot's right →)")
+    ax.set_ylabel("z (m)")
+    ax.set_title(f"(c) Across the edge, |x - {p_pinch[0]:.2f}| < 3 cm")
+    fig.colorbar(h, ax=ax, fraction=0.05, label="samples")
     fig.tight_layout()
     fig.savefig(OUT / "workspace.png", dpi=150)
     plt.close(fig)
@@ -460,9 +488,11 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(0)
     arm = Arm()
+    p_pinch, R_pinch = scoop_target(PAPER_CENTER[0])
+    q_pinch, _ = solve_valid(arm, p_pinch, R_pinch, rng, starts=30)
     Q, labels, P, sig = sample_joint_space(arm, 60000, rng)
-    counts = fig_joint_space(arm, Q, labels, sig, rng)
-    fig_workspace(P, labels)
+    counts = fig_joint_space(arm, Q, labels, sig, q_pinch)
+    fig_workspace(P, labels, p_pinch)
     xs, leans, along, pitches, tilt, lift_pitches, zs, lift_map, path = scoop_feasibility(arm, rng)
     fig_task_space(xs, leans, along, pitches, tilt, lift_pitches, zs, lift_map, path)
     q_scoop, q_lift = render_poses(arm, rng)

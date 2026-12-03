@@ -1,0 +1,189 @@
+{
+  "sweep": {
+    "joint": {
+      "n": 25,
+      "planned": 25,
+      "success": 10,
+      "success_phase": 25,
+      "invalid_labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "tilt_med": 0.05002854359996529,
+      "drift_med": 1.635955613854845,
+      "jpath_med": 8.142248860609492,
+      "speed_med": 1.6377780148752241,
+      "sigma_med": 0.0019670260246574278,
+      "time_med": 0.030228595016524196
+    },
+    "cartesian": {
+      "n": 25,
+      "planned": 10,
+      "success": 10,
+      "success_phase": 10,
+      "invalid_labels": [],
+      "tilt_med": 0.19402313375684704,
+      "drift_med": 0.6872653335177596,
+      "jpath_med": 8.745523914338067,
+      "speed_med": 2.6275575290463706,
+      "sigma_med": 0.03873188317312719,
+      "time_med": 0.11807205795776099
+    },
+    "rrt": {
+      "n": 25,
+      "planned": 25,
+      "success": 10,
+      "success_phase": 25,
+      "invalid_labels": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "tilt_med": 0.043531668264361216,
+      "drift_med": 0.2074586889751265,
+      "jpath_med": 8.517004037096044,
+      "speed_med": 1.6380285855210008,
+      "sigma_med": 0.002081093691866202,
+      "time_med": 0.1234291479922831
+    }
+  },
+  "nominal": {
+    "joint": {
+      "kinematic": {
+        "valid": true,
+        "valid_phase_aware": true,
+        "first_invalid": 0,
+        "sigma_min": 0.03263602838895928,
+        "tilt_contact_max_deg": 0.040631708971800955,
+        "descend_drift_mm": 1.6823007266163055,
+        "joint_path_rad": 7.288452497339364,
+        "ee_path_m": 0.7335785945432192,
+        "peak_joint_speed": 1.2938746338002183
+      },
+      "sim": {
+        "max_tracking_err_rad": 0.06291707839455674,
+        "max_hinge_deg": 9.713358695815261e-05,
+        "nonfinger_table_contact_steps": 0,
+        "paper_min_z_end_m": 0.0002752943773743242,
+        "paper_mean_z_end_m": 0.000412784760483571,
+        "lifted": false
+      }
+    },
+    "cartesian": {
+      "kinematic": {
+        "valid": true,
+        "valid_phase_aware": true,
+        "first_invalid": 0,
+        "sigma_min": 0.03263602838895928,
+        "tilt_contact_max_deg": 1.3678138814617513,
+        "descend_drift_mm": 1.087248352014327,
+        "joint_path_rad": 7.892654451769787,
+        "ee_path_m": 0.6806427031445732,
+        "peak_joint_speed": 2.547456034975953
+      },
+      "sim": {
+        "max_tracking_err_rad": 0.07490267583641386,
+        "max_hinge_deg": 0.001365983302685964,
+        "nonfinger_table_contact_steps": 0,
+        "paper_min_z_end_m": 7.804046538627003e-05,
+        "paper_mean_z_end_m": 0.00039470471377913937,
+        "lifted": false
+      }
+    },
+    "rrt": {
+      "kinematic": {
+        "valid": true,
+        "valid_phase_aware": true,
+        "first_invalid": 0,
+        "sigma_min": 0.03263602838895928,
+        "tilt_contact_max_deg": 0.040631708971800955,
+        "descend_drift_mm": 0.12384032061106238,
+        "joint_path_rad": 7.659829510530393,
+        "ee_path_m": 0.7231683032152574,
+        "peak_joint_speed": 1.2938746338002238
+      },
+      "sim": {
+        "max_tracking_err_rad": 0.06291707839455674,
+        "max_hinge_deg": 9.713358695815262e-05,
+        "nonfinger_table_contact_steps": 0,
+        "paper_min_z_end_m": 0.0002603640253270882,
+        "paper_mean_z_end_m": 0.00041652230400509443,
+        "lifted": false
+      }
+    }
+  },
+  "edge_xs": [
+    0.26,
+    0.28,
+    0.3,
+    0.31999999999999995,
+    0.33999999999999997
+  ],
+  "starts": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      2.002,
+      1.286,
+      1.295,
+      -1.484,
+      0.796,
+      0.24
+    ],
+    [
+      0.098,
+      0.364,
+      1.469,
+      0.869,
+      0.355,
+      2.622
+    ],
+    [
+      0.568,
+      0.817,
+      1.979,
+      0.03,
+      0.034,
+      1.59
+    ],
+    [
+      -1.886,
+      0.256,
+      2.015,
+      1.135,
+      1.183,
+      -0.176
+    ]
+  ]
+}
