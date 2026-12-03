@@ -12,7 +12,9 @@
 > scooped (the tip goes under the sheet during the close) and clamped (paper forces along the
 > closing direction from both sides). 50/50 in the pose sweep. This replaces the 85° choice of
 > §3.4, which only trapped the sheet, and the original 30 mm, perpendicular, 0.5 m definition
-> below, which is kept for the analysis it produced.
+> below, which is kept for the analysis it produced. The task lives in
+> [`config/scoop_task.json`](../trossen_arm_mujoco/config/scoop_task.json); the fingertip–table
+> friction is set in the scene.
 
 **Original task.** The 10 cm × 10 cm, 80 gsm sheet lies at x ∈ [0.25, 0.35], y ∈ [−0.05, 0.05] on the table
 (z = 0). Scoop its **right edge** (y = −0.05: the robot's right, looking from the base along +x) with

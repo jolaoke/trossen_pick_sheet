@@ -63,4 +63,17 @@
 
     <geom name="floor" pos="0 0 -0.75" size="0 0 0.05" type="plane" material="groundplane"/>
   </worldbody>
+
+  <!-- Compliant fingertip on the tabletop: sliding friction 0.3 (a hard plastic tip on a table; the
+       geoms' default would give max(1.0, 1.0) = 1.0). The pose sweep that chose the controller-test
+       grasp used this value (docs/pose_sweep.md). Explicit pairs replace the default contacts, so the
+       exclude drops the fingertip-table pairs the collision filter would also generate. Fingertip-paper
+       friction is unchanged: the paper's priority="1" value, 0.4. -->
+  <contact>
+    <exclude body1="finger_distal_right" body2="table"/>
+    <pair geom1="finger_distal_right_geom_0" geom2="table_top" condim="3" friction="0.3 0.3 0.005 0.0001 0.0001"/>
+    <pair geom1="finger_distal_right_geom_1" geom2="table_top" condim="3" friction="0.3 0.3 0.005 0.0001 0.0001"/>
+    <pair geom1="finger_distal_right_geom_2" geom2="table_top" condim="3" friction="0.3 0.3 0.005 0.0001 0.0001"/>
+    <pair geom1="finger_distal_right_geom_3" geom2="table_top" condim="3" friction="0.3 0.3 0.005 0.0001 0.0001"/>
+  </contact>
 </mujoco>

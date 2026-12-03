@@ -1,0 +1,46 @@
+{
+  "name": "scoop_and_lift_paper_edge",
+  "description": "Scoop the right edge of the 10 x 10 cm sheet with the compliant fingertip, clamp it and lift it. Chosen by the pose sweep (docs/pose_sweep.md, 3 Dec 2026).",
+  "scene": "trossen_arm_mujoco/assets/wxai/scene_wxai_paper.xml",
+  "grasp": {
+    "opening_per_carriage_m": 0.034,
+    "approach_deg": 80,
+    "fingertip_bend_deg": 50,
+    "fingertip_press_m": 0.01104,
+    "tip_outside_edge_m": 0.012,
+    "grasp_point": "middle of the sheet's right edge, gripper yaw square to the edge"
+  },
+  "gripper": {
+    "closed_m": -0.002,
+    "close_s": 2.0,
+    "squeeze_s": 1.0
+  },
+  "arm": {
+    "start": "home",
+    "lower_while_closing_fraction": 0.5,
+    "extra_push_while_closing_m": 0.0
+  },
+  "phases": {
+    "approach_s": 2.5,
+    "descend_s": 1.5,
+    "peel_m": 0.05,
+    "peel_s": 2.0,
+    "lift_speed_m_s": 0.023333,
+    "hold_s": 1.0
+  },
+  "lift": {
+    "ee_height_m": 0.2,
+    "pitch_level_at_m": 0.5
+  },
+  "randomization": {
+    "shift_along_edge_m": 0.01,
+    "yaw_deg": 5.0,
+    "aim_error_m": 0.002
+  },
+  "success": {
+    "grip_min_n": 0.02,
+    "scoop_normal_z": 0.3,
+    "scoop_min_s": 0.05,
+    "clamp_along": 0.5
+  }
+}

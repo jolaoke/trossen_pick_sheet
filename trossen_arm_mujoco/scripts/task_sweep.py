@@ -29,7 +29,8 @@ seeded per episode index), and the planner aims at the placed edge.
 Usage:
     .venv/bin/python trossen_arm_mujoco/scripts/task_sweep.py calibrate
     .venv/bin/python trossen_arm_mujoco/scripts/task_sweep.py episode --opening 34 --approach 80 --tip 50
-    .venv/bin/python trossen_arm_mujoco/scripts/task_sweep.py view --tip-table-mu 0.3 --speed 0.25
+    .venv/bin/python trossen_arm_mujoco/scripts/task_sweep.py task --episodes 20
+    .venv/bin/python trossen_arm_mujoco/scripts/task_sweep.py view --task --speed 0.25
     .venv/bin/python trossen_arm_mujoco/scripts/task_sweep.py sweep --episodes 10
     .venv/bin/python trossen_arm_mujoco/scripts/task_sweep.py rerun --top 10 --episodes 100
 """
@@ -53,6 +54,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scoop_trajectories import DT, cartesian_segment, joint_segment, min_jerk  # noqa: E402
 from task_space_analysis import ARM_DOF, PAPER_HALF, ROOT, SCENE, Arm, gripper_rotation, solve_valid  # noqa: E402
 
+sys.path.insert(0, str(ROOT))
+from trossen_arm_mujoco.src.scoop_task import DEFAULT_PATH as TASK_PATH, load_task  # noqa: E402
+
 OUT = ROOT / "results" / "task_sweep"
 
 OPENINGS_MM = list(range(20, 37, 2))
@@ -65,6 +69,7 @@ CLOSED = -0.002  # m per carriage: negative closed offset, as on the real robot
 KEEP_TIP_DOWN = 0.5
 CLOSE_PUSH_MM = 0.0  # extra descent while closing, on top of KEEP_TIP_DOWN (set per run)
 T_APPROACH, T_DESCEND, T_CLOSE, T_SQUEEZE, T_PEEL, T_HOLD = 2.5, 1.5, 2.0, 1.0, 2.0, 1.0
+PEEL_M = 0.05
 LIFT_SPEED = 0.07 / 3.0  # m/s: the working lift went 5 -> 12 cm in 3 s
 LEVEL_AT = 0.5  # m: pitch reaches level at this height (plan section 3), so 40 % of the way at 0.2 m
 SHIFT_MM, YAW_DEG = 10.0, 5.0
@@ -213,32 +218,65 @@ class Sim:
 
 
 def tip_table_model(mu):
-    """Scene with the compliant fingertip's sliding friction against the table set to `mu`
-    (default: max of the two geoms = 1.0). Explicit pairs replace the default contact, so an
-    exclude drops the fingertip-table pairs the collision filter would otherwise also make.
-    Fingertip-paper friction is unchanged (the paper's priority="1" value, 0.4)."""
-    spec = mujoco.MjSpec.from_file(str(SCENE))
-    body = spec.body("finger_distal_right")
-    for i, g in enumerate(body.geoms):
-        if not (g.contype or g.conaffinity):
-            continue
-        g.name = g.name or f"finger_distal_right_contact_{i}"
-        pair = spec.add_pair()
-        pair.geomname1, pair.geomname2 = g.name, "table_top"
-        pair.friction = [mu, mu, 0.005, 0.0001, 0.0001]
-        pair.condim = 3
-    ex = spec.add_exclude()
-    ex.bodyname1, ex.bodyname2 = "finger_distal_right", "table"
-    return spec.compile()
+    """Scene with the compliant fingertip's sliding friction against the table set to `mu`. The
+    scene sets it to 0.3 with explicit fingertip-table contact pairs; this changes those pairs.
+    (The first sweep ran before the pairs existed, at the geoms' default of 1.0: pass 1.0 to
+    reproduce it.) Fingertip-paper friction is unchanged (the paper's priority="1" value, 0.4)."""
+    m = mujoco.MjModel.from_xml_path(str(SCENE))
+    distal = m.body("finger_distal_right").id
+    rows = [i for i in range(m.npair) if m.geom_bodyid[m.pair_geom1[i]] == distal]
+    if not rows:
+        raise RuntimeError("scene has no fingertip-table contact pairs")
+    m.pair_friction[rows, :2] = mu
+    return m
 
 
 SIM: Sim | None = None
 
 
-def _init_worker(tip_table_mu=None, close_push_mm=0.0):
+def _init_worker(tip_table_mu=None, close_push_mm=0.0, task_path=None):
     global SIM, CLOSE_PUSH_MM
     SIM = Sim(tip_table_mu)
     CLOSE_PUSH_MM = close_push_mm
+    if task_path is not None:
+        apply_task(load_task(task_path))
+
+
+def apply_task(task):
+    """Set this module's phase, lift, randomization and success constants from a ScoopTask, so
+    plan/simulate2/_episode2_job run exactly the configured task."""
+    g = globals()
+    g.update(CLOSED=task.gripper.closed_m, T_CLOSE=task.gripper.close_s, T_SQUEEZE=task.gripper.squeeze_s,
+             KEEP_TIP_DOWN=task.arm.lower_while_closing_fraction,
+             CLOSE_PUSH_MM=task.arm.extra_push_while_closing_m * 1e3,
+             T_APPROACH=task.phases.approach_s, T_DESCEND=task.phases.descend_s, PEEL_M=task.phases.peel_m,
+             T_PEEL=task.phases.peel_s, LIFT_SPEED=task.phases.lift_speed_m_s, T_HOLD=task.phases.hold_s,
+             LIFT_Z=task.lift.ee_height_m, LEVEL_AT=task.lift.pitch_level_at_m,
+             SHIFT_MM=task.randomization.shift_along_edge_m * 1e3, YAW_DEG=task.randomization.yaw_deg,
+             AIM_MM=task.randomization.aim_error_m * 1e3, GRIP_MIN_N=task.success.grip_min_n,
+             SCOOP_NZ=task.success.scoop_normal_z, SCOOP_S=task.success.scoop_min_s,
+             CLAMP_ALONG=task.success.clamp_along)
+    if task.scene.resolve() != Path(SCENE).resolve():
+        raise ValueError(f"task scene {task.scene} differs from {SCENE}")
+
+
+def task_job(task, seed):
+    """Episode job tuple for the configured task (mm / deg units, as the sweep uses)."""
+    gr = task.grasp
+    return (round(gr.opening_per_carriage_m * 1e3), gr.approach_deg, gr.fingertip_bend_deg,
+            gr.tip_outside_edge_m * 1e3, gr.fingertip_press_m * 1e3, seed)
+
+
+def run_task(task_path, episodes, seed0, workers):
+    """Run the configured task for `episodes` sheet placements and print the success checks."""
+    task = load_task(task_path)
+    jobs = [task_job(task, seed0 + i) for i in range(episodes)]
+    with mp.Pool(min(workers, episodes), _init_worker, (None, 0.0, task_path)) as pool:
+        rows = pool.map(_episode2_job, jobs, chunksize=1)
+    s = summarize2(rows)[0]
+    print(f"{task.name}: {s['success']}/{s['n']} success [{s['ci95'][0]:.2f}-{s['ci95'][1]:.2f}]; lifted {s['lifted']}, "
+          f"scooped {s['scooped']}, clamped {s['clamped']}; median grip {s['grip_median']} N; outcomes {s['outcomes']}")
+    return s
 
 
 # ------------------------------------------------------------------------------------ plan
@@ -280,15 +318,15 @@ def plan(sim, opening_mm, approach_deg, press_mm, edge, yaw, through="all", tip_
         p_down = p - [0, 0, KEEP_TIP_DOWN * open_m * np.sin(lean) + CLOSE_PUSH_MM / 1e3]
         down = cartesian_segment(arm, descend[-1], p, R, p_down, R, T_CLOSE)
         peel = None if down is None else cartesian_segment(
-            arm, down[-1], p_down, R, p_down + [0, 0, 0.05], R, T_PEEL)
+            arm, down[-1], p_down, R, p_down + [0, 0, PEEL_M], R, T_PEEL)
         if peel is None:
             return None, "IK lost the close or peel"
         # Pitch toward level in proportion to height, as in plan section 3 (level at LEVEL_AT).
         p_top = np.array([p[0], p[1], LIFT_Z])
         frac = min(1.0, LIFT_Z / LEVEL_AT)
         R_top = Slerp([0, 1], Rotation.from_matrix([R, gripper_rotation(pitch=0.0, yaw=yaw)]))([frac]).as_matrix()[0]
-        t_lift = (LIFT_Z - (p_down[2] + 0.05)) / LIFT_SPEED
-        lift = cartesian_segment(arm, peel[-1], p_down + [0, 0, 0.05], R, p_top, R_top, t_lift)
+        t_lift = (LIFT_Z - (p_down[2] + PEEL_M)) / LIFT_SPEED
+        lift = cartesian_segment(arm, peel[-1], p_down + [0, 0, PEEL_M], R, p_top, R_top, t_lift)
         if lift is None:
             return None, "IK lost the lift"
         segs = [approach, descend, np.vstack([down, hold(down[-1], T_SQUEEZE)]),
@@ -743,10 +781,14 @@ def stage_sweep(workers):
 
 
 def view(opening, approach, tip, seed, offset_mm, press_mm, tip_table_mu, speed, close_push_mm=0.0,
-         bend=None, tip_out_mm=None):
+         bend=None, tip_out_mm=None, task_path=None):
     """Play one episode in the MuJoCo viewer, looping; prints each phase and the outcome."""
     import mujoco.viewer
-    _init_worker(tip_table_mu, close_push_mm)
+    _init_worker(tip_table_mu, close_push_mm, task_path)
+    if task_path is not None:
+        gr = load_task(task_path).grasp
+        opening, approach = round(gr.opening_per_carriage_m * 1e3), gr.approach_deg
+        bend, tip_out_mm, press_mm = gr.fingertip_bend_deg, gr.tip_outside_edge_m * 1e3, gr.fingertip_press_m * 1e3
     sim = SIM
     m, d = sim.m, sim.d
     if press_mm is None and bend is not None:
@@ -760,6 +802,9 @@ def view(opening, approach, tip, seed, offset_mm, press_mm, tip_table_mu, speed,
             sys.exit(f"Unreachable: {c['reason']}")
         press_mm = c["press_mm"]
     shift, yaw = placement(seed) if seed is not None else (0.0, 0.0)
+    if task_path is not None and seed is not None:  # the task's randomization, aiming error included
+        shift, yaw, aim = placement2(seed)
+        tip_out_mm += aim
 
     def reset():
         mujoco.mj_resetData(m, d)
@@ -778,9 +823,9 @@ def view(opening, approach, tip, seed, offset_mm, press_mm, tip_table_mu, speed,
 
     q_ref, g_ref, phase, edge = reset()
     t_ref = np.arange(len(q_ref)) * DT
-    mu = "1.0 (default)" if tip_table_mu is None else f"{tip_table_mu:g}"
+    mu = "0.3 (scene)" if tip_table_mu is None else f"{tip_table_mu:g}"
     what = f"bend {bend} deg" if bend is not None else f"tip {tip} deg"
-    where = f"tip {tip_out_mm:g} mm outside the edge" if tip_out_mm is not None else f"offset {offset_mm:g} mm"
+    where = f"tip {tip_out_mm:.1f} mm outside the edge" if tip_out_mm is not None else f"offset {offset_mm:g} mm"
     print(f"opening {opening} mm/carriage, approach {approach} deg, {what} (press {press_mm:g} mm), {where}, "
           f"sheet shift {shift * 1e3:+.1f} mm yaw {np.degrees(yaw):+.1f} deg, "
           f"fingertip-table friction {mu}, extra push while closing {close_push_mm:g} mm: "
@@ -829,7 +874,7 @@ def main():
     e.add_argument("--press-mm", type=float, default=None, help="override the calibrated fingertip press")
     e.add_argument("--name", default="episode", help="output file prefix")
     e.add_argument("--tip-table-mu", type=float, default=None,
-                   help="compliant fingertip-table sliding friction (default: 1.0 from the geoms)")
+                   help="compliant fingertip-table sliding friction (default: the scene's 0.3)")
     e.add_argument("--close-push-mm", type=float, default=0.0,
                    help="extra descent while closing, on top of half the fingertip's rise")
     v = sub.add_parser("view", help="play one episode in the MuJoCo viewer")
@@ -846,6 +891,12 @@ def main():
     v.add_argument("--bend", type=int, default=None, help="scoop sweep: fingertip bend (deg), uses its calibration")
     v.add_argument("--tip-out-mm", type=float, default=None,
                    help="scoop sweep: compliant fingertip starts this far outside the edge")
+    v.add_argument("--task", nargs="?", const=str(TASK_PATH), default=None,
+                   help="play the configured task (default file: config/scoop_task.json); overrides the grasp options")
+    t = sub.add_parser("task", help="run the configured task for several sheet placements")
+    t.add_argument("--file", default=str(TASK_PATH))
+    t.add_argument("--episodes", type=int, default=20)
+    t.add_argument("--seed0", type=int, default=5000)
     sub.add_parser("calibrate2", help="scoop sweep: press depth per (opening, approach, bend)")
     sub.add_parser("stage", help="scoop sweep: staged 5 / 10 / 50 episode rounds")
     s = sub.add_parser("sweep")
@@ -870,7 +921,9 @@ def main():
         stage_sweep(args.workers)
     elif args.cmd == "view":
         view(args.opening, args.approach, args.tip, args.seed, args.offset_mm, args.press_mm,
-             args.tip_table_mu, args.speed, args.close_push_mm, args.bend, args.tip_out_mm)
+             args.tip_table_mu, args.speed, args.close_push_mm, args.bend, args.tip_out_mm, args.task)
+    elif args.cmd == "task":
+        run_task(args.file, args.episodes, args.seed0, args.workers)
     elif args.cmd == "sweep":
         configs =list(itertools.product(OPENINGS_MM, APPROACHES_DEG, TIPS_DEG))
         run_configs(configs, args.episodes, args.seed0, args.workers, "sweep")

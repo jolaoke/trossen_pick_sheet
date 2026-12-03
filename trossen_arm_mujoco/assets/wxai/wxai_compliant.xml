@@ -114,10 +114,10 @@
                             <joint name="right_finger_joint" pos="0 0 0" axis="0 0 1" type="hinge" range="0 1.39626" stiffness="0.0036" damping="0.01"/>
                             <inertial pos="0.00679067 0.00157981 0.00080377" quat="0.675584 -0.585630 -0.395749 -0.209771" mass="0.00119566" diaginertia="0.00000002 0.00000003 0.00000005" />
                             <geom class="visual" mesh="finger_distal_right"/>
-                            <geom class="collision" type="mesh" mesh="finger_distal_right_collision_0"/>
-                            <geom class="collision" type="mesh" mesh="finger_distal_right_collision_1"/>
-                            <geom class="collision" type="mesh" mesh="finger_distal_right_collision_2"/>
-                            <geom class="collision" type="mesh" mesh="finger_distal_right_collision_3"/>
+                            <geom name="finger_distal_right_geom_0" class="collision" type="mesh" mesh="finger_distal_right_collision_0"/>
+                            <geom name="finger_distal_right_geom_1" class="collision" type="mesh" mesh="finger_distal_right_collision_1"/>
+                            <geom name="finger_distal_right_geom_2" class="collision" type="mesh" mesh="finger_distal_right_collision_2"/>
+                            <geom name="finger_distal_right_geom_3" class="collision" type="mesh" mesh="finger_distal_right_collision_3"/>
                         </body>
                     </body>
 

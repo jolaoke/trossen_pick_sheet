@@ -33,6 +33,16 @@ PYGLFW_LIBRARY=$PWD/.venv/lib/python3.12/site-packages/glfw/x11/libglfw.so .venv
 The viewer loops and prints each phase and the outcome (minimum grip during the hold). Add
 `--seed N` to see one of the randomized sheet placements.
 
+The adopted task is stored in
+[`config/scoop_task.json`](../trossen_arm_mujoco/config/scoop_task.json) (loaded by
+[`src/scoop_task.py`](../trossen_arm_mujoco/src/scoop_task.py)); the fingertip–table friction of 0.3
+is part of the scene (`scene_wxai_paper.xml`). Run or watch the configured task with:
+
+```bash
+.venv/bin/python trossen_arm_mujoco/scripts/task_sweep.py task --episodes 20
+PYGLFW_LIBRARY=$PWD/.venv/lib/python3.12/site-packages/glfw/x11/libglfw.so .venv/bin/python trossen_arm_mujoco/scripts/task_sweep.py view --task --speed 0.25
+```
+
 ## Why this sweep
 
 The first sweep (§3.4 of [`scoop_task_plan.md`](scoop_task_plan.md)) fixed the gripper centre on
