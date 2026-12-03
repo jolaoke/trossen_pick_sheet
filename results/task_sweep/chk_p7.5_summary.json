@@ -1,0 +1,48 @@
+{
+ "meta": {
+  "git": "2220c5a",
+  "episodes": 20,
+  "seed0": 2000,
+  "offset_mm": 0.0,
+  "lift_z": 0.2,
+  "closed": -0.002,
+  "keep_tip_down": 0.5,
+  "timings": {
+   "approach": 2.5,
+   "descend": 1.5,
+   "close": 2.0,
+   "squeeze": 1.0,
+   "peel": 2.0,
+   "lift_speed": 0.023333333333333334,
+   "hold": 1.0
+  },
+  "placement": {
+   "shift_mm": 10.0,
+   "yaw_deg": 5.0
+  },
+  "grip_min_n": 0.02,
+  "wall_s": 38
+ },
+ "configs": [
+  {
+   "opening": 36,
+   "approach": 85,
+   "tip": 50,
+   "press": 7.5,
+   "n": 20,
+   "success": 19,
+   "rate": 0.95,
+   "ci95": [
+    0.764,
+    0.991
+   ],
+   "outcomes": {
+    "success": 19,
+    "not grasped": 1
+   },
+   "tip_at_close_mean": 57.0,
+   "hold_grip_min_median": 0.03
+  }
+ ],
+ "unreachable": []
+}

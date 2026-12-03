@@ -1,0 +1,866 @@
+{
+ "20,70,30": {
+  "feasible": false,
+  "reason": "left finger 5.2 mm above the paper"
+ },
+ "20,70,40": {
+  "feasible": false,
+  "reason": "left finger 2.2 mm above the paper"
+ },
+ "20,70,50": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "20,70,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "20,70,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "20,70,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "20,75,30": {
+  "feasible": false,
+  "reason": "left finger 1.9 mm above the paper"
+ },
+ "20,75,40": {
+  "feasible": true,
+  "press_mm": 9.01
+ },
+ "20,75,50": {
+  "feasible": false,
+  "reason": "max bend 47 deg"
+ },
+ "20,75,60": {
+  "feasible": false,
+  "reason": "max bend 47 deg"
+ },
+ "20,75,70": {
+  "feasible": false,
+  "reason": "max bend 47 deg"
+ },
+ "20,75,80": {
+  "feasible": false,
+  "reason": "max bend 47 deg"
+ },
+ "20,80,30": {
+  "feasible": true,
+  "press_mm": 5.87
+ },
+ "20,80,40": {
+  "feasible": false,
+  "reason": "max bend 38 deg"
+ },
+ "20,80,50": {
+  "feasible": false,
+  "reason": "max bend 38 deg"
+ },
+ "20,80,60": {
+  "feasible": false,
+  "reason": "max bend 38 deg"
+ },
+ "20,80,70": {
+  "feasible": false,
+  "reason": "max bend 38 deg"
+ },
+ "20,80,80": {
+  "feasible": false,
+  "reason": "max bend 38 deg"
+ },
+ "20,85,30": {
+  "feasible": false,
+  "reason": "max bend 26 deg"
+ },
+ "20,85,40": {
+  "feasible": false,
+  "reason": "max bend 26 deg"
+ },
+ "20,85,50": {
+  "feasible": false,
+  "reason": "max bend 26 deg"
+ },
+ "20,85,60": {
+  "feasible": false,
+  "reason": "max bend 26 deg"
+ },
+ "20,85,70": {
+  "feasible": false,
+  "reason": "max bend 26 deg"
+ },
+ "20,85,80": {
+  "feasible": false,
+  "reason": "max bend 26 deg"
+ },
+ "22,70,30": {
+  "feasible": false,
+  "reason": "left finger 6.6 mm above the paper"
+ },
+ "22,70,40": {
+  "feasible": false,
+  "reason": "left finger 3.5 mm above the paper"
+ },
+ "22,70,50": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "22,70,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "22,70,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "22,70,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "22,75,30": {
+  "feasible": false,
+  "reason": "left finger 2.9 mm above the paper"
+ },
+ "22,75,40": {
+  "feasible": true,
+  "press_mm": 9.0
+ },
+ "22,75,50": {
+  "feasible": true,
+  "press_mm": 11.98
+ },
+ "22,75,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "22,75,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "22,75,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "22,80,30": {
+  "feasible": true,
+  "press_mm": 5.87
+ },
+ "22,80,40": {
+  "feasible": false,
+  "reason": "other parts push 5.9 N"
+ },
+ "22,80,50": {
+  "feasible": false,
+  "reason": "max bend 41 deg"
+ },
+ "22,80,60": {
+  "feasible": false,
+  "reason": "max bend 41 deg"
+ },
+ "22,80,70": {
+  "feasible": false,
+  "reason": "max bend 41 deg"
+ },
+ "22,80,80": {
+  "feasible": false,
+  "reason": "max bend 41 deg"
+ },
+ "22,85,30": {
+  "feasible": false,
+  "reason": "max bend 28 deg"
+ },
+ "22,85,40": {
+  "feasible": false,
+  "reason": "max bend 28 deg"
+ },
+ "22,85,50": {
+  "feasible": false,
+  "reason": "max bend 28 deg"
+ },
+ "22,85,60": {
+  "feasible": false,
+  "reason": "max bend 28 deg"
+ },
+ "22,85,70": {
+  "feasible": false,
+  "reason": "max bend 28 deg"
+ },
+ "22,85,80": {
+  "feasible": false,
+  "reason": "max bend 28 deg"
+ },
+ "24,70,30": {
+  "feasible": false,
+  "reason": "left finger 7.9 mm above the paper"
+ },
+ "24,70,40": {
+  "feasible": false,
+  "reason": "left finger 4.9 mm above the paper"
+ },
+ "24,70,50": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "24,70,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "24,70,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "24,70,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "24,75,30": {
+  "feasible": false,
+  "reason": "left finger 3.9 mm above the paper"
+ },
+ "24,75,40": {
+  "feasible": false,
+  "reason": "left finger 1.9 mm above the paper"
+ },
+ "24,75,50": {
+  "feasible": true,
+  "press_mm": 11.89
+ },
+ "24,75,60": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "24,75,70": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "24,75,80": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "24,80,30": {
+  "feasible": false,
+  "reason": "left finger 0.9 mm above the paper"
+ },
+ "24,80,40": {
+  "feasible": true,
+  "press_mm": 8.35
+ },
+ "24,80,50": {
+  "feasible": false,
+  "reason": "max bend 43 deg"
+ },
+ "24,80,60": {
+  "feasible": false,
+  "reason": "max bend 43 deg"
+ },
+ "24,80,70": {
+  "feasible": false,
+  "reason": "max bend 43 deg"
+ },
+ "24,80,80": {
+  "feasible": false,
+  "reason": "max bend 43 deg"
+ },
+ "24,85,30": {
+  "feasible": false,
+  "reason": "max bend 29 deg"
+ },
+ "24,85,40": {
+  "feasible": false,
+  "reason": "max bend 29 deg"
+ },
+ "24,85,50": {
+  "feasible": false,
+  "reason": "max bend 29 deg"
+ },
+ "24,85,60": {
+  "feasible": false,
+  "reason": "max bend 29 deg"
+ },
+ "24,85,70": {
+  "feasible": false,
+  "reason": "max bend 29 deg"
+ },
+ "24,85,80": {
+  "feasible": false,
+  "reason": "max bend 29 deg"
+ },
+ "26,70,30": {
+  "feasible": false,
+  "reason": "left finger 9.3 mm above the paper"
+ },
+ "26,70,40": {
+  "feasible": false,
+  "reason": "left finger 6.3 mm above the paper"
+ },
+ "26,70,50": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "26,70,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "26,70,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "26,70,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "26,75,30": {
+  "feasible": false,
+  "reason": "left finger 4.9 mm above the paper"
+ },
+ "26,75,40": {
+  "feasible": false,
+  "reason": "left finger 2.9 mm above the paper"
+ },
+ "26,75,50": {
+  "feasible": true,
+  "press_mm": 11.89
+ },
+ "26,75,60": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "26,75,70": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "26,75,80": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "26,80,30": {
+  "feasible": false,
+  "reason": "left finger 1.6 mm above the paper"
+ },
+ "26,80,40": {
+  "feasible": true,
+  "press_mm": 8.28
+ },
+ "26,80,50": {
+  "feasible": false,
+  "reason": "max bend 45 deg"
+ },
+ "26,80,60": {
+  "feasible": false,
+  "reason": "max bend 45 deg"
+ },
+ "26,80,70": {
+  "feasible": false,
+  "reason": "max bend 45 deg"
+ },
+ "26,80,80": {
+  "feasible": false,
+  "reason": "max bend 45 deg"
+ },
+ "26,85,30": {
+  "feasible": false,
+  "reason": "other parts push 7.5 N"
+ },
+ "26,85,40": {
+  "feasible": false,
+  "reason": "max bend 31 deg"
+ },
+ "26,85,50": {
+  "feasible": false,
+  "reason": "max bend 31 deg"
+ },
+ "26,85,60": {
+  "feasible": false,
+  "reason": "max bend 31 deg"
+ },
+ "26,85,70": {
+  "feasible": false,
+  "reason": "max bend 31 deg"
+ },
+ "26,85,80": {
+  "feasible": false,
+  "reason": "max bend 31 deg"
+ },
+ "28,70,30": {
+  "feasible": false,
+  "reason": "left finger 10.7 mm above the paper"
+ },
+ "28,70,40": {
+  "feasible": false,
+  "reason": "left finger 7.6 mm above the paper"
+ },
+ "28,70,50": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "28,70,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "28,70,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "28,70,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "28,75,30": {
+  "feasible": false,
+  "reason": "left finger 6.0 mm above the paper"
+ },
+ "28,75,40": {
+  "feasible": false,
+  "reason": "left finger 3.9 mm above the paper"
+ },
+ "28,75,50": {
+  "feasible": false,
+  "reason": "left finger 0.9 mm above the paper"
+ },
+ "28,75,60": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "28,75,70": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "28,75,80": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "28,80,30": {
+  "feasible": false,
+  "reason": "left finger 2.3 mm above the paper"
+ },
+ "28,80,40": {
+  "feasible": true,
+  "press_mm": 8.27
+ },
+ "28,80,50": {
+  "feasible": false,
+  "reason": "max bend 48 deg"
+ },
+ "28,80,60": {
+  "feasible": false,
+  "reason": "max bend 48 deg"
+ },
+ "28,80,70": {
+  "feasible": false,
+  "reason": "max bend 48 deg"
+ },
+ "28,80,80": {
+  "feasible": false,
+  "reason": "max bend 48 deg"
+ },
+ "28,85,30": {
+  "feasible": true,
+  "press_mm": 5.83
+ },
+ "28,85,40": {
+  "feasible": false,
+  "reason": "max bend 32 deg"
+ },
+ "28,85,50": {
+  "feasible": false,
+  "reason": "max bend 32 deg"
+ },
+ "28,85,60": {
+  "feasible": false,
+  "reason": "max bend 32 deg"
+ },
+ "28,85,70": {
+  "feasible": false,
+  "reason": "max bend 32 deg"
+ },
+ "28,85,80": {
+  "feasible": false,
+  "reason": "max bend 32 deg"
+ },
+ "30,70,30": {
+  "feasible": false,
+  "reason": "left finger 12.0 mm above the paper"
+ },
+ "30,70,40": {
+  "feasible": false,
+  "reason": "left finger 9.0 mm above the paper"
+ },
+ "30,70,50": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "30,70,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "30,70,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "30,70,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "30,75,30": {
+  "feasible": false,
+  "reason": "left finger 7.0 mm above the paper"
+ },
+ "30,75,40": {
+  "feasible": false,
+  "reason": "left finger 5.0 mm above the paper"
+ },
+ "30,75,50": {
+  "feasible": false,
+  "reason": "left finger 2.0 mm above the paper"
+ },
+ "30,75,60": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "30,75,70": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "30,75,80": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "30,80,30": {
+  "feasible": false,
+  "reason": "left finger 2.9 mm above the paper"
+ },
+ "30,80,40": {
+  "feasible": true,
+  "press_mm": 8.27
+ },
+ "30,80,50": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "30,80,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "30,80,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "30,80,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "30,85,30": {
+  "feasible": true,
+  "press_mm": 5.61
+ },
+ "30,85,40": {
+  "feasible": false,
+  "reason": "max bend 34 deg"
+ },
+ "30,85,50": {
+  "feasible": false,
+  "reason": "max bend 34 deg"
+ },
+ "30,85,60": {
+  "feasible": false,
+  "reason": "max bend 34 deg"
+ },
+ "30,85,70": {
+  "feasible": false,
+  "reason": "max bend 34 deg"
+ },
+ "30,85,80": {
+  "feasible": false,
+  "reason": "max bend 34 deg"
+ },
+ "32,70,30": {
+  "feasible": false,
+  "reason": "left finger 13.4 mm above the paper"
+ },
+ "32,70,40": {
+  "feasible": false,
+  "reason": "left finger 10.4 mm above the paper"
+ },
+ "32,70,50": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "32,70,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "32,70,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "32,70,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "32,75,30": {
+  "feasible": false,
+  "reason": "left finger 8.0 mm above the paper"
+ },
+ "32,75,40": {
+  "feasible": false,
+  "reason": "left finger 6.0 mm above the paper"
+ },
+ "32,75,50": {
+  "feasible": false,
+  "reason": "left finger 3.0 mm above the paper"
+ },
+ "32,75,60": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "32,75,70": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "32,75,80": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "32,80,30": {
+  "feasible": false,
+  "reason": "left finger 3.6 mm above the paper"
+ },
+ "32,80,40": {
+  "feasible": false,
+  "reason": "left finger 0.5 mm above the paper"
+ },
+ "32,80,50": {
+  "feasible": true,
+  "press_mm": 11.05
+ },
+ "32,80,60": {
+  "feasible": false,
+  "reason": "max bend 52 deg"
+ },
+ "32,80,70": {
+  "feasible": false,
+  "reason": "max bend 52 deg"
+ },
+ "32,80,80": {
+  "feasible": false,
+  "reason": "max bend 52 deg"
+ },
+ "32,85,30": {
+  "feasible": true,
+  "press_mm": 5.57
+ },
+ "32,85,40": {
+  "feasible": false,
+  "reason": "max bend 35 deg"
+ },
+ "32,85,50": {
+  "feasible": false,
+  "reason": "max bend 35 deg"
+ },
+ "32,85,60": {
+  "feasible": false,
+  "reason": "max bend 35 deg"
+ },
+ "32,85,70": {
+  "feasible": false,
+  "reason": "max bend 35 deg"
+ },
+ "32,85,80": {
+  "feasible": false,
+  "reason": "max bend 35 deg"
+ },
+ "34,70,30": {
+  "feasible": false,
+  "reason": "left finger 14.8 mm above the paper"
+ },
+ "34,70,40": {
+  "feasible": false,
+  "reason": "left finger 11.7 mm above the paper"
+ },
+ "34,70,50": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "34,70,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "34,70,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "34,70,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "34,75,30": {
+  "feasible": false,
+  "reason": "left finger 9.1 mm above the paper"
+ },
+ "34,75,40": {
+  "feasible": false,
+  "reason": "left finger 7.0 mm above the paper"
+ },
+ "34,75,50": {
+  "feasible": false,
+  "reason": "left finger 4.0 mm above the paper"
+ },
+ "34,75,60": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "34,75,70": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "34,75,80": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "34,80,30": {
+  "feasible": false,
+  "reason": "left finger 4.3 mm above the paper"
+ },
+ "34,80,40": {
+  "feasible": false,
+  "reason": "left finger 1.2 mm above the paper"
+ },
+ "34,80,50": {
+  "feasible": true,
+  "press_mm": 11.04
+ },
+ "34,80,60": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "34,80,70": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "34,80,80": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "34,85,30": {
+  "feasible": true,
+  "press_mm": 5.59
+ },
+ "34,85,40": {
+  "feasible": false,
+  "reason": "max bend 37 deg"
+ },
+ "34,85,50": {
+  "feasible": false,
+  "reason": "max bend 37 deg"
+ },
+ "34,85,60": {
+  "feasible": false,
+  "reason": "max bend 37 deg"
+ },
+ "34,85,70": {
+  "feasible": false,
+  "reason": "max bend 37 deg"
+ },
+ "34,85,80": {
+  "feasible": false,
+  "reason": "max bend 37 deg"
+ },
+ "36,70,30": {
+  "feasible": false,
+  "reason": "left finger 16.1 mm above the paper"
+ },
+ "36,70,40": {
+  "feasible": false,
+  "reason": "left finger 13.1 mm above the paper"
+ },
+ "36,70,50": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "36,70,60": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "36,70,70": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "36,70,80": {
+  "feasible": false,
+  "reason": "max bend 50 deg"
+ },
+ "36,75,30": {
+  "feasible": false,
+  "reason": "left finger 10.1 mm above the paper"
+ },
+ "36,75,40": {
+  "feasible": false,
+  "reason": "left finger 8.1 mm above the paper"
+ },
+ "36,75,50": {
+  "feasible": false,
+  "reason": "left finger 5.1 mm above the paper"
+ },
+ "36,75,60": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "36,75,70": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "36,75,80": {
+  "feasible": false,
+  "reason": "max bend 54 deg"
+ },
+ "36,80,30": {
+  "feasible": false,
+  "reason": "left finger 5.0 mm above the paper"
+ },
+ "36,80,40": {
+  "feasible": false,
+  "reason": "left finger 1.9 mm above the paper"
+ },
+ "36,80,50": {
+  "feasible": true,
+  "press_mm": 11.03
+ },
+ "36,80,60": {
+  "feasible": false,
+  "reason": "max bend 57 deg"
+ },
+ "36,80,70": {
+  "feasible": false,
+  "reason": "max bend 57 deg"
+ },
+ "36,80,80": {
+  "feasible": false,
+  "reason": "max bend 57 deg"
+ },
+ "36,85,30": {
+  "feasible": true,
+  "press_mm": 5.58
+ },
+ "36,85,40": {
+  "feasible": false,
+  "reason": "max bend 38 deg"
+ },
+ "36,85,50": {
+  "feasible": false,
+  "reason": "max bend 38 deg"
+ },
+ "36,85,60": {
+  "feasible": false,
+  "reason": "max bend 38 deg"
+ },
+ "36,85,70": {
+  "feasible": false,
+  "reason": "max bend 38 deg"
+ },
+ "36,85,80": {
+  "feasible": false,
+  "reason": "max bend 38 deg"
+ }
+}

@@ -9,3 +9,6 @@ data/
 .mypy_cache/
 .ruff_cache
 .vscode/
+# Per-episode sweep logs (large; summaries and calibration are committed)
+results/**/*.jsonl
+results/**/*.log

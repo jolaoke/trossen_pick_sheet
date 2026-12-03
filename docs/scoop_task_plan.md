@@ -1,9 +1,20 @@
 # Scoop-and-lift a sheet of paper: spaces, pose and trajectory generation, and experiment plan
 
-**Branch:** `dec2branch` · **Scene:** `trossen_arm_mujoco/assets/wxai/scene_wxai_paper.xml`
+**Branch:** `mj4` (MuJoCo 4.1) · **Scene:** `trossen_arm_mujoco/assets/wxai/scene_wxai_paper.xml`
 **Arm:** `wxai_compliant.xml` (6 position-actuated joints + 1 position-actuated gripper)
 
-**Task.** The 10 cm × 10 cm, 80 gsm sheet lies at x ∈ [0.25, 0.35], y ∈ [−0.05, 0.05] on the table
+> **Task for the controller tests ([`pose_sweep.md`](pose_sweep.md), 3 Dec 2026).** **80°
+> approach** (10° lean, compliant fingertip leading), **34 mm per carriage** (67 mm between the
+> finger faces), compliant fingertip starting **12 mm outside** the sheet's right edge and pressed
+> **11.0 mm** below the table so it bends **50°**, gripper closed to −2 mm while the arm lowers by
+> half the tip's rise, lifted until `ee_site` is **200 mm** above the table, held 1 s,
+> fingertip–table friction 0.3. Success: lifted (both fingers ≥ 0.02 N throughout the hold),
+> scooped (the tip goes under the sheet during the close) and clamped (paper forces along the
+> closing direction from both sides). 50/50 in the pose sweep. This replaces the 85° choice of
+> §3.4, which only trapped the sheet, and the original 30 mm, perpendicular, 0.5 m definition
+> below, which is kept for the analysis it produced.
+
+**Original task.** The 10 cm × 10 cm, 80 gsm sheet lies at x ∈ [0.25, 0.35], y ∈ [−0.05, 0.05] on the table
 (z = 0). Scoop its **right edge** (y = −0.05: the robot's right, looking from the base along +x) with
 the gripper ideally **perpendicular to the table**, fingers pointing down, and the **gripper's centre
 on the edge**. The opening is capped at **30 mm**, so the **left finger** rests on the paper about
@@ -331,6 +342,64 @@ segments in task space.
 For the PPO experiments, these trajectories give the scripted baseline (I0), the residual base
 (I2), and the phase structure for I4.
 
+### 3.4 Task-definition sweep (3 Dec 2026, `mj4`)
+
+> **Superseded by [`pose_sweep.md`](pose_sweep.md).** Traced in detail, the 85° configuration
+> chosen here does not scoop: the rigid finger drags the sheet edge into the compliant tip, which
+> rides on top, and the sheet is only trapped between the overlapping fingertip ends. The success
+> test below couldn't tell the difference. The pose sweep adds the tip's start distance and scores
+> the scoop and the clamp directly.
+
+Run with [`task_sweep.py`](../trossen_arm_mujoco/scripts/task_sweep.py); everything it wrote is in
+`results/task_sweep/` (calibration, per-episode logs of grip force and lift height every 0.1 s,
+summaries, and `sweep_review.png`).
+
+**Setup.** Gripper centre on the right edge (offset 0). Swept: opening 20–36 mm per carriage
+(2 mm steps), approach angle 55–90° (5° steps; below about 46° the gripper housing reaches the
+table), and fingertip angle 30–90° (10° steps). The fingertip angle is set through the press depth,
+measured at the compliant fingertip's lowest point and calibrated per (opening, approach). A press
+was rejected once other gripper parts pushed on the table or paper with more than 2 N. Phases use
+the timings that lifted the sheet: joint-space approach 2.5 s, Cartesian descent 1.5 s, close to
+−2 mm over 2 s while the arm lowers by half the fingertip's rise, 1 s squeeze, 5 cm peel over 2 s,
+then up to 200 mm at 2.3 cm/s with the pitch turning 40 % of the way to level (pointing straight
+down, IK runs out at 13–18 cm), and a 1 s hold. Ten episodes per configuration, each with the
+sheet shifted ±10 mm along the edge and turned ±5° (the same 10 placements for every
+configuration), with the planner aiming at the placed edge.
+
+**Results.** 273 of 504 combinations are reachable (144 ask for a fingertip steeper than the
+approach; the rest exceed the fingertip's bend). Of the 2,730 episodes, 81 % never got the sheet
+between the fingers and 17 % lost it as the peel started. Only six configurations ever succeeded;
+rerun with 100 new placements each:
+
+| Opening | Approach | Fingertip | Success | Hold grip (weaker finger) |
+|---|---|---|---|---|
+| 30, 32, 34, 36 mm | 90° | 90° (no bend) | 100/100 each | 0.038–0.039 N |
+| **36 mm** | **85°** | **50° (54° measured)** | **100/100** | 0.028 N |
+| 32 mm | 80° | 30° | 18/100 | 0.033 N |
+
+The 85°/50° configuration is the only one that both succeeds every time and bends the fingertip.
+
+**Checks on the chosen configuration** (20 episodes each, new placements):
+
+- Neighbouring openings: 32 and 34 mm also succeed 20/20 at the same 8 mm press. The sweep marked
+  them unreachable only because other gripper parts pushed with 2.0 and 2.2 N there, just over the
+  2 N cut-off.
+- Aiming error of ±1 and ±2 mm in the offset: 20/20 each.
+- Press depth is the sensitive parameter: 7 mm → 0/20 (fingertip at 60°), 7.5 mm → 19/20 (57°),
+  8 mm → 20/20 (54°), 8.5 mm → 20/20 (51°), 9 mm → 20/20 (50°).
+
+**Caveats.**
+
+- At 85° the fingertip stops bending at about 35°, which is the bend a 50° fingertip angle needs,
+  so the chosen press sits where other parts of the gripper start touching (1.1 N at 8 mm). On the
+  real arm, a stiffer or softer hinge moves this point.
+- The grasp holds with 0.028 N on the weaker finger, close to the 0.02 N threshold. The same
+  opening and approach with the gripper centred 20 mm in from the edge held with 0.13–0.17 N.
+- The sheet placements barely change the outcome: almost every configuration scored 0/10 or 10/10,
+  so the success rates mostly reflect geometry, not robustness to placement.
+- Validity (§2.1) was checked only at the grasp pose, not along the path. Every episode started at
+  home.
+
 ---
 
 ## 4. Plan for testing feedback controllers with PPO
@@ -459,10 +528,12 @@ and log all seeds, scene parameters, and git SHAs per run.
 - The 30 mm cap lives in the gripper actuator's `ctrlrange` in `wxai_compliant.xml`, so it applies
   to every controller using that model. The real arm needs the same limit set in its driver or
   controller.
-- **Blocking:** in sim, the compliant finger does not get under the sheet. With every trajectory
-  in §3, and with the pinch pressed up to 10 mm into the table, the fingers close fully past the
-  edge and only push the sheet about 3 mm. Check that the distal hinge bends the right way to slip
-  **under** the edge, rather than folding up over it. Then check the finger-tip geometry against
-  the sheet's 2 mm flex thickness, and tune the hinge stiffness, before Stage 1.
+- ~~**Blocking:** in sim, the compliant finger does not get under the sheet.~~ Resolved on `mj4`:
+  with real paper bending stiffness (MuJoCo 4.1) and a tilted approach, the pressed fingertip bends
+  and the grasp lifts the sheet (§3.4). Straight down, the rigid left finger reaches the table
+  first and the fingertip cannot bend.
+- The chosen task's grip margin is small (0.028 N against a 0.02 N threshold) and its press depth
+  sits where other gripper parts start touching the table (§3.4). C3/C4 force regulation during
+  the close may widen both; re-check the task once they exist.
 - Confirm which effort/current signals the real Trossen driver exposes. That decides whether
   C2–C4 can run on hardware or need a wrist F/T sensor.

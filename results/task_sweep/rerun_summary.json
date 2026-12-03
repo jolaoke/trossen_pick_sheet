@@ -1,0 +1,138 @@
+{
+ "meta": {
+  "git": "2220c5a",
+  "episodes": 100,
+  "seed0": 1000,
+  "offset_mm": 0.0,
+  "lift_z": 0.2,
+  "closed": -0.002,
+  "keep_tip_down": 0.5,
+  "timings": {
+   "approach": 2.5,
+   "descend": 1.5,
+   "close": 2.0,
+   "squeeze": 1.0,
+   "peel": 2.0,
+   "lift_speed": 0.023333333333333334,
+   "hold": 1.0
+  },
+  "placement": {
+   "shift_mm": 10.0,
+   "yaw_deg": 5.0
+  },
+  "grip_min_n": 0.02,
+  "wall_s": 292
+ },
+ "configs": [
+  {
+   "opening": 34,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 100,
+   "success": 100,
+   "rate": 1.0,
+   "ci95": [
+    0.963,
+    1.0
+   ],
+   "outcomes": {
+    "success": 100
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": 0.039
+  },
+  {
+   "opening": 32,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 100,
+   "success": 100,
+   "rate": 1.0,
+   "ci95": [
+    0.963,
+    1.0
+   ],
+   "outcomes": {
+    "success": 100
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": 0.038
+  },
+  {
+   "opening": 30,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 100,
+   "success": 100,
+   "rate": 1.0,
+   "ci95": [
+    0.963,
+    1.0
+   ],
+   "outcomes": {
+    "success": 100
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": 0.038
+  },
+  {
+   "opening": 36,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 100,
+   "success": 100,
+   "rate": 1.0,
+   "ci95": [
+    0.963,
+    1.0
+   ],
+   "outcomes": {
+    "success": 100
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": 0.038
+  },
+  {
+   "opening": 36,
+   "approach": 85,
+   "tip": 50,
+   "press": 8.0,
+   "n": 100,
+   "success": 100,
+   "rate": 1.0,
+   "ci95": [
+    0.963,
+    1.0
+   ],
+   "outcomes": {
+    "success": 100
+   },
+   "tip_at_close_mean": 54.0,
+   "hold_grip_min_median": 0.028
+  },
+  {
+   "opening": 32,
+   "approach": 80,
+   "tip": 30,
+   "press": 11.18,
+   "n": 100,
+   "success": 18,
+   "rate": 0.18,
+   "ci95": [
+    0.117,
+    0.267
+   ],
+   "outcomes": {
+    "lost in lift": 82,
+    "success": 18
+   },
+   "tip_at_close_mean": 32.3,
+   "hold_grip_min_median": 0.033
+  }
+ ],
+ "unreachable": []
+}

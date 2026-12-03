@@ -1,0 +1,6340 @@
+{
+ "meta": {
+  "git": "2220c5a",
+  "episodes": 10,
+  "seed0": 0,
+  "offset_mm": 0.0,
+  "lift_z": 0.2,
+  "closed": -0.002,
+  "keep_tip_down": 0.5,
+  "timings": {
+   "approach": 2.5,
+   "descend": 1.5,
+   "close": 2.0,
+   "squeeze": 1.0,
+   "peel": 2.0,
+   "lift_speed": 0.023333333333333334,
+   "hold": 1.0
+  },
+  "placement": {
+   "shift_mm": 10.0,
+   "yaw_deg": 5.0
+  },
+  "grip_min_n": 0.02,
+  "wall_s": 1039
+ },
+ "configs": [
+  {
+   "opening": 32,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "ci95": [
+    0.722,
+    1.0
+   ],
+   "outcomes": {
+    "success": 10
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": 0.039
+  },
+  {
+   "opening": 30,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "ci95": [
+    0.722,
+    1.0
+   ],
+   "outcomes": {
+    "success": 10
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": 0.038
+  },
+  {
+   "opening": 34,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "ci95": [
+    0.722,
+    1.0
+   ],
+   "outcomes": {
+    "success": 10
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": 0.038
+  },
+  {
+   "opening": 36,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "ci95": [
+    0.722,
+    1.0
+   ],
+   "outcomes": {
+    "success": 10
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": 0.038
+  },
+  {
+   "opening": 36,
+   "approach": 85,
+   "tip": 50,
+   "press": 8.0,
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "ci95": [
+    0.722,
+    1.0
+   ],
+   "outcomes": {
+    "success": 10
+   },
+   "tip_at_close_mean": 54.2,
+   "hold_grip_min_median": 0.028
+  },
+  {
+   "opening": 32,
+   "approach": 80,
+   "tip": 30,
+   "press": 11.18,
+   "n": 10,
+   "success": 2,
+   "rate": 0.2,
+   "ci95": [
+    0.057,
+    0.51
+   ],
+   "outcomes": {
+    "lost in lift": 8,
+    "success": 2
+   },
+   "tip_at_close_mean": 32.5,
+   "hold_grip_min_median": 0.033
+  },
+  {
+   "opening": 20,
+   "approach": 55,
+   "tip": 40,
+   "press": 3.8,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 55,
+   "tip": 30,
+   "press": 6.44,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 55,
+   "tip": 50,
+   "press": 1.52,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 51.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 60,
+   "tip": 30,
+   "press": 7.54,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 30.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 60,
+   "tip": 60,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 60.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 60,
+   "tip": 50,
+   "press": 2.81,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 52.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 60,
+   "tip": 40,
+   "press": 4.9,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 65,
+   "tip": 50,
+   "press": 3.97,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 65,
+   "tip": 40,
+   "press": 5.92,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 65,
+   "tip": 30,
+   "press": 8.54,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 65,
+   "tip": 60,
+   "press": 1.94,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 61.5,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 70,
+   "tip": 40,
+   "press": 6.88,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.5,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 70,
+   "tip": 50,
+   "press": 4.91,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 70,
+   "tip": 30,
+   "press": 9.46,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 70,
+   "tip": 60,
+   "press": 3.2,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 70,
+   "tip": 70,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 70.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 75,
+   "tip": 30,
+   "press": 10.35,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 31.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 75,
+   "tip": 40,
+   "press": 7.76,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 43.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 75,
+   "tip": 60,
+   "press": 4.25,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 75,
+   "tip": 50,
+   "press": 5.91,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 75,
+   "tip": 70,
+   "press": 2.18,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 71.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 80,
+   "tip": 50,
+   "press": 6.9,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.5,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 80,
+   "tip": 60,
+   "press": 5.16,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 80,
+   "tip": 70,
+   "press": 3.27,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 72.5,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 80,
+   "tip": 80,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 80.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 85,
+   "tip": 70,
+   "press": 4.27,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 5,
+    "lost in lift": 5
+   },
+   "tip_at_close_mean": 73.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 85,
+   "tip": 60,
+   "press": 6.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 63.8,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 85,
+   "tip": 80,
+   "press": 2.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 81.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 20,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 55,
+   "tip": 40,
+   "press": 3.81,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 55,
+   "tip": 30,
+   "press": 6.45,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 55,
+   "tip": 50,
+   "press": 1.53,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 51.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 60,
+   "tip": 30,
+   "press": 7.54,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 30.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 60,
+   "tip": 40,
+   "press": 4.9,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 60,
+   "tip": 50,
+   "press": 2.82,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 52.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 60,
+   "tip": 60,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 60.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 65,
+   "tip": 40,
+   "press": 5.93,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 65,
+   "tip": 30,
+   "press": 8.54,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 65,
+   "tip": 50,
+   "press": 3.98,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 65,
+   "tip": 60,
+   "press": 1.95,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 61.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 70,
+   "tip": 30,
+   "press": 9.46,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 70,
+   "tip": 40,
+   "press": 6.88,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 70,
+   "tip": 50,
+   "press": 4.92,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 70,
+   "tip": 60,
+   "press": 3.21,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 70,
+   "tip": 70,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 70.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 75,
+   "tip": 30,
+   "press": 10.28,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 31.8,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 75,
+   "tip": 40,
+   "press": 7.78,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 43.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 75,
+   "tip": 50,
+   "press": 5.93,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 75,
+   "tip": 60,
+   "press": 4.26,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 75,
+   "tip": 70,
+   "press": 2.18,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 71.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 80,
+   "tip": 50,
+   "press": 6.93,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.5,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 80,
+   "tip": 60,
+   "press": 5.18,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 80,
+   "tip": 80,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 80.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 80,
+   "tip": 70,
+   "press": 3.27,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 72.5,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 85,
+   "tip": 70,
+   "press": 4.28,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 73.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 85,
+   "tip": 60,
+   "press": 6.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 63.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 85,
+   "tip": 80,
+   "press": 2.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 81.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 22,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 55,
+   "tip": 30,
+   "press": 6.45,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 55,
+   "tip": 40,
+   "press": 3.82,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 55,
+   "tip": 50,
+   "press": 1.53,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 51.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 60,
+   "tip": 30,
+   "press": 7.54,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 60,
+   "tip": 40,
+   "press": 4.91,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 60,
+   "tip": 50,
+   "press": 2.83,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 52.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 60,
+   "tip": 60,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 60.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 65,
+   "tip": 40,
+   "press": 5.94,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 65,
+   "tip": 30,
+   "press": 8.55,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 65,
+   "tip": 50,
+   "press": 4.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 65,
+   "tip": 60,
+   "press": 1.95,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 61.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 70,
+   "tip": 40,
+   "press": 6.9,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 70,
+   "tip": 30,
+   "press": 9.47,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 70,
+   "tip": 50,
+   "press": 4.94,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 70,
+   "tip": 60,
+   "press": 3.23,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 70,
+   "tip": 70,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 70.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 75,
+   "tip": 30,
+   "press": 10.29,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 31.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 75,
+   "tip": 40,
+   "press": 7.8,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 43.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 75,
+   "tip": 50,
+   "press": 5.96,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 75,
+   "tip": 60,
+   "press": 4.27,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 75,
+   "tip": 70,
+   "press": 2.18,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 71.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 80,
+   "tip": 50,
+   "press": 6.96,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 80,
+   "tip": 60,
+   "press": 5.19,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 80,
+   "tip": 40,
+   "press": 8.64,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 44.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 80,
+   "tip": 70,
+   "press": 3.28,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 72.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 80,
+   "tip": 80,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 80.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 85,
+   "tip": 60,
+   "press": 6.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 64.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 85,
+   "tip": 70,
+   "press": 4.29,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 73.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 85,
+   "tip": 80,
+   "press": 2.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 81.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 24,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 55,
+   "tip": 30,
+   "press": 6.45,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 55,
+   "tip": 40,
+   "press": 3.82,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 55,
+   "tip": 50,
+   "press": 1.54,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 51.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 60,
+   "tip": 30,
+   "press": 7.54,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 60,
+   "tip": 50,
+   "press": 2.84,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 52.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 60,
+   "tip": 40,
+   "press": 4.92,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 60,
+   "tip": 60,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 60.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 65,
+   "tip": 30,
+   "press": 8.56,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 65,
+   "tip": 50,
+   "press": 4.02,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 65,
+   "tip": 40,
+   "press": 5.95,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 65,
+   "tip": 60,
+   "press": 1.96,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 61.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 70,
+   "tip": 40,
+   "press": 6.92,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 70,
+   "tip": 50,
+   "press": 4.95,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 70,
+   "tip": 30,
+   "press": 9.48,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 70,
+   "tip": 60,
+   "press": 3.24,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 70,
+   "tip": 70,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 70.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 75,
+   "tip": 30,
+   "press": 10.29,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 31.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 75,
+   "tip": 50,
+   "press": 5.98,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 75,
+   "tip": 60,
+   "press": 4.28,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 75,
+   "tip": 40,
+   "press": 7.8,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 43.8,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 75,
+   "tip": 70,
+   "press": 2.18,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 71.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 80,
+   "tip": 50,
+   "press": 6.99,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 80,
+   "tip": 60,
+   "press": 5.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 80,
+   "tip": 40,
+   "press": 8.66,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 44.5,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 80,
+   "tip": 70,
+   "press": 3.28,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 72.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 80,
+   "tip": 80,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 80.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 85,
+   "tip": 60,
+   "press": 6.21,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 6,
+    "not grasped": 4
+   },
+   "tip_at_close_mean": 63.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 85,
+   "tip": 80,
+   "press": 2.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 81.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 85,
+   "tip": 70,
+   "press": 4.3,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 73.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 26,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 55,
+   "tip": 30,
+   "press": 6.45,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 55,
+   "tip": 50,
+   "press": 1.55,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 51.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 55,
+   "tip": 40,
+   "press": 3.83,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 60,
+   "tip": 30,
+   "press": 7.55,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 60,
+   "tip": 40,
+   "press": 4.92,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 60,
+   "tip": 50,
+   "press": 2.85,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 52.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 60,
+   "tip": 60,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 60.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 65,
+   "tip": 30,
+   "press": 8.56,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 65,
+   "tip": 50,
+   "press": 4.03,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 65,
+   "tip": 40,
+   "press": 5.96,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 65,
+   "tip": 60,
+   "press": 1.97,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 61.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 70,
+   "tip": 50,
+   "press": 4.96,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 70,
+   "tip": 40,
+   "press": 6.92,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.8,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 70,
+   "tip": 30,
+   "press": 9.48,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.5,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 70,
+   "tip": 60,
+   "press": 3.25,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 75,
+   "tip": 30,
+   "press": 10.31,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 31.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 75,
+   "tip": 40,
+   "press": 7.82,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 43.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 70,
+   "tip": 70,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 70.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 75,
+   "tip": 50,
+   "press": 6.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 9,
+    "not grasped": 1
+   },
+   "tip_at_close_mean": 54.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 75,
+   "tip": 70,
+   "press": 2.18,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 71.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 75,
+   "tip": 60,
+   "press": 4.3,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 80,
+   "tip": 40,
+   "press": 8.67,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 44.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 80,
+   "tip": 50,
+   "press": 7.02,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 80,
+   "tip": 60,
+   "press": 5.23,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 80,
+   "tip": 70,
+   "press": 3.29,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 72.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 80,
+   "tip": 80,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 80.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 85,
+   "tip": 60,
+   "press": 6.2,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 5,
+    "lost in lift": 5
+   },
+   "tip_at_close_mean": 63.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 85,
+   "tip": 70,
+   "press": 4.31,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 73.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 85,
+   "tip": 80,
+   "press": 2.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 81.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 28,
+   "approach": 90,
+   "tip": 90,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 90.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 55,
+   "tip": 30,
+   "press": 6.45,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 55,
+   "tip": 40,
+   "press": 3.83,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 55,
+   "tip": 50,
+   "press": 1.55,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 51.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 60,
+   "tip": 30,
+   "press": 7.55,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 60,
+   "tip": 40,
+   "press": 4.93,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 60,
+   "tip": 50,
+   "press": 2.87,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 52.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 60,
+   "tip": 60,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 60.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 65,
+   "tip": 30,
+   "press": 8.57,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 65,
+   "tip": 40,
+   "press": 5.97,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 65,
+   "tip": 50,
+   "press": 4.04,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 65,
+   "tip": 60,
+   "press": 1.97,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 61.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 70,
+   "tip": 30,
+   "press": 9.48,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 70,
+   "tip": 50,
+   "press": 4.98,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 70,
+   "tip": 40,
+   "press": 6.94,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 70,
+   "tip": 60,
+   "press": 3.26,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 70,
+   "tip": 70,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 70.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 75,
+   "tip": 30,
+   "press": 10.32,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 31.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 75,
+   "tip": 40,
+   "press": 7.83,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 43.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 75,
+   "tip": 50,
+   "press": 6.02,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 75,
+   "tip": 60,
+   "press": 4.31,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 75,
+   "tip": 70,
+   "press": 2.18,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 71.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 80,
+   "tip": 30,
+   "press": 11.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 33.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 80,
+   "tip": 40,
+   "press": 8.69,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 44.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 80,
+   "tip": 50,
+   "press": 7.05,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 80,
+   "tip": 60,
+   "press": 5.26,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.8,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 80,
+   "tip": 70,
+   "press": 3.3,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 72.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 80,
+   "tip": 80,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 80.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 85,
+   "tip": 60,
+   "press": 6.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 85,
+   "tip": 70,
+   "press": 4.32,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 73.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 30,
+   "approach": 85,
+   "tip": 80,
+   "press": 2.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 81.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 55,
+   "tip": 30,
+   "press": 6.46,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 55,
+   "tip": 40,
+   "press": 3.84,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 55,
+   "tip": 50,
+   "press": 1.56,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 51.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 60,
+   "tip": 30,
+   "press": 7.56,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 60,
+   "tip": 50,
+   "press": 2.88,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 52.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 60,
+   "tip": 40,
+   "press": 4.94,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 60,
+   "tip": 60,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 60.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 65,
+   "tip": 30,
+   "press": 8.57,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 65,
+   "tip": 50,
+   "press": 4.06,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 65,
+   "tip": 40,
+   "press": 5.98,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 65,
+   "tip": 60,
+   "press": 1.98,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 61.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 70,
+   "tip": 40,
+   "press": 6.95,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 70,
+   "tip": 50,
+   "press": 5.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 70,
+   "tip": 30,
+   "press": 9.49,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 70,
+   "tip": 60,
+   "press": 3.26,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 70,
+   "tip": 70,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 70.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 75,
+   "tip": 30,
+   "press": 10.32,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 32.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 75,
+   "tip": 40,
+   "press": 7.85,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 44.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 75,
+   "tip": 50,
+   "press": 6.05,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 9,
+    "lost in lift": 1
+   },
+   "tip_at_close_mean": 54.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 75,
+   "tip": 60,
+   "press": 4.33,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 75,
+   "tip": 70,
+   "press": 2.18,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 71.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 80,
+   "tip": 40,
+   "press": 8.72,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 44.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 80,
+   "tip": 50,
+   "press": 7.08,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 8,
+    "lost in lift": 2
+   },
+   "tip_at_close_mean": 54.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 80,
+   "tip": 60,
+   "press": 5.28,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 80,
+   "tip": 80,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 80.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 80,
+   "tip": 70,
+   "press": 3.3,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 72.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 85,
+   "tip": 60,
+   "press": 6.24,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 8,
+    "lost in lift": 2
+   },
+   "tip_at_close_mean": 63.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 85,
+   "tip": 70,
+   "press": 4.33,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 73.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 32,
+   "approach": 85,
+   "tip": 80,
+   "press": 2.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 81.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 55,
+   "tip": 30,
+   "press": 6.46,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 55,
+   "tip": 40,
+   "press": 3.85,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 55,
+   "tip": 50,
+   "press": 1.56,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 51.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 60,
+   "tip": 30,
+   "press": 7.56,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 60,
+   "tip": 50,
+   "press": 2.89,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 52.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 60,
+   "tip": 60,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 60.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 60,
+   "tip": 40,
+   "press": 4.94,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.5,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 65,
+   "tip": 30,
+   "press": 8.58,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 65,
+   "tip": 40,
+   "press": 5.99,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 65,
+   "tip": 50,
+   "press": 4.07,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 65,
+   "tip": 60,
+   "press": 1.98,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 61.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 70,
+   "tip": 30,
+   "press": 9.5,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 70,
+   "tip": 40,
+   "press": 6.96,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 44.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 70,
+   "tip": 50,
+   "press": 5.02,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 70,
+   "tip": 60,
+   "press": 3.28,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 75,
+   "tip": 30,
+   "press": 10.32,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 32.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 70,
+   "tip": 70,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 70.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 75,
+   "tip": 40,
+   "press": 7.87,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 44.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 75,
+   "tip": 60,
+   "press": 4.34,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 75,
+   "tip": 50,
+   "press": 6.08,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 54.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 75,
+   "tip": 70,
+   "press": 2.18,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 71.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 80,
+   "tip": 40,
+   "press": 8.73,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 44.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 80,
+   "tip": 30,
+   "press": 11.11,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 33.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 80,
+   "tip": 50,
+   "press": 7.11,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 9,
+    "lost in lift": 1
+   },
+   "tip_at_close_mean": 54.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 80,
+   "tip": 60,
+   "press": 5.3,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 80,
+   "tip": 80,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 80.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 80,
+   "tip": 70,
+   "press": 3.32,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 72.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 85,
+   "tip": 60,
+   "press": 6.26,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 85,
+   "tip": 70,
+   "press": 4.34,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 73.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 34,
+   "approach": 85,
+   "tip": 80,
+   "press": 2.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 81.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 55,
+   "tip": 30,
+   "press": 6.46,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 55,
+   "tip": 40,
+   "press": 3.84,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 55,
+   "tip": 50,
+   "press": 1.57,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 51.6,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 60,
+   "tip": 30,
+   "press": 7.57,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 60,
+   "tip": 50,
+   "press": 2.9,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 52.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 60,
+   "tip": 60,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 60.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 60,
+   "tip": 40,
+   "press": 4.95,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 42.5,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 65,
+   "tip": 30,
+   "press": 8.59,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 65,
+   "tip": 50,
+   "press": 4.09,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.4,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 65,
+   "tip": 40,
+   "press": 6.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 43.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 65,
+   "tip": 60,
+   "press": 1.99,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 61.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 70,
+   "tip": 30,
+   "press": 9.5,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 31.8,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 70,
+   "tip": 40,
+   "press": 6.98,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 44.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 70,
+   "tip": 50,
+   "press": 5.03,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 53.8,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 70,
+   "tip": 60,
+   "press": 3.29,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.2,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 70,
+   "tip": 70,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 70.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 75,
+   "tip": 30,
+   "press": 10.34,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 32.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 75,
+   "tip": 40,
+   "press": 7.88,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 44.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 75,
+   "tip": 60,
+   "press": 4.35,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 75,
+   "tip": 50,
+   "press": 6.1,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 9,
+    "lost in lift": 1
+   },
+   "tip_at_close_mean": 54.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 75,
+   "tip": 70,
+   "press": 2.18,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 71.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 80,
+   "tip": 40,
+   "press": 8.76,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 44.9,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 80,
+   "tip": 30,
+   "press": 11.11,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "lost in lift": 10
+   },
+   "tip_at_close_mean": 33.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 80,
+   "tip": 50,
+   "press": 7.13,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 54.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 80,
+   "tip": 60,
+   "press": 5.32,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 62.7,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 80,
+   "tip": 80,
+   "press": 0.0,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 80.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 80,
+   "tip": 70,
+   "press": 3.32,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 72.3,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 85,
+   "tip": 60,
+   "press": 6.29,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 63.1,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 85,
+   "tip": 70,
+   "press": 4.35,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 73.0,
+   "hold_grip_min_median": null
+  },
+  {
+   "opening": 36,
+   "approach": 85,
+   "tip": 80,
+   "press": 2.22,
+   "n": 10,
+   "success": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.278
+   ],
+   "outcomes": {
+    "not grasped": 10
+   },
+   "tip_at_close_mean": 81.3,
+   "hold_grip_min_median": null
+  }
+ ],
+ "unreachable": [
+  {
+   "opening": 20,
+   "approach": 55,
+   "tip": 60,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 55,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 55,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 55,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 60,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 60,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 60,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 65,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 65,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 65,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 70,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 70,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 75,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 75,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 80,
+   "tip": 30,
+   "reason": "max bend 37 deg < 50 deg"
+  },
+  {
+   "opening": 20,
+   "approach": 80,
+   "tip": 40,
+   "reason": "max bend 37 deg < 40 deg"
+  },
+  {
+   "opening": 20,
+   "approach": 80,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 85,
+   "tip": 30,
+   "reason": "max bend 24 deg < 55 deg"
+  },
+  {
+   "opening": 20,
+   "approach": 85,
+   "tip": 40,
+   "reason": "max bend 24 deg < 45 deg"
+  },
+  {
+   "opening": 20,
+   "approach": 85,
+   "tip": 50,
+   "reason": "max bend 24 deg < 35 deg"
+  },
+  {
+   "opening": 20,
+   "approach": 85,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 20,
+   "approach": 90,
+   "tip": 30,
+   "reason": "max bend -0 deg < 60 deg"
+  },
+  {
+   "opening": 20,
+   "approach": 90,
+   "tip": 40,
+   "reason": "max bend -0 deg < 50 deg"
+  },
+  {
+   "opening": 20,
+   "approach": 90,
+   "tip": 50,
+   "reason": "max bend -0 deg < 40 deg"
+  },
+  {
+   "opening": 20,
+   "approach": 90,
+   "tip": 60,
+   "reason": "max bend -0 deg < 30 deg"
+  },
+  {
+   "opening": 20,
+   "approach": 90,
+   "tip": 70,
+   "reason": "max bend -0 deg < 20 deg"
+  },
+  {
+   "opening": 20,
+   "approach": 90,
+   "tip": 80,
+   "reason": "max bend -0 deg < 10 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 55,
+   "tip": 60,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 55,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 55,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 55,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 60,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 60,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 60,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 65,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 65,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 65,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 70,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 70,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 75,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 75,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 80,
+   "tip": 30,
+   "reason": "max bend 37 deg < 50 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 80,
+   "tip": 40,
+   "reason": "max bend 37 deg < 40 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 80,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 85,
+   "tip": 30,
+   "reason": "max bend 25 deg < 55 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 85,
+   "tip": 40,
+   "reason": "max bend 25 deg < 45 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 85,
+   "tip": 50,
+   "reason": "max bend 25 deg < 35 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 85,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 22,
+   "approach": 90,
+   "tip": 30,
+   "reason": "max bend -0 deg < 60 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 90,
+   "tip": 40,
+   "reason": "max bend -0 deg < 50 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 90,
+   "tip": 50,
+   "reason": "max bend -0 deg < 40 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 90,
+   "tip": 60,
+   "reason": "max bend -0 deg < 30 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 90,
+   "tip": 70,
+   "reason": "max bend -0 deg < 20 deg"
+  },
+  {
+   "opening": 22,
+   "approach": 90,
+   "tip": 80,
+   "reason": "max bend -0 deg < 10 deg"
+  },
+  {
+   "opening": 24,
+   "approach": 55,
+   "tip": 60,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 55,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 55,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 55,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 60,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 60,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 60,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 65,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 65,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 65,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 70,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 70,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 75,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 75,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 80,
+   "tip": 30,
+   "reason": "max bend 42 deg < 50 deg"
+  },
+  {
+   "opening": 24,
+   "approach": 80,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 85,
+   "tip": 30,
+   "reason": "max bend 24 deg < 55 deg"
+  },
+  {
+   "opening": 24,
+   "approach": 85,
+   "tip": 40,
+   "reason": "max bend 24 deg < 45 deg"
+  },
+  {
+   "opening": 24,
+   "approach": 85,
+   "tip": 50,
+   "reason": "max bend 24 deg < 35 deg"
+  },
+  {
+   "opening": 24,
+   "approach": 85,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 24,
+   "approach": 90,
+   "tip": 30,
+   "reason": "max bend -0 deg < 60 deg"
+  },
+  {
+   "opening": 24,
+   "approach": 90,
+   "tip": 40,
+   "reason": "max bend -0 deg < 50 deg"
+  },
+  {
+   "opening": 24,
+   "approach": 90,
+   "tip": 50,
+   "reason": "max bend -0 deg < 40 deg"
+  },
+  {
+   "opening": 24,
+   "approach": 90,
+   "tip": 60,
+   "reason": "max bend -0 deg < 30 deg"
+  },
+  {
+   "opening": 24,
+   "approach": 90,
+   "tip": 70,
+   "reason": "max bend -0 deg < 20 deg"
+  },
+  {
+   "opening": 24,
+   "approach": 90,
+   "tip": 80,
+   "reason": "max bend -0 deg < 10 deg"
+  },
+  {
+   "opening": 26,
+   "approach": 55,
+   "tip": 60,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 55,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 55,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 55,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 60,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 60,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 60,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 65,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 65,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 65,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 70,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 70,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 75,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 75,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 80,
+   "tip": 30,
+   "reason": "max bend 45 deg < 50 deg"
+  },
+  {
+   "opening": 26,
+   "approach": 80,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 85,
+   "tip": 30,
+   "reason": "max bend 28 deg < 55 deg"
+  },
+  {
+   "opening": 26,
+   "approach": 85,
+   "tip": 40,
+   "reason": "max bend 28 deg < 45 deg"
+  },
+  {
+   "opening": 26,
+   "approach": 85,
+   "tip": 50,
+   "reason": "max bend 28 deg < 35 deg"
+  },
+  {
+   "opening": 26,
+   "approach": 85,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 26,
+   "approach": 90,
+   "tip": 30,
+   "reason": "max bend -0 deg < 60 deg"
+  },
+  {
+   "opening": 26,
+   "approach": 90,
+   "tip": 40,
+   "reason": "max bend -0 deg < 50 deg"
+  },
+  {
+   "opening": 26,
+   "approach": 90,
+   "tip": 50,
+   "reason": "max bend -0 deg < 40 deg"
+  },
+  {
+   "opening": 26,
+   "approach": 90,
+   "tip": 60,
+   "reason": "max bend -0 deg < 30 deg"
+  },
+  {
+   "opening": 26,
+   "approach": 90,
+   "tip": 70,
+   "reason": "max bend -0 deg < 20 deg"
+  },
+  {
+   "opening": 26,
+   "approach": 90,
+   "tip": 80,
+   "reason": "max bend -0 deg < 10 deg"
+  },
+  {
+   "opening": 28,
+   "approach": 55,
+   "tip": 60,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 55,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 55,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 55,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 60,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 60,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 60,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 65,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 65,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 65,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 70,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 70,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 75,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 75,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 80,
+   "tip": 30,
+   "reason": "max bend 46 deg < 50 deg"
+  },
+  {
+   "opening": 28,
+   "approach": 80,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 85,
+   "tip": 30,
+   "reason": "max bend 29 deg < 55 deg"
+  },
+  {
+   "opening": 28,
+   "approach": 85,
+   "tip": 40,
+   "reason": "max bend 29 deg < 45 deg"
+  },
+  {
+   "opening": 28,
+   "approach": 85,
+   "tip": 50,
+   "reason": "max bend 29 deg < 35 deg"
+  },
+  {
+   "opening": 28,
+   "approach": 85,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 28,
+   "approach": 90,
+   "tip": 30,
+   "reason": "max bend -0 deg < 60 deg"
+  },
+  {
+   "opening": 28,
+   "approach": 90,
+   "tip": 40,
+   "reason": "max bend -0 deg < 50 deg"
+  },
+  {
+   "opening": 28,
+   "approach": 90,
+   "tip": 50,
+   "reason": "max bend -0 deg < 40 deg"
+  },
+  {
+   "opening": 28,
+   "approach": 90,
+   "tip": 60,
+   "reason": "max bend -0 deg < 30 deg"
+  },
+  {
+   "opening": 28,
+   "approach": 90,
+   "tip": 70,
+   "reason": "max bend -0 deg < 20 deg"
+  },
+  {
+   "opening": 28,
+   "approach": 90,
+   "tip": 80,
+   "reason": "max bend -0 deg < 10 deg"
+  },
+  {
+   "opening": 30,
+   "approach": 55,
+   "tip": 60,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 55,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 55,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 55,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 60,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 60,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 60,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 65,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 65,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 65,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 70,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 70,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 75,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 75,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 80,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 85,
+   "tip": 30,
+   "reason": "max bend 29 deg < 55 deg"
+  },
+  {
+   "opening": 30,
+   "approach": 85,
+   "tip": 40,
+   "reason": "max bend 29 deg < 45 deg"
+  },
+  {
+   "opening": 30,
+   "approach": 85,
+   "tip": 50,
+   "reason": "max bend 29 deg < 35 deg"
+  },
+  {
+   "opening": 30,
+   "approach": 85,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 30,
+   "approach": 90,
+   "tip": 30,
+   "reason": "max bend -0 deg < 60 deg"
+  },
+  {
+   "opening": 30,
+   "approach": 90,
+   "tip": 40,
+   "reason": "max bend -0 deg < 50 deg"
+  },
+  {
+   "opening": 30,
+   "approach": 90,
+   "tip": 50,
+   "reason": "max bend -0 deg < 40 deg"
+  },
+  {
+   "opening": 30,
+   "approach": 90,
+   "tip": 60,
+   "reason": "max bend -0 deg < 30 deg"
+  },
+  {
+   "opening": 30,
+   "approach": 90,
+   "tip": 70,
+   "reason": "max bend -0 deg < 20 deg"
+  },
+  {
+   "opening": 30,
+   "approach": 90,
+   "tip": 80,
+   "reason": "max bend -0 deg < 10 deg"
+  },
+  {
+   "opening": 32,
+   "approach": 55,
+   "tip": 60,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 55,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 55,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 55,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 60,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 60,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 60,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 65,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 65,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 65,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 70,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 70,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 75,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 75,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 80,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 85,
+   "tip": 30,
+   "reason": "max bend 32 deg < 55 deg"
+  },
+  {
+   "opening": 32,
+   "approach": 85,
+   "tip": 40,
+   "reason": "max bend 32 deg < 45 deg"
+  },
+  {
+   "opening": 32,
+   "approach": 85,
+   "tip": 50,
+   "reason": "max bend 32 deg < 35 deg"
+  },
+  {
+   "opening": 32,
+   "approach": 85,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 32,
+   "approach": 90,
+   "tip": 30,
+   "reason": "max bend -0 deg < 60 deg"
+  },
+  {
+   "opening": 32,
+   "approach": 90,
+   "tip": 40,
+   "reason": "max bend -0 deg < 50 deg"
+  },
+  {
+   "opening": 32,
+   "approach": 90,
+   "tip": 50,
+   "reason": "max bend -0 deg < 40 deg"
+  },
+  {
+   "opening": 32,
+   "approach": 90,
+   "tip": 60,
+   "reason": "max bend -0 deg < 30 deg"
+  },
+  {
+   "opening": 32,
+   "approach": 90,
+   "tip": 70,
+   "reason": "max bend -0 deg < 20 deg"
+  },
+  {
+   "opening": 32,
+   "approach": 90,
+   "tip": 80,
+   "reason": "max bend -0 deg < 10 deg"
+  },
+  {
+   "opening": 34,
+   "approach": 55,
+   "tip": 60,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 55,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 55,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 55,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 60,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 60,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 60,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 65,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 65,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 65,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 70,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 70,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 75,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 75,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 80,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 85,
+   "tip": 30,
+   "reason": "max bend 28 deg < 55 deg"
+  },
+  {
+   "opening": 34,
+   "approach": 85,
+   "tip": 40,
+   "reason": "max bend 28 deg < 45 deg"
+  },
+  {
+   "opening": 34,
+   "approach": 85,
+   "tip": 50,
+   "reason": "max bend 28 deg < 35 deg"
+  },
+  {
+   "opening": 34,
+   "approach": 85,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 34,
+   "approach": 90,
+   "tip": 30,
+   "reason": "max bend -0 deg < 60 deg"
+  },
+  {
+   "opening": 34,
+   "approach": 90,
+   "tip": 40,
+   "reason": "max bend -0 deg < 50 deg"
+  },
+  {
+   "opening": 34,
+   "approach": 90,
+   "tip": 50,
+   "reason": "max bend -0 deg < 40 deg"
+  },
+  {
+   "opening": 34,
+   "approach": 90,
+   "tip": 60,
+   "reason": "max bend -0 deg < 30 deg"
+  },
+  {
+   "opening": 34,
+   "approach": 90,
+   "tip": 70,
+   "reason": "max bend -0 deg < 20 deg"
+  },
+  {
+   "opening": 34,
+   "approach": 90,
+   "tip": 80,
+   "reason": "max bend -0 deg < 10 deg"
+  },
+  {
+   "opening": 36,
+   "approach": 55,
+   "tip": 60,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 55,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 55,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 55,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 60,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 60,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 60,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 65,
+   "tip": 70,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 65,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 65,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 70,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 70,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 75,
+   "tip": 80,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 75,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 80,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 85,
+   "tip": 30,
+   "reason": "max bend 35 deg < 55 deg"
+  },
+  {
+   "opening": 36,
+   "approach": 85,
+   "tip": 40,
+   "reason": "max bend 35 deg < 45 deg"
+  },
+  {
+   "opening": 36,
+   "approach": 85,
+   "tip": 90,
+   "reason": "tip steeper than the approach"
+  },
+  {
+   "opening": 36,
+   "approach": 90,
+   "tip": 30,
+   "reason": "max bend -0 deg < 60 deg"
+  },
+  {
+   "opening": 36,
+   "approach": 90,
+   "tip": 40,
+   "reason": "max bend -0 deg < 50 deg"
+  },
+  {
+   "opening": 36,
+   "approach": 90,
+   "tip": 50,
+   "reason": "max bend -0 deg < 40 deg"
+  },
+  {
+   "opening": 36,
+   "approach": 90,
+   "tip": 60,
+   "reason": "max bend -0 deg < 30 deg"
+  },
+  {
+   "opening": 36,
+   "approach": 90,
+   "tip": 70,
+   "reason": "max bend -0 deg < 20 deg"
+  },
+  {
+   "opening": 36,
+   "approach": 90,
+   "tip": 80,
+   "reason": "max bend -0 deg < 10 deg"
+  }
+ ]
+}

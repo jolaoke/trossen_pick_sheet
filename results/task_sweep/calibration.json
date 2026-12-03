@@ -1,0 +1,2291 @@
+{
+ "20,55,30": {
+  "feasible": true,
+  "press_mm": 6.44,
+  "bend_target": 25
+ },
+ "20,55,40": {
+  "feasible": true,
+  "press_mm": 3.8,
+  "bend_target": 15
+ },
+ "20,55,50": {
+  "feasible": true,
+  "press_mm": 1.52,
+  "bend_target": 5
+ },
+ "20,55,60": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,55,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,55,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,55,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,60,30": {
+  "feasible": true,
+  "press_mm": 7.54,
+  "bend_target": 30
+ },
+ "20,60,40": {
+  "feasible": true,
+  "press_mm": 4.9,
+  "bend_target": 20
+ },
+ "20,60,50": {
+  "feasible": true,
+  "press_mm": 2.81,
+  "bend_target": 10
+ },
+ "20,60,60": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "20,60,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,60,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,60,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,65,30": {
+  "feasible": true,
+  "press_mm": 8.54,
+  "bend_target": 35
+ },
+ "20,65,40": {
+  "feasible": true,
+  "press_mm": 5.92,
+  "bend_target": 25
+ },
+ "20,65,50": {
+  "feasible": true,
+  "press_mm": 3.97,
+  "bend_target": 15
+ },
+ "20,65,60": {
+  "feasible": true,
+  "press_mm": 1.94,
+  "bend_target": 5
+ },
+ "20,65,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,65,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,65,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,70,30": {
+  "feasible": true,
+  "press_mm": 9.46,
+  "bend_target": 40
+ },
+ "20,70,40": {
+  "feasible": true,
+  "press_mm": 6.88,
+  "bend_target": 30
+ },
+ "20,70,50": {
+  "feasible": true,
+  "press_mm": 4.91,
+  "bend_target": 20
+ },
+ "20,70,60": {
+  "feasible": true,
+  "press_mm": 3.2,
+  "bend_target": 10
+ },
+ "20,70,70": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "20,70,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,70,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,75,30": {
+  "feasible": true,
+  "press_mm": 10.35,
+  "bend_target": 45
+ },
+ "20,75,40": {
+  "feasible": true,
+  "press_mm": 7.76,
+  "bend_target": 35
+ },
+ "20,75,50": {
+  "feasible": true,
+  "press_mm": 5.91,
+  "bend_target": 25
+ },
+ "20,75,60": {
+  "feasible": true,
+  "press_mm": 4.25,
+  "bend_target": 15
+ },
+ "20,75,70": {
+  "feasible": true,
+  "press_mm": 2.18,
+  "bend_target": 5
+ },
+ "20,75,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,75,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,80,30": {
+  "feasible": false,
+  "reason": "max bend 37 deg < 50 deg"
+ },
+ "20,80,40": {
+  "feasible": false,
+  "reason": "max bend 37 deg < 40 deg"
+ },
+ "20,80,50": {
+  "feasible": true,
+  "press_mm": 6.9,
+  "bend_target": 30
+ },
+ "20,80,60": {
+  "feasible": true,
+  "press_mm": 5.16,
+  "bend_target": 20
+ },
+ "20,80,70": {
+  "feasible": true,
+  "press_mm": 3.27,
+  "bend_target": 10
+ },
+ "20,80,80": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "20,80,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,85,30": {
+  "feasible": false,
+  "reason": "max bend 24 deg < 55 deg"
+ },
+ "20,85,40": {
+  "feasible": false,
+  "reason": "max bend 24 deg < 45 deg"
+ },
+ "20,85,50": {
+  "feasible": false,
+  "reason": "max bend 24 deg < 35 deg"
+ },
+ "20,85,60": {
+  "feasible": true,
+  "press_mm": 6.0,
+  "bend_target": 25
+ },
+ "20,85,70": {
+  "feasible": true,
+  "press_mm": 4.27,
+  "bend_target": 15
+ },
+ "20,85,80": {
+  "feasible": true,
+  "press_mm": 2.22,
+  "bend_target": 5
+ },
+ "20,85,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "20,90,30": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 60 deg"
+ },
+ "20,90,40": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 50 deg"
+ },
+ "20,90,50": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 40 deg"
+ },
+ "20,90,60": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 30 deg"
+ },
+ "20,90,70": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 20 deg"
+ },
+ "20,90,80": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 10 deg"
+ },
+ "20,90,90": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "22,55,30": {
+  "feasible": true,
+  "press_mm": 6.45,
+  "bend_target": 25
+ },
+ "22,55,40": {
+  "feasible": true,
+  "press_mm": 3.81,
+  "bend_target": 15
+ },
+ "22,55,50": {
+  "feasible": true,
+  "press_mm": 1.53,
+  "bend_target": 5
+ },
+ "22,55,60": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,55,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,55,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,55,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,60,30": {
+  "feasible": true,
+  "press_mm": 7.54,
+  "bend_target": 30
+ },
+ "22,60,40": {
+  "feasible": true,
+  "press_mm": 4.9,
+  "bend_target": 20
+ },
+ "22,60,50": {
+  "feasible": true,
+  "press_mm": 2.82,
+  "bend_target": 10
+ },
+ "22,60,60": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "22,60,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,60,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,60,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,65,30": {
+  "feasible": true,
+  "press_mm": 8.54,
+  "bend_target": 35
+ },
+ "22,65,40": {
+  "feasible": true,
+  "press_mm": 5.93,
+  "bend_target": 25
+ },
+ "22,65,50": {
+  "feasible": true,
+  "press_mm": 3.98,
+  "bend_target": 15
+ },
+ "22,65,60": {
+  "feasible": true,
+  "press_mm": 1.95,
+  "bend_target": 5
+ },
+ "22,65,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,65,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,65,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,70,30": {
+  "feasible": true,
+  "press_mm": 9.46,
+  "bend_target": 40
+ },
+ "22,70,40": {
+  "feasible": true,
+  "press_mm": 6.88,
+  "bend_target": 30
+ },
+ "22,70,50": {
+  "feasible": true,
+  "press_mm": 4.92,
+  "bend_target": 20
+ },
+ "22,70,60": {
+  "feasible": true,
+  "press_mm": 3.21,
+  "bend_target": 10
+ },
+ "22,70,70": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "22,70,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,70,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,75,30": {
+  "feasible": true,
+  "press_mm": 10.28,
+  "bend_target": 45
+ },
+ "22,75,40": {
+  "feasible": true,
+  "press_mm": 7.78,
+  "bend_target": 35
+ },
+ "22,75,50": {
+  "feasible": true,
+  "press_mm": 5.93,
+  "bend_target": 25
+ },
+ "22,75,60": {
+  "feasible": true,
+  "press_mm": 4.26,
+  "bend_target": 15
+ },
+ "22,75,70": {
+  "feasible": true,
+  "press_mm": 2.18,
+  "bend_target": 5
+ },
+ "22,75,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,75,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,80,30": {
+  "feasible": false,
+  "reason": "max bend 37 deg < 50 deg"
+ },
+ "22,80,40": {
+  "feasible": false,
+  "reason": "max bend 37 deg < 40 deg"
+ },
+ "22,80,50": {
+  "feasible": true,
+  "press_mm": 6.93,
+  "bend_target": 30
+ },
+ "22,80,60": {
+  "feasible": true,
+  "press_mm": 5.18,
+  "bend_target": 20
+ },
+ "22,80,70": {
+  "feasible": true,
+  "press_mm": 3.27,
+  "bend_target": 10
+ },
+ "22,80,80": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "22,80,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,85,30": {
+  "feasible": false,
+  "reason": "max bend 25 deg < 55 deg"
+ },
+ "22,85,40": {
+  "feasible": false,
+  "reason": "max bend 25 deg < 45 deg"
+ },
+ "22,85,50": {
+  "feasible": false,
+  "reason": "max bend 25 deg < 35 deg"
+ },
+ "22,85,60": {
+  "feasible": true,
+  "press_mm": 6.0,
+  "bend_target": 25
+ },
+ "22,85,70": {
+  "feasible": true,
+  "press_mm": 4.28,
+  "bend_target": 15
+ },
+ "22,85,80": {
+  "feasible": true,
+  "press_mm": 2.22,
+  "bend_target": 5
+ },
+ "22,85,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "22,90,30": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 60 deg"
+ },
+ "22,90,40": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 50 deg"
+ },
+ "22,90,50": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 40 deg"
+ },
+ "22,90,60": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 30 deg"
+ },
+ "22,90,70": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 20 deg"
+ },
+ "22,90,80": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 10 deg"
+ },
+ "22,90,90": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "24,55,30": {
+  "feasible": true,
+  "press_mm": 6.45,
+  "bend_target": 25
+ },
+ "24,55,40": {
+  "feasible": true,
+  "press_mm": 3.82,
+  "bend_target": 15
+ },
+ "24,55,50": {
+  "feasible": true,
+  "press_mm": 1.53,
+  "bend_target": 5
+ },
+ "24,55,60": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,55,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,55,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,55,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,60,30": {
+  "feasible": true,
+  "press_mm": 7.54,
+  "bend_target": 30
+ },
+ "24,60,40": {
+  "feasible": true,
+  "press_mm": 4.91,
+  "bend_target": 20
+ },
+ "24,60,50": {
+  "feasible": true,
+  "press_mm": 2.83,
+  "bend_target": 10
+ },
+ "24,60,60": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "24,60,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,60,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,60,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,65,30": {
+  "feasible": true,
+  "press_mm": 8.55,
+  "bend_target": 35
+ },
+ "24,65,40": {
+  "feasible": true,
+  "press_mm": 5.94,
+  "bend_target": 25
+ },
+ "24,65,50": {
+  "feasible": true,
+  "press_mm": 4.0,
+  "bend_target": 15
+ },
+ "24,65,60": {
+  "feasible": true,
+  "press_mm": 1.95,
+  "bend_target": 5
+ },
+ "24,65,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,65,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,65,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,70,30": {
+  "feasible": true,
+  "press_mm": 9.47,
+  "bend_target": 40
+ },
+ "24,70,40": {
+  "feasible": true,
+  "press_mm": 6.9,
+  "bend_target": 30
+ },
+ "24,70,50": {
+  "feasible": true,
+  "press_mm": 4.94,
+  "bend_target": 20
+ },
+ "24,70,60": {
+  "feasible": true,
+  "press_mm": 3.23,
+  "bend_target": 10
+ },
+ "24,70,70": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "24,70,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,70,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,75,30": {
+  "feasible": true,
+  "press_mm": 10.29,
+  "bend_target": 45
+ },
+ "24,75,40": {
+  "feasible": true,
+  "press_mm": 7.8,
+  "bend_target": 35
+ },
+ "24,75,50": {
+  "feasible": true,
+  "press_mm": 5.96,
+  "bend_target": 25
+ },
+ "24,75,60": {
+  "feasible": true,
+  "press_mm": 4.27,
+  "bend_target": 15
+ },
+ "24,75,70": {
+  "feasible": true,
+  "press_mm": 2.18,
+  "bend_target": 5
+ },
+ "24,75,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,75,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,80,30": {
+  "feasible": false,
+  "reason": "max bend 42 deg < 50 deg"
+ },
+ "24,80,40": {
+  "feasible": true,
+  "press_mm": 8.64,
+  "bend_target": 40
+ },
+ "24,80,50": {
+  "feasible": true,
+  "press_mm": 6.96,
+  "bend_target": 30
+ },
+ "24,80,60": {
+  "feasible": true,
+  "press_mm": 5.19,
+  "bend_target": 20
+ },
+ "24,80,70": {
+  "feasible": true,
+  "press_mm": 3.28,
+  "bend_target": 10
+ },
+ "24,80,80": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "24,80,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,85,30": {
+  "feasible": false,
+  "reason": "max bend 24 deg < 55 deg"
+ },
+ "24,85,40": {
+  "feasible": false,
+  "reason": "max bend 24 deg < 45 deg"
+ },
+ "24,85,50": {
+  "feasible": false,
+  "reason": "max bend 24 deg < 35 deg"
+ },
+ "24,85,60": {
+  "feasible": true,
+  "press_mm": 6.0,
+  "bend_target": 25
+ },
+ "24,85,70": {
+  "feasible": true,
+  "press_mm": 4.29,
+  "bend_target": 15
+ },
+ "24,85,80": {
+  "feasible": true,
+  "press_mm": 2.22,
+  "bend_target": 5
+ },
+ "24,85,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "24,90,30": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 60 deg"
+ },
+ "24,90,40": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 50 deg"
+ },
+ "24,90,50": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 40 deg"
+ },
+ "24,90,60": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 30 deg"
+ },
+ "24,90,70": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 20 deg"
+ },
+ "24,90,80": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 10 deg"
+ },
+ "24,90,90": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "26,55,30": {
+  "feasible": true,
+  "press_mm": 6.45,
+  "bend_target": 25
+ },
+ "26,55,40": {
+  "feasible": true,
+  "press_mm": 3.82,
+  "bend_target": 15
+ },
+ "26,55,50": {
+  "feasible": true,
+  "press_mm": 1.54,
+  "bend_target": 5
+ },
+ "26,55,60": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,55,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,55,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,55,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,60,30": {
+  "feasible": true,
+  "press_mm": 7.54,
+  "bend_target": 30
+ },
+ "26,60,40": {
+  "feasible": true,
+  "press_mm": 4.92,
+  "bend_target": 20
+ },
+ "26,60,50": {
+  "feasible": true,
+  "press_mm": 2.84,
+  "bend_target": 10
+ },
+ "26,60,60": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "26,60,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,60,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,60,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,65,30": {
+  "feasible": true,
+  "press_mm": 8.56,
+  "bend_target": 35
+ },
+ "26,65,40": {
+  "feasible": true,
+  "press_mm": 5.95,
+  "bend_target": 25
+ },
+ "26,65,50": {
+  "feasible": true,
+  "press_mm": 4.02,
+  "bend_target": 15
+ },
+ "26,65,60": {
+  "feasible": true,
+  "press_mm": 1.96,
+  "bend_target": 5
+ },
+ "26,65,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,65,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,65,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,70,30": {
+  "feasible": true,
+  "press_mm": 9.48,
+  "bend_target": 40
+ },
+ "26,70,40": {
+  "feasible": true,
+  "press_mm": 6.92,
+  "bend_target": 30
+ },
+ "26,70,50": {
+  "feasible": true,
+  "press_mm": 4.95,
+  "bend_target": 20
+ },
+ "26,70,60": {
+  "feasible": true,
+  "press_mm": 3.24,
+  "bend_target": 10
+ },
+ "26,70,70": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "26,70,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,70,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,75,30": {
+  "feasible": true,
+  "press_mm": 10.29,
+  "bend_target": 45
+ },
+ "26,75,40": {
+  "feasible": true,
+  "press_mm": 7.8,
+  "bend_target": 35
+ },
+ "26,75,50": {
+  "feasible": true,
+  "press_mm": 5.98,
+  "bend_target": 25
+ },
+ "26,75,60": {
+  "feasible": true,
+  "press_mm": 4.28,
+  "bend_target": 15
+ },
+ "26,75,70": {
+  "feasible": true,
+  "press_mm": 2.18,
+  "bend_target": 5
+ },
+ "26,75,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,75,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,80,30": {
+  "feasible": false,
+  "reason": "max bend 45 deg < 50 deg"
+ },
+ "26,80,40": {
+  "feasible": true,
+  "press_mm": 8.66,
+  "bend_target": 40
+ },
+ "26,80,50": {
+  "feasible": true,
+  "press_mm": 6.99,
+  "bend_target": 30
+ },
+ "26,80,60": {
+  "feasible": true,
+  "press_mm": 5.22,
+  "bend_target": 20
+ },
+ "26,80,70": {
+  "feasible": true,
+  "press_mm": 3.28,
+  "bend_target": 10
+ },
+ "26,80,80": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "26,80,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,85,30": {
+  "feasible": false,
+  "reason": "max bend 28 deg < 55 deg"
+ },
+ "26,85,40": {
+  "feasible": false,
+  "reason": "max bend 28 deg < 45 deg"
+ },
+ "26,85,50": {
+  "feasible": false,
+  "reason": "max bend 28 deg < 35 deg"
+ },
+ "26,85,60": {
+  "feasible": true,
+  "press_mm": 6.21,
+  "bend_target": 25
+ },
+ "26,85,70": {
+  "feasible": true,
+  "press_mm": 4.3,
+  "bend_target": 15
+ },
+ "26,85,80": {
+  "feasible": true,
+  "press_mm": 2.22,
+  "bend_target": 5
+ },
+ "26,85,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "26,90,30": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 60 deg"
+ },
+ "26,90,40": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 50 deg"
+ },
+ "26,90,50": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 40 deg"
+ },
+ "26,90,60": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 30 deg"
+ },
+ "26,90,70": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 20 deg"
+ },
+ "26,90,80": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 10 deg"
+ },
+ "26,90,90": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "28,55,30": {
+  "feasible": true,
+  "press_mm": 6.45,
+  "bend_target": 25
+ },
+ "28,55,40": {
+  "feasible": true,
+  "press_mm": 3.83,
+  "bend_target": 15
+ },
+ "28,55,50": {
+  "feasible": true,
+  "press_mm": 1.55,
+  "bend_target": 5
+ },
+ "28,55,60": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,55,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,55,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,55,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,60,30": {
+  "feasible": true,
+  "press_mm": 7.55,
+  "bend_target": 30
+ },
+ "28,60,40": {
+  "feasible": true,
+  "press_mm": 4.92,
+  "bend_target": 20
+ },
+ "28,60,50": {
+  "feasible": true,
+  "press_mm": 2.85,
+  "bend_target": 10
+ },
+ "28,60,60": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "28,60,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,60,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,60,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,65,30": {
+  "feasible": true,
+  "press_mm": 8.56,
+  "bend_target": 35
+ },
+ "28,65,40": {
+  "feasible": true,
+  "press_mm": 5.96,
+  "bend_target": 25
+ },
+ "28,65,50": {
+  "feasible": true,
+  "press_mm": 4.03,
+  "bend_target": 15
+ },
+ "28,65,60": {
+  "feasible": true,
+  "press_mm": 1.97,
+  "bend_target": 5
+ },
+ "28,65,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,65,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,65,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,70,30": {
+  "feasible": true,
+  "press_mm": 9.48,
+  "bend_target": 40
+ },
+ "28,70,40": {
+  "feasible": true,
+  "press_mm": 6.92,
+  "bend_target": 30
+ },
+ "28,70,50": {
+  "feasible": true,
+  "press_mm": 4.96,
+  "bend_target": 20
+ },
+ "28,70,60": {
+  "feasible": true,
+  "press_mm": 3.25,
+  "bend_target": 10
+ },
+ "28,70,70": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "28,70,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,70,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,75,30": {
+  "feasible": true,
+  "press_mm": 10.31,
+  "bend_target": 45
+ },
+ "28,75,40": {
+  "feasible": true,
+  "press_mm": 7.82,
+  "bend_target": 35
+ },
+ "28,75,50": {
+  "feasible": true,
+  "press_mm": 6.0,
+  "bend_target": 25
+ },
+ "28,75,60": {
+  "feasible": true,
+  "press_mm": 4.3,
+  "bend_target": 15
+ },
+ "28,75,70": {
+  "feasible": true,
+  "press_mm": 2.18,
+  "bend_target": 5
+ },
+ "28,75,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,75,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,80,30": {
+  "feasible": false,
+  "reason": "max bend 46 deg < 50 deg"
+ },
+ "28,80,40": {
+  "feasible": true,
+  "press_mm": 8.67,
+  "bend_target": 40
+ },
+ "28,80,50": {
+  "feasible": true,
+  "press_mm": 7.02,
+  "bend_target": 30
+ },
+ "28,80,60": {
+  "feasible": true,
+  "press_mm": 5.23,
+  "bend_target": 20
+ },
+ "28,80,70": {
+  "feasible": true,
+  "press_mm": 3.29,
+  "bend_target": 10
+ },
+ "28,80,80": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "28,80,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,85,30": {
+  "feasible": false,
+  "reason": "max bend 29 deg < 55 deg"
+ },
+ "28,85,40": {
+  "feasible": false,
+  "reason": "max bend 29 deg < 45 deg"
+ },
+ "28,85,50": {
+  "feasible": false,
+  "reason": "max bend 29 deg < 35 deg"
+ },
+ "28,85,60": {
+  "feasible": true,
+  "press_mm": 6.2,
+  "bend_target": 25
+ },
+ "28,85,70": {
+  "feasible": true,
+  "press_mm": 4.31,
+  "bend_target": 15
+ },
+ "28,85,80": {
+  "feasible": true,
+  "press_mm": 2.22,
+  "bend_target": 5
+ },
+ "28,85,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "28,90,30": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 60 deg"
+ },
+ "28,90,40": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 50 deg"
+ },
+ "28,90,50": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 40 deg"
+ },
+ "28,90,60": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 30 deg"
+ },
+ "28,90,70": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 20 deg"
+ },
+ "28,90,80": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 10 deg"
+ },
+ "28,90,90": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "30,55,30": {
+  "feasible": true,
+  "press_mm": 6.45,
+  "bend_target": 25
+ },
+ "30,55,40": {
+  "feasible": true,
+  "press_mm": 3.83,
+  "bend_target": 15
+ },
+ "30,55,50": {
+  "feasible": true,
+  "press_mm": 1.55,
+  "bend_target": 5
+ },
+ "30,55,60": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,55,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,55,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,55,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,60,30": {
+  "feasible": true,
+  "press_mm": 7.55,
+  "bend_target": 30
+ },
+ "30,60,40": {
+  "feasible": true,
+  "press_mm": 4.93,
+  "bend_target": 20
+ },
+ "30,60,50": {
+  "feasible": true,
+  "press_mm": 2.87,
+  "bend_target": 10
+ },
+ "30,60,60": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "30,60,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,60,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,60,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,65,30": {
+  "feasible": true,
+  "press_mm": 8.57,
+  "bend_target": 35
+ },
+ "30,65,40": {
+  "feasible": true,
+  "press_mm": 5.97,
+  "bend_target": 25
+ },
+ "30,65,50": {
+  "feasible": true,
+  "press_mm": 4.04,
+  "bend_target": 15
+ },
+ "30,65,60": {
+  "feasible": true,
+  "press_mm": 1.97,
+  "bend_target": 5
+ },
+ "30,65,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,65,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,65,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,70,30": {
+  "feasible": true,
+  "press_mm": 9.48,
+  "bend_target": 40
+ },
+ "30,70,40": {
+  "feasible": true,
+  "press_mm": 6.94,
+  "bend_target": 30
+ },
+ "30,70,50": {
+  "feasible": true,
+  "press_mm": 4.98,
+  "bend_target": 20
+ },
+ "30,70,60": {
+  "feasible": true,
+  "press_mm": 3.26,
+  "bend_target": 10
+ },
+ "30,70,70": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "30,70,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,70,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,75,30": {
+  "feasible": true,
+  "press_mm": 10.32,
+  "bend_target": 45
+ },
+ "30,75,40": {
+  "feasible": true,
+  "press_mm": 7.83,
+  "bend_target": 35
+ },
+ "30,75,50": {
+  "feasible": true,
+  "press_mm": 6.02,
+  "bend_target": 25
+ },
+ "30,75,60": {
+  "feasible": true,
+  "press_mm": 4.31,
+  "bend_target": 15
+ },
+ "30,75,70": {
+  "feasible": true,
+  "press_mm": 2.18,
+  "bend_target": 5
+ },
+ "30,75,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,75,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,80,30": {
+  "feasible": true,
+  "press_mm": 11.0,
+  "bend_target": 50
+ },
+ "30,80,40": {
+  "feasible": true,
+  "press_mm": 8.69,
+  "bend_target": 40
+ },
+ "30,80,50": {
+  "feasible": true,
+  "press_mm": 7.05,
+  "bend_target": 30
+ },
+ "30,80,60": {
+  "feasible": true,
+  "press_mm": 5.26,
+  "bend_target": 20
+ },
+ "30,80,70": {
+  "feasible": true,
+  "press_mm": 3.3,
+  "bend_target": 10
+ },
+ "30,80,80": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "30,80,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,85,30": {
+  "feasible": false,
+  "reason": "max bend 29 deg < 55 deg"
+ },
+ "30,85,40": {
+  "feasible": false,
+  "reason": "max bend 29 deg < 45 deg"
+ },
+ "30,85,50": {
+  "feasible": false,
+  "reason": "max bend 29 deg < 35 deg"
+ },
+ "30,85,60": {
+  "feasible": true,
+  "press_mm": 6.22,
+  "bend_target": 25
+ },
+ "30,85,70": {
+  "feasible": true,
+  "press_mm": 4.32,
+  "bend_target": 15
+ },
+ "30,85,80": {
+  "feasible": true,
+  "press_mm": 2.22,
+  "bend_target": 5
+ },
+ "30,85,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "30,90,30": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 60 deg"
+ },
+ "30,90,40": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 50 deg"
+ },
+ "30,90,50": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 40 deg"
+ },
+ "30,90,60": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 30 deg"
+ },
+ "30,90,70": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 20 deg"
+ },
+ "30,90,80": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 10 deg"
+ },
+ "30,90,90": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "32,55,30": {
+  "feasible": true,
+  "press_mm": 6.46,
+  "bend_target": 25
+ },
+ "32,55,40": {
+  "feasible": true,
+  "press_mm": 3.84,
+  "bend_target": 15
+ },
+ "32,55,50": {
+  "feasible": true,
+  "press_mm": 1.56,
+  "bend_target": 5
+ },
+ "32,55,60": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,55,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,55,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,55,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,60,30": {
+  "feasible": true,
+  "press_mm": 7.56,
+  "bend_target": 30
+ },
+ "32,60,40": {
+  "feasible": true,
+  "press_mm": 4.94,
+  "bend_target": 20
+ },
+ "32,60,50": {
+  "feasible": true,
+  "press_mm": 2.88,
+  "bend_target": 10
+ },
+ "32,60,60": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "32,60,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,60,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,60,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,65,30": {
+  "feasible": true,
+  "press_mm": 8.57,
+  "bend_target": 35
+ },
+ "32,65,40": {
+  "feasible": true,
+  "press_mm": 5.98,
+  "bend_target": 25
+ },
+ "32,65,50": {
+  "feasible": true,
+  "press_mm": 4.06,
+  "bend_target": 15
+ },
+ "32,65,60": {
+  "feasible": true,
+  "press_mm": 1.98,
+  "bend_target": 5
+ },
+ "32,65,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,65,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,65,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,70,30": {
+  "feasible": true,
+  "press_mm": 9.49,
+  "bend_target": 40
+ },
+ "32,70,40": {
+  "feasible": true,
+  "press_mm": 6.95,
+  "bend_target": 30
+ },
+ "32,70,50": {
+  "feasible": true,
+  "press_mm": 5.0,
+  "bend_target": 20
+ },
+ "32,70,60": {
+  "feasible": true,
+  "press_mm": 3.26,
+  "bend_target": 10
+ },
+ "32,70,70": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "32,70,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,70,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,75,30": {
+  "feasible": true,
+  "press_mm": 10.32,
+  "bend_target": 45
+ },
+ "32,75,40": {
+  "feasible": true,
+  "press_mm": 7.85,
+  "bend_target": 35
+ },
+ "32,75,50": {
+  "feasible": true,
+  "press_mm": 6.05,
+  "bend_target": 25
+ },
+ "32,75,60": {
+  "feasible": true,
+  "press_mm": 4.33,
+  "bend_target": 15
+ },
+ "32,75,70": {
+  "feasible": true,
+  "press_mm": 2.18,
+  "bend_target": 5
+ },
+ "32,75,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,75,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,80,30": {
+  "feasible": true,
+  "press_mm": 11.18,
+  "bend_target": 50
+ },
+ "32,80,40": {
+  "feasible": true,
+  "press_mm": 8.72,
+  "bend_target": 40
+ },
+ "32,80,50": {
+  "feasible": true,
+  "press_mm": 7.08,
+  "bend_target": 30
+ },
+ "32,80,60": {
+  "feasible": true,
+  "press_mm": 5.28,
+  "bend_target": 20
+ },
+ "32,80,70": {
+  "feasible": true,
+  "press_mm": 3.3,
+  "bend_target": 10
+ },
+ "32,80,80": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "32,80,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,85,30": {
+  "feasible": false,
+  "reason": "max bend 32 deg < 55 deg"
+ },
+ "32,85,40": {
+  "feasible": false,
+  "reason": "max bend 32 deg < 45 deg"
+ },
+ "32,85,50": {
+  "feasible": false,
+  "reason": "max bend 32 deg < 35 deg"
+ },
+ "32,85,60": {
+  "feasible": true,
+  "press_mm": 6.24,
+  "bend_target": 25
+ },
+ "32,85,70": {
+  "feasible": true,
+  "press_mm": 4.33,
+  "bend_target": 15
+ },
+ "32,85,80": {
+  "feasible": true,
+  "press_mm": 2.22,
+  "bend_target": 5
+ },
+ "32,85,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "32,90,30": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 60 deg"
+ },
+ "32,90,40": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 50 deg"
+ },
+ "32,90,50": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 40 deg"
+ },
+ "32,90,60": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 30 deg"
+ },
+ "32,90,70": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 20 deg"
+ },
+ "32,90,80": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 10 deg"
+ },
+ "32,90,90": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "34,55,30": {
+  "feasible": true,
+  "press_mm": 6.46,
+  "bend_target": 25
+ },
+ "34,55,40": {
+  "feasible": true,
+  "press_mm": 3.85,
+  "bend_target": 15
+ },
+ "34,55,50": {
+  "feasible": true,
+  "press_mm": 1.56,
+  "bend_target": 5
+ },
+ "34,55,60": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,55,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,55,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,55,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,60,30": {
+  "feasible": true,
+  "press_mm": 7.56,
+  "bend_target": 30
+ },
+ "34,60,40": {
+  "feasible": true,
+  "press_mm": 4.94,
+  "bend_target": 20
+ },
+ "34,60,50": {
+  "feasible": true,
+  "press_mm": 2.89,
+  "bend_target": 10
+ },
+ "34,60,60": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "34,60,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,60,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,60,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,65,30": {
+  "feasible": true,
+  "press_mm": 8.58,
+  "bend_target": 35
+ },
+ "34,65,40": {
+  "feasible": true,
+  "press_mm": 5.99,
+  "bend_target": 25
+ },
+ "34,65,50": {
+  "feasible": true,
+  "press_mm": 4.07,
+  "bend_target": 15
+ },
+ "34,65,60": {
+  "feasible": true,
+  "press_mm": 1.98,
+  "bend_target": 5
+ },
+ "34,65,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,65,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,65,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,70,30": {
+  "feasible": true,
+  "press_mm": 9.5,
+  "bend_target": 40
+ },
+ "34,70,40": {
+  "feasible": true,
+  "press_mm": 6.96,
+  "bend_target": 30
+ },
+ "34,70,50": {
+  "feasible": true,
+  "press_mm": 5.02,
+  "bend_target": 20
+ },
+ "34,70,60": {
+  "feasible": true,
+  "press_mm": 3.28,
+  "bend_target": 10
+ },
+ "34,70,70": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "34,70,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,70,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,75,30": {
+  "feasible": true,
+  "press_mm": 10.32,
+  "bend_target": 45
+ },
+ "34,75,40": {
+  "feasible": true,
+  "press_mm": 7.87,
+  "bend_target": 35
+ },
+ "34,75,50": {
+  "feasible": true,
+  "press_mm": 6.08,
+  "bend_target": 25
+ },
+ "34,75,60": {
+  "feasible": true,
+  "press_mm": 4.34,
+  "bend_target": 15
+ },
+ "34,75,70": {
+  "feasible": true,
+  "press_mm": 2.18,
+  "bend_target": 5
+ },
+ "34,75,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,75,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,80,30": {
+  "feasible": true,
+  "press_mm": 11.11,
+  "bend_target": 50
+ },
+ "34,80,40": {
+  "feasible": true,
+  "press_mm": 8.73,
+  "bend_target": 40
+ },
+ "34,80,50": {
+  "feasible": true,
+  "press_mm": 7.11,
+  "bend_target": 30
+ },
+ "34,80,60": {
+  "feasible": true,
+  "press_mm": 5.3,
+  "bend_target": 20
+ },
+ "34,80,70": {
+  "feasible": true,
+  "press_mm": 3.32,
+  "bend_target": 10
+ },
+ "34,80,80": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "34,80,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,85,30": {
+  "feasible": false,
+  "reason": "max bend 28 deg < 55 deg"
+ },
+ "34,85,40": {
+  "feasible": false,
+  "reason": "max bend 28 deg < 45 deg"
+ },
+ "34,85,50": {
+  "feasible": false,
+  "reason": "max bend 28 deg < 35 deg"
+ },
+ "34,85,60": {
+  "feasible": true,
+  "press_mm": 6.26,
+  "bend_target": 25
+ },
+ "34,85,70": {
+  "feasible": true,
+  "press_mm": 4.34,
+  "bend_target": 15
+ },
+ "34,85,80": {
+  "feasible": true,
+  "press_mm": 2.22,
+  "bend_target": 5
+ },
+ "34,85,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "34,90,30": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 60 deg"
+ },
+ "34,90,40": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 50 deg"
+ },
+ "34,90,50": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 40 deg"
+ },
+ "34,90,60": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 30 deg"
+ },
+ "34,90,70": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 20 deg"
+ },
+ "34,90,80": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 10 deg"
+ },
+ "34,90,90": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "36,55,30": {
+  "feasible": true,
+  "press_mm": 6.46,
+  "bend_target": 25
+ },
+ "36,55,40": {
+  "feasible": true,
+  "press_mm": 3.84,
+  "bend_target": 15
+ },
+ "36,55,50": {
+  "feasible": true,
+  "press_mm": 1.57,
+  "bend_target": 5
+ },
+ "36,55,60": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,55,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,55,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,55,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,60,30": {
+  "feasible": true,
+  "press_mm": 7.57,
+  "bend_target": 30
+ },
+ "36,60,40": {
+  "feasible": true,
+  "press_mm": 4.95,
+  "bend_target": 20
+ },
+ "36,60,50": {
+  "feasible": true,
+  "press_mm": 2.9,
+  "bend_target": 10
+ },
+ "36,60,60": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "36,60,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,60,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,60,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,65,30": {
+  "feasible": true,
+  "press_mm": 8.59,
+  "bend_target": 35
+ },
+ "36,65,40": {
+  "feasible": true,
+  "press_mm": 6.0,
+  "bend_target": 25
+ },
+ "36,65,50": {
+  "feasible": true,
+  "press_mm": 4.09,
+  "bend_target": 15
+ },
+ "36,65,60": {
+  "feasible": true,
+  "press_mm": 1.99,
+  "bend_target": 5
+ },
+ "36,65,70": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,65,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,65,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,70,30": {
+  "feasible": true,
+  "press_mm": 9.5,
+  "bend_target": 40
+ },
+ "36,70,40": {
+  "feasible": true,
+  "press_mm": 6.98,
+  "bend_target": 30
+ },
+ "36,70,50": {
+  "feasible": true,
+  "press_mm": 5.03,
+  "bend_target": 20
+ },
+ "36,70,60": {
+  "feasible": true,
+  "press_mm": 3.29,
+  "bend_target": 10
+ },
+ "36,70,70": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "36,70,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,70,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,75,30": {
+  "feasible": true,
+  "press_mm": 10.34,
+  "bend_target": 45
+ },
+ "36,75,40": {
+  "feasible": true,
+  "press_mm": 7.88,
+  "bend_target": 35
+ },
+ "36,75,50": {
+  "feasible": true,
+  "press_mm": 6.1,
+  "bend_target": 25
+ },
+ "36,75,60": {
+  "feasible": true,
+  "press_mm": 4.35,
+  "bend_target": 15
+ },
+ "36,75,70": {
+  "feasible": true,
+  "press_mm": 2.18,
+  "bend_target": 5
+ },
+ "36,75,80": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,75,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,80,30": {
+  "feasible": true,
+  "press_mm": 11.11,
+  "bend_target": 50
+ },
+ "36,80,40": {
+  "feasible": true,
+  "press_mm": 8.76,
+  "bend_target": 40
+ },
+ "36,80,50": {
+  "feasible": true,
+  "press_mm": 7.13,
+  "bend_target": 30
+ },
+ "36,80,60": {
+  "feasible": true,
+  "press_mm": 5.32,
+  "bend_target": 20
+ },
+ "36,80,70": {
+  "feasible": true,
+  "press_mm": 3.32,
+  "bend_target": 10
+ },
+ "36,80,80": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ },
+ "36,80,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,85,30": {
+  "feasible": false,
+  "reason": "max bend 35 deg < 55 deg"
+ },
+ "36,85,40": {
+  "feasible": false,
+  "reason": "max bend 35 deg < 45 deg"
+ },
+ "36,85,50": {
+  "feasible": true,
+  "press_mm": 8.0,
+  "bend_target": 35
+ },
+ "36,85,60": {
+  "feasible": true,
+  "press_mm": 6.29,
+  "bend_target": 25
+ },
+ "36,85,70": {
+  "feasible": true,
+  "press_mm": 4.35,
+  "bend_target": 15
+ },
+ "36,85,80": {
+  "feasible": true,
+  "press_mm": 2.22,
+  "bend_target": 5
+ },
+ "36,85,90": {
+  "feasible": false,
+  "reason": "tip steeper than the approach"
+ },
+ "36,90,30": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 60 deg"
+ },
+ "36,90,40": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 50 deg"
+ },
+ "36,90,50": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 40 deg"
+ },
+ "36,90,60": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 30 deg"
+ },
+ "36,90,70": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 20 deg"
+ },
+ "36,90,80": {
+  "feasible": false,
+  "reason": "max bend -0 deg < 10 deg"
+ },
+ "36,90,90": {
+  "feasible": true,
+  "press_mm": 0.0,
+  "bend_target": 0
+ }
+}
