@@ -32,7 +32,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import mujoco
 import numpy as np
-from scipy.spatial.transform import Rotation, Slerp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from task_space_analysis import (  # noqa: E402
@@ -40,7 +39,8 @@ from task_space_analysis import (  # noqa: E402
     gripper_rotation, scoop_target, solve_valid,
 )
 
-DT = 0.02  # s between reference samples (50 Hz); the sim interpolates to its 2 ms step
+from trossen_arm_mujoco.src.trajectory import DT, cartesian_segment, joint_segment, min_jerk  # noqa: E402, F401
+
 PRE_HEIGHT = 0.06  # m above the table for the pre-pinch pose
 PEEL_HEIGHT = 0.05  # m of vertical lift before the rrt method hands over to the planner
 GRIP_CLOSED = -0.002  # m; negative closed offset so the fingers keep squeezing once they meet
@@ -48,11 +48,6 @@ GRIP_CLOSED = -0.002  # m; negative closed offset so the fingers keep squeezing 
 T_APPROACH, T_DESCEND, T_CLOSE, T_SETTLE, T_LIFT, T_HOLD = 2.5, 1.5, 1.0, 0.3, 3.0, 1.0
 METHODS = ["joint", "cartesian", "rrt"]
 METHOD_COLORS = {"joint": "#457b9d", "cartesian": "#e76f51", "rrt": "#2a9d8f"}
-
-
-def min_jerk(n):
-    t = np.linspace(0.0, 1.0, n)
-    return 10 * t**3 - 15 * t**4 + 6 * t**5
 
 
 def keyposes(arm, q_start, edge_x, rng):
@@ -75,26 +70,6 @@ def keyposes(arm, q_start, edge_x, rng):
 
 
 # ---------------------------------------------------------------------- segment builders
-
-def joint_segment(qa, qb, T):
-    s = min_jerk(max(int(round(T / DT)), 2))[:, None]
-    return qa + s * (qb - qa)
-
-
-def cartesian_segment(arm, q0, pa, Ra, pb, Rb, T):
-    """Straight line from (pa, Ra) to (pb, Rb), min-jerk timed, each sample's IK warm-started
-    from the previous one. Returns None if IK loses the target."""
-    n = max(int(round(T / DT)), 2)
-    s = min_jerk(n)
-    slerp = Slerp([0, 1], Rotation.from_matrix([Ra, Rb]))
-    q, out = q0.copy(), []
-    for si in s:
-        q, ok = arm.ik(pa + si * (pb - pa), slerp([si]).as_matrix()[0], q, iters=60)
-        if not ok:
-            return None
-        out.append(q.copy())
-    return np.array(out)
-
 
 def segment_valid(arm, qa, qb, allow_singular=False, res=0.03):
     ok = (0, 3) if allow_singular else (0,)

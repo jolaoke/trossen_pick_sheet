@@ -48,14 +48,15 @@ from pathlib import Path
 
 import mujoco
 import numpy as np
-from scipy.spatial.transform import Rotation, Slerp
+from scipy.spatial.transform import Rotation
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from scoop_trajectories import DT, cartesian_segment, joint_segment, min_jerk  # noqa: E402
-from task_space_analysis import ARM_DOF, PAPER_HALF, ROOT, SCENE, Arm, gripper_rotation, solve_valid  # noqa: E402
-
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from trossen_arm_mujoco.src.arm_kinematics import ARM_DOF, SCENE  # noqa: E402, F401
+from trossen_arm_mujoco.src.scoop_planner import PHASES, PlanParams, ScoopSim, plan_scoop  # noqa: E402
+from trossen_arm_mujoco.src.scoop_planner import tip_table_model  # noqa: E402, F401
 from trossen_arm_mujoco.src.scoop_task import DEFAULT_PATH as TASK_PATH, load_task  # noqa: E402
+from trossen_arm_mujoco.src.trajectory import DT  # noqa: E402
 
 OUT = ROOT / "results" / "task_sweep"
 
@@ -75,160 +76,11 @@ LEVEL_AT = 0.5  # m: pitch reaches level at this height (plan section 3), so 40 
 SHIFT_MM, YAW_DEG = 10.0, 5.0
 GRIP_MIN_N = 0.02
 MAX_OTHER_FORCE_N = 2.0  # calibration: press no deeper once other gripper parts push this hard
-PHASES = ["approach", "descend", "close", "lift", "hold"]
 
 
 # ------------------------------------------------------------------------------------ setup
 
-class Sim:
-    """One model per worker: IK on arm.d, physics on its own MjData."""
-
-    def __init__(self, tip_table_mu=None):
-        self.arm = Arm()
-        if tip_table_mu is not None:
-            self.arm.m = tip_table_model(tip_table_mu)
-            self.arm.d = mujoco.MjData(self.arm.m)
-        m = self.m = self.arm.m
-        self.d = mujoco.MjData(m)
-        body = lambda n: m.body(n).id  # noqa: E731
-        self.left = {g for g in range(m.ngeom) if m.geom_bodyid[g] == body("carriage_left")}
-        self.right = {g for g in range(m.ngeom)
-                      if m.geom_bodyid[g] in (body("finger_proximal_right"), body("finger_distal_right"))}
-        self.distal = {g for g in range(m.ngeom) if m.geom_bodyid[g] == body("finger_distal_right")}
-        gripper = {body(n) for n in ["link_6", "carriage_left", "finger_proximal_right"]}
-        self.other = {g for g in range(m.ngeom) if m.geom_bodyid[g] in gripper}
-        self.table = m.geom("table_top").id
-        self.hinge = m.jnt_qposadr[m.joint("right_finger_joint").id]
-        verts = m.flex_vertbodyid
-        self.paper_qadr = np.array([m.jnt_qposadr[m.body_jntadr[b]] for b in verts])
-        self.paper_rest = m.body_pos[verts].copy()
-        self.ctrl_max0 = m.actuator_ctrlrange[6, 1]
-        self._f = np.zeros(6)
-
-    def tip_drop(self, open_m, R, p):
-        """Height of ee_site above the compliant fingertip's lowest point (unbent), with the
-        gripper at orientation R and opened to open_m per carriage."""
-        geo = self.tip_geometry(open_m, R, p)
-        return None if geo is None else geo[0]
-
-    def tip_geometry(self, open_m, R, p):
-        """(height of ee_site above the unbent compliant fingertip's lowest point,
-        horizontal vector from ee_site to that point) at orientation R, opened to open_m."""
-        arm, m = self.arm, self.m
-        q0 = solve_valid(arm, p + [0, 0, 0.05], R, np.random.default_rng(0), starts=30)[0]
-        if q0 is None:
-            return None
-        d = arm.d
-        arm.set_q(q0, grip=open_m)
-        mujoco.mj_kinematics(m, d)
-        pts = []
-        for g in self.distal:
-            if m.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH or not m.geom_contype[g]:
-                continue
-            mid = m.geom_dataid[g]
-            v = m.mesh_vert[m.mesh_vertadr[mid]:m.mesh_vertadr[mid] + m.mesh_vertnum[mid]]
-            pts.append(v @ d.geom_xmat[g].reshape(3, 3).T + d.geom_xpos[g])
-        pts = np.vstack(pts)
-        low = pts[pts[:, 2] < pts[:, 2].min() + 0.001].mean(axis=0)
-        ee = d.site_xpos[arm.site]
-        return float(ee[2] - pts[:, 2].min()), np.array([low[0] - ee[0], low[1] - ee[1], 0.0])
-
-    def left_low_z(self):
-        """Lowest point of the rigid left finger's collision boxes (world z)."""
-        m, d = self.m, self.d
-        corners = np.array([[a, b, c] for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)])
-        z = np.inf
-        for g in self.left:
-            if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_BOX and m.geom_contype[g]:
-                z = min(z, ((corners * m.geom_size[g]) @ d.geom_xmat[g].reshape(3, 3).T + d.geom_xpos[g])[:, 2].min())
-        return z
-
-    def contact_detail(self):
-        """Paper contacts per finger part as {part: [force, force-weighted paper->finger normal]},
-        parts L (rigid left), tip (compliant distal), prox (compliant proximal); plus the
-        table/paper force on parts that should not touch: the gripper housing, the rigid finger
-        or the proximal part on the table, and the housing on the paper."""
-        m, d = self.m, self.d
-        parts = {"L": [0.0, np.zeros(3)], "tip": [0.0, np.zeros(3)], "prox": [0.0, np.zeros(3)]}
-        other = 0.0
-        for i in range(d.ncon):
-            c = d.contact[i]
-            g1, g2 = c.geom[0], c.geom[1]
-            paper = g1 < 0 or g2 < 0
-            if paper:
-                g = g2 if g1 < 0 else g1
-                if g in self.left:
-                    key = "L"
-                elif g in self.distal:
-                    key = "tip"
-                elif g in self.right:
-                    key = "prox"
-                elif g in self.other:
-                    mujoco.mj_contactForce(m, d, i, self._f)
-                    other += abs(self._f[0])
-                    continue
-                else:
-                    continue
-                mujoco.mj_contactForce(m, d, i, self._f)
-                n = c.frame[:3] * (1.0 if g1 < 0 else -1.0)  # paper -> finger
-                parts[key][0] += abs(self._f[0])
-                parts[key][1] += abs(self._f[0]) * n
-            elif self.table in (g1, g2):
-                g = g2 if g1 == self.table else g1
-                if g in self.other:  # housing, rigid finger, proximal part on the table
-                    mujoco.mj_contactForce(m, d, i, self._f)
-                    other += abs(self._f[0])
-        return parts, other
-
-    def place_paper(self, shift, yaw):
-        """Sheet moved along x by `shift` and turned by `yaw` about its centre; returns the
-        midpoint of its right edge and the edge yaw."""
-        c = self.paper_rest.mean(axis=0)
-        rz = Rotation.from_euler("z", yaw).as_matrix()
-        placed = (self.paper_rest - c) @ rz.T + c + [shift, 0, 0]
-        for k, adr in enumerate(self.paper_qadr):
-            self.d.qpos[adr:adr + 3] = placed[k] - self.paper_rest[k]
-        edge = c + [shift, 0, 0] + rz @ [0, -PAPER_HALF, 0]
-        return np.array([edge[0], edge[1], 0.0])
-
-    def forces(self):
-        """Paper normal force on each finger, and table/paper force on gripper parts other than
-        the compliant fingertip."""
-        m, d = self.m, self.d
-        left = right = other = 0.0
-        for i in range(d.ncon):
-            c = d.contact[i]
-            g1, g2 = c.geom[0], c.geom[1]
-            paper = g1 < 0 or g2 < 0
-            g = g2 if g1 < 0 or g1 == self.table else g1
-            if not paper and self.table not in (g1, g2):
-                continue
-            if g not in self.left and g not in self.right and g not in self.other:
-                continue
-            mujoco.mj_contactForce(m, d, i, self._f)
-            fn = abs(self._f[0])
-            if paper:
-                if g in self.left:
-                    left += fn
-                elif g in self.right:
-                    right += fn
-            if g in self.other or (paper and g in self.left):
-                other += fn
-        return left, right, other
-
-
-def tip_table_model(mu):
-    """Scene with the compliant fingertip's sliding friction against the table set to `mu`. The
-    scene sets it to 0.3 with explicit fingertip-table contact pairs; this changes those pairs.
-    (The first sweep ran before the pairs existed, at the geoms' default of 1.0: pass 1.0 to
-    reproduce it.) Fingertip-paper friction is unchanged (the paper's priority="1" value, 0.4)."""
-    m = mujoco.MjModel.from_xml_path(str(SCENE))
-    distal = m.body("finger_distal_right").id
-    rows = [i for i in range(m.npair) if m.geom_bodyid[m.pair_geom1[i]] == distal]
-    if not rows:
-        raise RuntimeError("scene has no fingertip-table contact pairs")
-    m.pair_friction[rows, :2] = mu
-    return m
+Sim = ScoopSim  # the planner's scene helpers (src/scoop_planner.py)
 
 
 SIM: Sim | None = None
@@ -282,65 +134,16 @@ def run_task(task_path, episodes, seed0, workers):
 # ------------------------------------------------------------------------------------ plan
 
 def plan(sim, opening_mm, approach_deg, press_mm, edge, yaw, through="all", tip_out_mm=None):
-    """q_ref [N,6], g_ref [N], phase [N]; None (with a reason) if IK fails.
-
-    With tip_out_mm, the gripper is placed so the unbent compliant fingertip's lowest point lands
-    tip_out_mm outside the edge (perpendicular to it); otherwise ee_site goes on `edge`."""
-    arm = sim.arm
-    lean = np.deg2rad(90 - approach_deg)
-    R = gripper_rotation(lean=lean, yaw=yaw)
-    geo = sim.tip_geometry(opening_mm / 1e3, R, edge)
-    if geo is None:
-        return None, "no valid grasp pose"
-    drop, lateral = geo
-    target = edge.copy()
-    if tip_out_mm is not None:
-        outward = Rotation.from_euler("z", yaw).as_matrix() @ [0, -1.0, 0]
-        target = edge + outward * tip_out_mm / 1e3 - lateral
-    # press_mm is how far the compliant fingertip's lowest point is commanded below the table.
-    p = target + [0, 0, drop - press_mm / 1e3]
-    q_pin, _ = solve_valid(arm, p, R, np.random.default_rng(0), starts=30)
-    if q_pin is None:
-        return None, "no valid grasp pose"
-    p_pre = p - 0.05 * R[:, 0]
-    q_pre, ok = arm.ik(p_pre, R, q_pin)
-    if not ok:
-        return None, "no pre-grasp pose"
-    hold = lambda q, T: np.repeat(q[None], int(round(T / DT)), axis=0)  # noqa: E731
-    approach = joint_segment(np.zeros(ARM_DOF), q_pre, T_APPROACH)
-    descend = cartesian_segment(arm, q_pre, p_pre, R, p, R, T_DESCEND)
-    if descend is None:
-        return None, "IK lost the descent"
-    if through == "descend":
-        segs = [approach, descend, hold(descend[-1], 0.2)]
-    else:
-        open_m = opening_mm / 1e3
-        p_down = p - [0, 0, KEEP_TIP_DOWN * open_m * np.sin(lean) + CLOSE_PUSH_MM / 1e3]
-        down = cartesian_segment(arm, descend[-1], p, R, p_down, R, T_CLOSE)
-        peel = None if down is None else cartesian_segment(
-            arm, down[-1], p_down, R, p_down + [0, 0, PEEL_M], R, T_PEEL)
-        if peel is None:
-            return None, "IK lost the close or peel"
-        # Pitch toward level in proportion to height, as in plan section 3 (level at LEVEL_AT).
-        p_top = np.array([p[0], p[1], LIFT_Z])
-        frac = min(1.0, LIFT_Z / LEVEL_AT)
-        R_top = Slerp([0, 1], Rotation.from_matrix([R, gripper_rotation(pitch=0.0, yaw=yaw)]))([frac]).as_matrix()[0]
-        t_lift = (LIFT_Z - (p_down[2] + PEEL_M)) / LIFT_SPEED
-        lift = cartesian_segment(arm, peel[-1], p_down + [0, 0, PEEL_M], R, p_top, R_top, t_lift)
-        if lift is None:
-            return None, "IK lost the lift"
-        segs = [approach, descend, np.vstack([down, hold(down[-1], T_SQUEEZE)]),
-                np.vstack([peel, lift]), hold(lift[-1], T_HOLD)]
-    q_ref = np.vstack(segs)
-    phase = np.concatenate([np.full(len(s), i) for i, s in enumerate(segs)])
-    open_m = opening_mm / 1e3
-    n_open = len(segs[0]) + len(segs[1])
-    n_close = int(round(T_CLOSE / DT))
-    g_ref = np.full(len(q_ref), open_m)
-    if through != "descend":
-        g_ref[n_open:n_open + n_close] = open_m + min_jerk(n_close) * (CLOSED - open_m)
-        g_ref[n_open + n_close:] = CLOSED
-    return (q_ref, g_ref, phase), None
+    """The library planner (src/scoop_planner.py) with this sweep's phase settings. With
+    tip_out_mm the unbent compliant fingertip lands that far outside the edge; otherwise ee_site
+    goes on `edge`. press_mm: the fingertip's lowest point below the table."""
+    params = PlanParams(opening_m=opening_mm / 1e3, approach_deg=approach_deg, press_m=press_mm / 1e3,
+                        tip_out_m=None if tip_out_mm is None else tip_out_mm / 1e3, closed_m=CLOSED,
+                        lower_while_closing=KEEP_TIP_DOWN, close_push_m=CLOSE_PUSH_MM / 1e3,
+                        t_approach=T_APPROACH, t_descend=T_DESCEND, t_close=T_CLOSE, t_squeeze=T_SQUEEZE,
+                        peel_m=PEEL_M, t_peel=T_PEEL, lift_z=LIFT_Z, lift_speed=LIFT_SPEED, level_at=LEVEL_AT,
+                        t_hold=T_HOLD)
+    return plan_scoop(sim, params, edge, yaw, through)
 
 
 def simulate(sim, q_ref, g_ref, phase, opening_mm, log_every=0.1, stop_at_phase=None):
