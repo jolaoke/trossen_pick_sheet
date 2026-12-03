@@ -96,11 +96,11 @@ parser.add_argument("--first-cm-s", type=float, default=1.0,
 parser.add_argument("--timestep", type=float, default=None,
                     help="sim timestep (s); the model's is 0.002")
 parser.add_argument("--impratio", type=float, default=None,
-                    help="use the elliptic friction cone with this impratio (model: pyramidal, impratio 1)")
+                    help="elliptic friction cone with this impratio; 0 = pyramidal cone (scene: elliptic, 10)")
 parser.add_argument("--lift-s", type=float, default=1.0,
                     help="with --lean: seconds for the last part of the lift, from the 5 cm peel up to 12 cm")
-parser.add_argument("--cg", action="store_true",
-                    help="CG solver, tolerance 1e-6, 400 iterations (main's scene setting; model: Newton)")
+parser.add_argument("--cg", action=argparse.BooleanOptionalAction, default=None,
+                    help="--cg: CG solver, tolerance 1e-6, 400 iterations; --no-cg: Newton (scene: CG)")
 parser.add_argument("--no-loop", action="store_true", help="stop at the end instead of restarting")
 args = parser.parse_args()
 
@@ -273,14 +273,20 @@ else:
 if args.timestep is not None:
     model.opt.timestep = args.timestep
     label += f", dt {args.timestep * 1e3:g} ms"
-if args.cg:
+if args.cg is True:
     model.opt.solver = mujoco.mjtSolver.mjSOL_CG
     model.opt.tolerance, model.opt.iterations = 1e-6, 400
-    label += ", CG solver"
+elif args.cg is False:
+    model.opt.solver = mujoco.mjtSolver.mjSOL_NEWTON
+    model.opt.tolerance, model.opt.iterations = 1e-8, 100
 if args.impratio is not None:
-    model.opt.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
-    model.opt.impratio = args.impratio
-    label += f", elliptic cone impratio {args.impratio:g}"
+    if args.impratio > 0:
+        model.opt.cone, model.opt.impratio = mujoco.mjtCone.mjCONE_ELLIPTIC, args.impratio
+    else:
+        model.opt.cone, model.opt.impratio = mujoco.mjtCone.mjCONE_PYRAMIDAL, 1.0
+label += f", {mujoco.mjtSolver(model.opt.solver).name[6:]} solver"
+label += (f", elliptic cone impratio {model.opt.impratio:g}" if model.opt.cone == mujoco.mjtCone.mjCONE_ELLIPTIC
+          else ", pyramidal cone")
 if args.friction is not None:
     label += f", tip friction table {args.friction[0]:g} / paper {args.friction[1]:g}"
 if args.hinge_k is not None:

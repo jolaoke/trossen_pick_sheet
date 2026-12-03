@@ -2,6 +2,13 @@
   <include file="wxai_compliant.xml"/>
   <include file="../paper.xml"/>
 
+  <!-- CG solver (tolerance 1e-6, up to 400 iterations: fewer left hard gripper contact unconverged)
+       and the elliptic friction cone with impratio 10. With the default pyramidal cone, friction on
+       the 12.5 mg paper vertices kicks them off the table, so the sheet bounced wherever a finger
+       pressed and dragged it; the elliptic cone removes that. The straight-down and 80-degree grasps
+       were found with these settings. view_scoop_trajectory.py can override both (--no-cg, --impratio). -->
+  <option solver="CG" tolerance="1e-6" iterations="400" cone="elliptic" impratio="10"/>
+
   <statistic center="0.3 0 0.1" extent="0.9"/>
 
   <visual>
