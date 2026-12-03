@@ -95,7 +95,7 @@
                   <body name="carriage_right" pos="0.0865 -0.023 0" gravcomp="1">
                     <!-- Subtracted mass of finger from carriage right (OG mass=0.081271), but left the other inertial data alone -->
                     <inertial pos="0.00169015 0.00592793 0.00201817" quat="-0.370973 0.740886 -0.0847721 0.553427" mass="0.052271" diaginertia="4.29565e-05 3.87081e-05 2.21528e-05"/>
-                    <joint name="right_carriage_joint" pos="0 0 0" axis="0 -1 0" type="slide" range="0 0.044" armature="0.1" frictionloss="0.1" actuatorgravcomp="true"/>
+                    <joint name="right_carriage_joint" pos="0 0 0" axis="0 -1 0" type="slide" range="-0.002 0.044" armature="0.1" frictionloss="0.1" actuatorgravcomp="true"/>
                     <geom class="visual" mesh="carriage_right"/>
 
                     <body name="finger_proximal_right" gravcomp="0">
@@ -125,7 +125,7 @@
 
                   <body name="carriage_left" pos="0.0865 0.023 0" gravcomp="1">
                     <inertial pos="0.00169017 -0.00592796 -0.00365701" quat="-0.0382691 0.628022 -0.255101 0.734198" mass="0.081271" diaginertia="4.21112e-05 3.61943e-05 2.40003e-05"/>
-                    <joint name="left_carriage_joint" pos="0 0 0" axis="0 1 0" type="slide" range="0 0.044" armature="0.1" frictionloss="0.1" actuatorgravcomp="true"/>
+                    <joint name="left_carriage_joint" pos="0 0 0" axis="0 1 0" type="slide" range="-0.002 0.044" armature="0.1" frictionloss="0.1" actuatorgravcomp="true"/>
                     <geom class="visual" mesh="carriage_left"/>
                     <geom class="visual" mesh="gripper_left"/>
                     <geom class="collision" type="box" size="0.0275 0.005 0.01" pos="0.0286 -0.01436 0.0037" quat="0.99257 0.00451 0.10246 -0.06547"/>
@@ -153,8 +153,10 @@
     <position name="joint_4" joint="joint_4" kp="50" kv="5" ctrlrange="-1.5708 1.5708" forcerange="-7 7"/>
     <position name="joint_5" joint="joint_5" kp="50" kv="5" ctrlrange="-3.14159 3.14159" forcerange="-7 7"/>
     <!-- Opening capped for the paper task: 0.0156 m per carriage = 30 mm between the finger inner
-         faces (the joints still allow 0.044 m). -->
-    <position name="left_gripper" joint="left_carriage_joint" kp="1000" kv="50" ctrlrange="0 0.0156" forcerange="-400 400"/>
+         faces (the joints still allow 0.044 m). The closed end goes to -0.002 m, like the negative
+         closed offset on the real robot: the fingers meet near 0, so commanding past it keeps
+         squeezing (kp * 2 mm, about 2 N) instead of the force fading out as the gap closes. -->
+    <position name="left_gripper" joint="left_carriage_joint" kp="1000" kv="50" ctrlrange="-0.002 0.0156" forcerange="-400 400"/>
   </actuator>
 
   <!-- <keyframe>

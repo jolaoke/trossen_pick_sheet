@@ -43,7 +43,7 @@ from task_space_analysis import (  # noqa: E402
 DT = 0.02  # s between reference samples (50 Hz); the sim interpolates to its 2 ms step
 PRE_HEIGHT = 0.06  # m above the table for the pre-pinch pose
 PEEL_HEIGHT = 0.05  # m of vertical lift before the rrt method hands over to the planner
-GRIP_CLOSED = 0.0
+GRIP_CLOSED = -0.002  # m; negative closed offset so the fingers keep squeezing once they meet
 # Segment durations (s), the same for every method so only the path differs.
 T_APPROACH, T_DESCEND, T_CLOSE, T_SETTLE, T_LIFT, T_HOLD = 2.5, 1.5, 1.0, 0.3, 3.0, 1.0
 METHODS = ["joint", "cartesian", "rrt"]

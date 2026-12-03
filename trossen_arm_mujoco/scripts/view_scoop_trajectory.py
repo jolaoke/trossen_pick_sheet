@@ -57,6 +57,8 @@ PHASES = ["approach", "descend", "close", "lift", "hold"]
 parser = argparse.ArgumentParser()
 parser.add_argument("--method", choices=["joint", "cartesian", "rrt"], default="joint")
 parser.add_argument("--speed", type=float, default=1.0, help="playback speed (1 = real time)")
+parser.add_argument("--close-offset-mm", type=float, default=2.0,
+                    help="How far past touching the closed command goes (the model allows up to 2 mm); 0 = old behaviour.")
 parser.add_argument("--grip-open", type=float, default=None,
                     help="open setpoint per carriage (m); 0.044 is the joint limit, overriding the 30 mm cap")
 parser.add_argument("--lean", type=float, default=None,
@@ -95,13 +97,17 @@ parser.add_argument("--timestep", type=float, default=None,
                     help="sim timestep (s); the model's is 0.002")
 parser.add_argument("--impratio", type=float, default=None,
                     help="use the elliptic friction cone with this impratio (model: pyramidal, impratio 1)")
+parser.add_argument("--lift-s", type=float, default=1.0,
+                    help="with --lean: seconds for the last part of the lift, from the 5 cm peel up to 12 cm")
+parser.add_argument("--cg", action="store_true",
+                    help="CG solver, tolerance 1e-6, 400 iterations (main's scene setting; model: Newton)")
 parser.add_argument("--no-loop", action="store_true", help="stop at the end instead of restarting")
 args = parser.parse_args()
 
 
 
 def leaned_plan(lean_deg, offset_mm, press_mm, raise_mm=0.0, t_close=1.0, t_squeeze=0.3, t_peel=0.6,
-                keep_tip_down=0.0):
+                keep_tip_down=0.0, t_lift=1.0, grip_open=GRIP_OPEN):
     """Home -> 5 cm back along the finger axis -> pinch, (raise), close, squeeze, 5 cm peel,
     lift to 12 cm. Pointing down with a lean can't reach 0.5 m (task-space analysis), so the
     lift is short. With keep_tip_down (0..1) the arm descends while the gripper closes, cancelling
@@ -126,14 +132,14 @@ def leaned_plan(lean_deg, offset_mm, press_mm, raise_mm=0.0, t_close=1.0, t_sque
     if closing is not None and keep_tip_down:
         # The right carriage closes along the gripper's y axis, which the lean tilts upward by
         # sin(lean) per metre; the min-jerk profile matches the gripper's.
-        p_down = p_close - [0, 0, keep_tip_down * GRIP_OPEN * np.sin(np.deg2rad(lean_deg))]
+        p_down = p_close - [0, 0, keep_tip_down * grip_open * np.sin(np.deg2rad(lean_deg))]
         down = cartesian_segment(arm, descend[-1], p_close, R, p_down, R, t_close)
         closing = None if down is None else np.vstack([down, hold(down[-1], t_squeeze)])
         p_close = p_down
     peel = None if closing is None else cartesian_segment(
         arm, closing[-1], p_close, R, p_close + [0, 0, 0.05], R, t_peel)
     lift = None if peel is None else cartesian_segment(arm, peel[-1], p_close + [0, 0, 0.05], R,
-                                                       p + [0, 0, 0.12], R, 1.0)
+                                                       p + [0, 0, 0.12], R, t_lift)
     if lift is None:
         sys.exit("IK lost the leaned path; try a smaller --lean.")
     segs = [approach, descend, closing, np.vstack([peel, lift]), hold(lift[-1], 1.0)]
@@ -216,7 +222,8 @@ if args.lean is not None and args.fold:
 elif args.lean is not None:
     timing = dict(t_close=2.0, t_squeeze=1.0, t_peel=2.0) if args.slow else {}
     q_ref, g_ref, phase, dt = leaned_plan(args.lean, args.offset_mm, args.press_mm, args.raise_mm, **timing,
-                                          keep_tip_down=args.keep_tip_down)
+                                          keep_tip_down=args.keep_tip_down, t_lift=args.lift_s,
+                                          grip_open=args.grip_open or GRIP_OPEN)
     label = f"lean {args.lean:g} deg, offset {args.offset_mm:g} mm, press {args.press_mm:g} mm"
     label += f", arm lowered {args.keep_tip_down:g} x tip rise while closing" if args.keep_tip_down else ""
     label += (f", raise {args.raise_mm:g} mm" if args.raise_mm else "") + (", slow close/peel" if args.slow else "")
@@ -266,6 +273,10 @@ else:
 if args.timestep is not None:
     model.opt.timestep = args.timestep
     label += f", dt {args.timestep * 1e3:g} ms"
+if args.cg:
+    model.opt.solver = mujoco.mjtSolver.mjSOL_CG
+    model.opt.tolerance, model.opt.iterations = 1e-6, 400
+    label += ", CG solver"
 if args.impratio is not None:
     model.opt.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
     model.opt.impratio = args.impratio
@@ -279,6 +290,11 @@ if args.grip_open is not None:
     # The arm path doesn't depend on the opening, so only rescale the gripper reference.
     g_ref = g_ref * args.grip_open / g_ref.max()
     model.actuator_ctrlrange[6, 1] = max(model.actuator_ctrlrange[6, 1], args.grip_open)
+# Plans close from open to 0; stretch the ramp so it ends at the negative closed offset instead.
+g_top = g_ref.max()
+g_ref = g_ref - args.close_offset_mm / 1000 * (1 - g_ref / g_top)
+if args.close_offset_mm:
+    label += f", closed command -{args.close_offset_mm:g} mm"
 data = mujoco.MjData(model)
 
 
