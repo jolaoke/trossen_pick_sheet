@@ -79,6 +79,9 @@ class Arm:
     def classify(self, q):
         """0 valid, 1 self-collision, 2 non-finger link touches table, 3 near-singular."""
         self.fk(q)
+        # MuJoCo 4 doesn't place flex (paper) vertices in mj_kinematics; without this they all sit
+        # at the origin and mj_collision makes ~4,600 vertex contacts (40 ms instead of 0.2 ms).
+        mujoco.mj_flex(self.m, self.d)
         mujoco.mj_collision(self.m, self.d)
         m, d = self.m, self.d
         for c in d.contact[: d.ncon]:

@@ -1,6 +1,6 @@
 # Trossen Arm MuJoCo
 
-[![MuJoCo](https://img.shields.io/badge/MuJoCo-3.2.3-orange.svg)](https://mujoco.readthedocs.io/) [![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](https://docs.python.org/3/whatsnew/3.10.html) [![Linux](https://img.shields.io/badge/platform-Ubuntu_22.04-lightgrey.svg)](https://releases.ubuntu.com/22.04/)
+[![MuJoCo](https://img.shields.io/badge/MuJoCo-4.1.0-orange.svg)](https://mujoco.readthedocs.io/) [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://docs.python.org/3/whatsnew/3.11.html) [![Linux](https://img.shields.io/badge/platform-Ubuntu_22.04-lightgrey.svg)](https://releases.ubuntu.com/22.04/)
 
 ## Overview
 
@@ -20,8 +20,8 @@ This repository provides MuJoCo simulation environments for Trossen AI robotic a
 ### Tested Environment
 
 - Ubuntu 22.04
-- MuJoCo 3.2.3
-- Python 3.10+
+- MuJoCo 4.1.0
+- Python 3.11+
 
 ---
 
@@ -113,7 +113,7 @@ cd trossen_arm_mujoco
 It is recommended to create a Conda environment before installing dependencies:
 
 ```bash
-conda create --name trossen_mujoco_env python=3.10
+conda create --name trossen_mujoco_env python=3.11
 conda activate trossen_mujoco_env
 ```
 

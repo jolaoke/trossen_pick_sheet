@@ -14,6 +14,11 @@
 
   <statistic meansize="0.025" center="0 0.00 0.13" extent="0.46"/> -->
 
+  <!-- MuJoCo 4 only supports flex elasticity under the discrete integrator (implicit/implicitfast
+       raise a runtime error), so the paper sets it for the whole scene. Included after the arm,
+       this overrides the arm model's implicitfast. -->
+  <option integrator="discrete"/>
+
   <asset>
     <material name="paper_mat" rgba="0.94 0.88 0.74 1" specular="0.25" shininess="0.3"/>
   </asset>
@@ -36,12 +41,14 @@
            out of the gripper. With priority the paper's own friction/solref apply to all its contacts. -->
       <contact condim="3" friction="0.4 0.005 0.0001" solref="0.004 1" priority="1"/>
       <edge equality="true" solref="0.006 1" solimp="0.99 0.999 0.001"/>
-      <!-- Effective parameters chosen to match real paper's BENDING stiffness
-           (E*t^3 ~ 4e-3, same as 4 GPa x 0.1 mm printer paper) while keeping the in-plane
-           stiffness low enough to stay stable at a 2 ms timestep. Stretching is prevented
-           by the edge equality constraints above, so the low in-plane stiffness doesn't matter.
-           Real values (young=4e9, thickness=1e-4) would need a ~100x smaller timestep. -->
-      <elasticity young="5e5" poisson="0.3" thickness="0.002" damping="0.010"/>
+      <!-- Bending stiffness of real 80 gsm printer paper: 4 GPa, 0.1 mm thick (the 2 mm collision
+           thickness above is separate). elastic2d="bend": bending only; stretching is prevented by the
+           edge equality constraints. Under MuJoCo 3.2.3 this element did nothing for a 2-D flex, so
+           the sheet crumpled like a napkin; MuJoCo 4 computes plate bending in the engine and the
+           discrete integrator keeps it stable at the 2 ms timestep.
+           Check: 16 cm sheet with 5 cm over a table edge droops 7 mm and stays straight across its
+           width (no bending: 32 mm droop, crumpled). -->
+      <elasticity young="4e9" poisson="0.3" thickness="0.0001" damping="0.001" elastic2d="bend"/>
     </flexcomp>
   </worldbody>
 
