@@ -24,6 +24,12 @@ to a force at ee_site through the Jacobian. Only the gains (kp, kv) and the mode
 force sensor. ``info`` also reports the true net contact force on the gripper (sim only) so the
 estimate can be checked.
 
+Perturbations (Stage 1, docs/stage1.md): ``reset(options={"perturb": {...}})`` changes the world
+after the reference is planned, so the planner is not told. Keys are listed in ``PERTURB_KEYS``;
+a missing key means nominal. The model arrays they touch are restored on every reset.
+Controllers read their measurements through ``sense()`` (sensor noise applies there) and their
+commands reach the servos ``latency`` control steps late.
+
 Episode: reset places the sheet with the task's randomization (shift along the edge, yaw,
 aiming error) and plans the task's reference trajectory (the scripted baseline). The episode
 lasts as long as the reference. Success needs all three of the task's checks: lifted, scooped,
@@ -59,6 +65,25 @@ except ImportError:
     gymnasium = None
 
 ARM_DOF = 6
+NOMINAL_YOUNG = 4e9  # paper.xml; bending stiffness is linear in it (flex_bending scales exactly)
+NUDGE_MU = 0.4  # nudge speed is set from the free-slide distance on the nominal paper-table friction
+PUSH_S = 0.3  # length of the push on the arm during the lift
+PERTURB_KEYS = {
+    "table_dz": "table (and sheet) height offset, m",
+    "aim": "aiming error perpendicular to the edge, m (replaces the task's random +-2 mm)",
+    "hinge_scale": "compliant fingertip hinge stiffness multiplier",
+    "mu_tip_table": "fingertip-table sliding friction (the scene's contact pairs)",
+    "mu_paper_table": "paper-table sliding friction (table geom gets priority 2 with this value)",
+    "mu_tip_paper": "finger-paper sliding friction (the paper's flex_friction; all gripper-paper contacts)",
+    "young": "sheet Young's modulus, Pa (flex_bending scaled from 4 GPa)",
+    "kp_scale": "arm servo kp multiplier (the force estimate keeps the nominal kp)",
+    "frictionloss": "arm joint friction loss, N m",
+    "q_noise": "std of joint position noise in sense(), rad",
+    "latency": "control steps between a command and the servo receiving it",
+    "closed_m": "gripper closed command per carriage, m",
+    "nudge_mm": "sheet kicked during the close by the speed that slides a free sheet this far, mm",
+    "push_n": "force on link_6 for 0.3 s during the lift, N, random direction",
+}
 CONTROL_HZ = 50.0  # = the reference's 20 ms sample spacing, so the baseline replays it exactly
 JOINT_LIMIT_MARGIN = np.deg2rad(5.0)
 N_PHASES = len(PHASES)
@@ -98,6 +123,17 @@ class ScoopEnv:
         for n in ["base_link", "link_1", "link_2", "link_3", "link_4", "link_5", "link_6"]:
             self.arm_body[m.body(n).id] = True
         self.keypoint_ids = self._keypoint_vertices()
+        self.table_body = m.body("table").id
+        self.hinge_jnt = m.joint("right_finger_joint").id
+        distal = m.body("finger_distal_right").id
+        self.tip_pairs = [i for i in range(m.npair) if m.geom_bodyid[m.pair_geom1[i]] == distal]
+        self.paper_dof = np.array([m.jnt_dofadr[m.body_jntadr[b]] for b in m.flex_vertbodyid])
+        self.push_body = m.body("link_6").id
+        self._nominal = {k: getattr(m, k).copy() for k in [
+            "body_pos", "jnt_stiffness", "pair_friction", "flex_friction", "flex_bending", "geom_priority",
+            "geom_friction", "geom_solref", "actuator_gainprm", "actuator_biasprm", "dof_frictionloss",
+            "actuator_ctrlrange"]}
+        self.perturb = {}
         self._jacp, self._jacr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
         self._f6 = np.zeros(6)
         self.rng = np.random.default_rng()
@@ -126,9 +162,19 @@ class ScoopEnv:
         if seed is not None:
             self.rng = np.random.default_rng(seed)
         self.seed = int(self.rng.integers(2**31)) if seed is None else seed
+        p = dict((options or {}).get("perturb", {}))
+        unknown = set(p) - set(PERTURB_KEYS)
+        if unknown:
+            raise ValueError(f"unknown perturbations {sorted(unknown)}")
+        self.perturb = p
         m, d = self.model, self.data
+        for k, v in self._nominal.items():  # plan on the nominal world
+            getattr(m, k)[:] = v
+        self.ctrl_lo[6] = self._nominal["actuator_ctrlrange"][6, 0]
         mujoco.mj_resetData(m, d)
         shift, yaw, aim_mm = placement(self.seed, self.task) if self.randomize else (0.0, 0.0, 0.0)
+        if "aim" in p:
+            aim_mm = p["aim"] * 1e3
         self.placement = dict(shift_m=shift, yaw_rad=yaw, aim_m=aim_mm / 1e3)
         edge = self.sim.place_paper(shift, yaw)
         self.edge, self.edge_yaw = edge, yaw
@@ -136,16 +182,68 @@ class ScoopEnv:
         if res is None:
             raise RuntimeError(f"no plan for this placement: {why}")
         q_ref, g_ref, phase = res
+        if "closed_m" in p:  # same close profile, new end point
+            g0, g1 = self.task.grasp.opening_per_carriage_m, self.task.gripper.closed_m
+            g_ref = g0 + (g_ref - g0) * (p["closed_m"] - g0) / (g1 - g0)
         self.ref = dict(q=q_ref, g=g_ref, phase=phase, t=np.arange(len(q_ref)) * REF_DT)
         self.horizon = int(np.ceil(self.ref["t"][-1] / self.control_dt))
+        self._apply_perturbations(p)
         d.qpos[:ARM_DOF] = q_ref[0]
         d.qpos[6] = d.qpos[8] = g_ref[0]
         d.ctrl[:ARM_DOF], d.ctrl[6] = q_ref[0], g_ref[0]
         mujoco.mj_forward(m, d)
         self.cmd = d.ctrl[:7].copy()
+        self._queue = []
+        self._sensed = None
         self.steps = 0
         self._reset_metrics()
         return self._observation(), self._info()
+
+    def _apply_perturbations(self, p):
+        """Change the world after planning. Random parts (noise, disturbance timing and direction)
+        come from their own generator seeded by the episode seed, so every controller sees the same."""
+        m, d = self.model, self.data
+        self.prng = np.random.default_rng([self.seed, 1])
+        if "table_dz" in p:
+            m.body_pos[self.table_body, 2] += p["table_dz"]
+            d.qpos[self.sim.paper_qadr + 2] += p["table_dz"]
+        if "hinge_scale" in p:
+            m.jnt_stiffness[self.hinge_jnt] *= p["hinge_scale"]
+        if "mu_tip_table" in p:
+            m.pair_friction[self.tip_pairs, :2] = p["mu_tip_table"]
+        if "mu_paper_table" in p:
+            # The paper's priority 1 makes its own parameters win in every paper contact. Giving the
+            # table priority 2 with the paper's solref makes paper-table contacts use the table's
+            # friction instead; the fingertip-table pairs are explicit and unaffected. Side effect:
+            # other arm parts touching the table bare also get this friction and solref.
+            t = self.sim.table
+            m.geom_priority[t] = 2
+            m.geom_friction[t, 0] = p["mu_paper_table"]
+            m.geom_friction[t, 1:] = m.flex_friction[0, 1:]
+            m.geom_solref[t] = [0.004, 1.0]
+        if "mu_tip_paper" in p:
+            m.flex_friction[0, 0] = p["mu_tip_paper"]
+        if "young" in p:
+            m.flex_bending[:] *= p["young"] / NOMINAL_YOUNG
+        if "kp_scale" in p:
+            m.actuator_gainprm[:ARM_DOF, 0] *= p["kp_scale"]
+            m.actuator_biasprm[:ARM_DOF, 1] *= p["kp_scale"]
+        if "frictionloss" in p:
+            m.dof_frictionloss[:ARM_DOF] = p["frictionloss"]
+        if "closed_m" in p:
+            self.ctrl_lo[6] = m.actuator_ctrlrange[6, 0] = min(self.ctrl_lo[6], p["closed_m"])
+        start = {PHASES[k]: int(np.argmax(self.ref["phase"] == k)) * REF_DT for k in range(N_PHASES)}
+        steps = lambda t: int(round(t / self.control_dt))  # noqa: E731
+        self._nudge = self._push = None
+        if p.get("nudge_mm", 0) > 0:  # early in the close, while the tip slides under the edge
+            t = start["close"] + self.prng.uniform(0.0, 0.4) * (start["lift"] - start["close"])
+            a = self.prng.uniform(0, 2 * np.pi)
+            v = np.sqrt(2 * NUDGE_MU * 9.81 * p["nudge_mm"] / 1e3)
+            self._nudge = (steps(t), v * np.array([np.cos(a), np.sin(a)]))
+        if p.get("push_n", 0) > 0:
+            t = start["lift"] + self.prng.uniform(0.2, 0.8) * (start["hold"] - start["lift"])
+            u = self.prng.normal(size=3)
+            self._push = (steps(t), steps(t + PUSH_S), p["push_n"] * u / np.linalg.norm(u))
 
     def _reset_metrics(self):
         self.mt = dict(under_s=0.0, hold_min=[np.inf, np.inf], along_num=[0.0, 0.0], along_den=[0.0, 0.0],
@@ -171,6 +269,16 @@ class ScoopEnv:
     def step(self, action):
         a = np.clip(np.asarray(action, float), self.ctrl_lo, self.ctrl_hi)
         m, d = self.model, self.data
+        lag = int(self.perturb.get("latency", 0))
+        if lag:  # the servo gets the command sent `lag` steps ago (until then, the reset hold)
+            self._queue.append(a)
+            a = self._queue.pop(0) if len(self._queue) > lag else self.cmd.copy()
+        if self._nudge is not None and self.steps == self._nudge[0]:
+            d.qvel[self.paper_dof] += self._nudge[1][0]
+            d.qvel[self.paper_dof + 1] += self._nudge[1][1]
+        if self._push is not None:
+            on = self._push[0] <= self.steps < self._push[1]
+            d.xfrc_applied[self.push_body, :3] = self._push[2] if on else 0.0
         start = self.cmd.copy()
         if self._prev_action is not None:
             self.mt["action_rate"].append(float(np.abs(a[:ARM_DOF] - self._prev_action[:ARM_DOF]).max() / self.control_dt))
@@ -250,10 +358,11 @@ class ScoopEnv:
         mujoco.mj_jacSite(self.model, self.data, self._jacp, self._jacr, self.site)
         return np.vstack([self._jacp[:, :ARM_DOF], self._jacr[:, :ARM_DOF]])
 
-    def external_torque_estimate(self) -> np.ndarray:
-        """Joint torque the environment applies, estimated from the tracking error (no sensor)."""
+    def external_torque_estimate(self, q=None) -> np.ndarray:
+        """Joint torque the environment applies, estimated from the tracking error (no sensor).
+        Uses the nominal kp, whatever the servo's actual gain; q defaults to the true position."""
         d = self.data
-        e = d.ctrl[:ARM_DOF] - d.qpos[:ARM_DOF]
+        e = d.ctrl[:ARM_DOF] - (d.qpos[:ARM_DOF] if q is None else q)
         servo = self.kp * e - self.kv * d.qvel[:ARM_DOF]
         model = d.qfrc_bias[:ARM_DOF] - d.qfrc_gravcomp[:ARM_DOF]
         return model - servo
@@ -262,6 +371,23 @@ class ScoopEnv:
         """Wrench at ee_site [force (3), moment (3)] from the estimated external torque."""
         J = self._jac() if J is None else J
         return np.linalg.lstsq(J.T, self.external_torque_estimate(), rcond=1e-3)[0]
+
+    def sense(self):
+        """What a controller may use at this control step: (measured q, qdot, estimated wrench at
+        ee_site). Joint position noise (``q_noise``) is drawn once per step and enters the force
+        estimate too."""
+        if self._sensed is None or self._sensed[0] != self.steps:
+            d = self.data
+            q = d.qpos[:ARM_DOF].copy()
+            if self.perturb.get("q_noise", 0) > 0:
+                q += self.prng.normal(0.0, self.perturb["q_noise"], ARM_DOF)
+            J = self._jac()
+            f = np.linalg.lstsq(J.T, self.external_torque_estimate(q), rcond=1e-3)[0]
+            self._sensed = (self.steps, q, d.qvel[:ARM_DOF].copy(), f)
+        return self._sensed[1:]
+
+    def phase_start(self, name: str) -> float:
+        return int(np.argmax(self.ref["phase"] == PHASES.index(name))) * REF_DT
 
     def true_gripper_force(self) -> np.ndarray:
         """Net contact force on the gripper from the table and the paper, world frame (sim only)."""
@@ -298,7 +424,8 @@ class ScoopEnv:
     def _info(self):
         d = self.data
         return dict(time=d.time, phase=PHASES[self.phase_at(d.time)], ee_z=float(d.site_xpos[self.site][2]),
-                    sheet_mean_z=float(d.flexvert_xpos[:, 2].mean()), seed=self.seed, placement=self.placement)
+                    sheet_mean_z=float(d.flexvert_xpos[:, 2].mean()), seed=self.seed, placement=self.placement,
+                    perturb=self.perturb)
 
     def _final(self):
         mt = self.mt
