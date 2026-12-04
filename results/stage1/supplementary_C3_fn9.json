@@ -1,0 +1,180 @@
+{
+ "git": "7850512",
+ "gains": {
+  "k": 1.5,
+  "lam": 0.003,
+  "f_n": 9.0,
+  "damping": 1000.0,
+  "start": "close"
+ },
+ "note": "C3's tuning round-3 runner-up. Chosen after seeing the realistic combined seeds, so confirmed against C4 on fresh seeds.",
+ "realistic_same_seeds": {
+  "success": 189,
+  "episodes": 200,
+  "ci95": [
+   0.9042120755340645,
+   0.9690149791986299
+  ],
+  "grip_margin_median_n": 0.08011585838594898,
+  "grip_margin_p10_n": 0.06201315258828237,
+  "peak_tip_table_median_n": 9.540715671209465,
+  "peak_tip_table_max_n": 12.98018605967339,
+  "nonfinger_table_episodes": 0,
+  "self_collision_episodes": 0,
+  "saturated_episodes": 0,
+  "unstable_episodes": 0,
+  "errors": 0,
+  "min_sigma_m": 0.04366354744829835,
+  "peak_action_rate_rad_s": 1.406289580884884
+ },
+ "realistic_fresh_seeds": {
+  "C3_fn9": {
+   "success": 184,
+   "episodes": 200,
+   "ci95": [
+    0.8740095102048769,
+    0.9501598448237337
+   ],
+   "grip_margin_median_n": 0.08099505346462371,
+   "grip_margin_p10_n": 0.060376593966369865,
+   "peak_tip_table_median_n": 9.195667510973713,
+   "peak_tip_table_max_n": 12.399148237798038,
+   "nonfinger_table_episodes": 0,
+   "self_collision_episodes": 0,
+   "saturated_episodes": 0,
+   "unstable_episodes": 0,
+   "errors": 0,
+   "min_sigma_m": 0.043663547672605864,
+   "peak_action_rate_rad_s": 1.457343410563261
+  },
+  "C4": {
+   "success": 179,
+   "episodes": 200,
+   "ci95": [
+    0.8448186177864638,
+    0.9302930375380627
+   ],
+   "grip_margin_median_n": 0.10117366081729441,
+   "grip_margin_p10_n": 0.06426729495854971,
+   "peak_tip_table_median_n": 9.395220701943323,
+   "peak_tip_table_max_n": 11.315744588903758,
+   "nonfinger_table_episodes": 0,
+   "self_collision_episodes": 0,
+   "saturated_episodes": 0,
+   "unstable_episodes": 0,
+   "errors": 0,
+   "min_sigma_m": 0.043663878327444464,
+   "peak_action_rate_rad_s": 1.3679584531574918
+  }
+ },
+ "oat": {
+  "table_dz": {
+   "levels": [
+    -6.0,
+    -5.0,
+    -4.0,
+    -3.0,
+    -2.0,
+    -1.0,
+    0.0,
+    2.0,
+    4.0,
+    6.0
+   ],
+   "success": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tolerance": {
+    "low": -6.0,
+    "high": 6.0
+   }
+  },
+  "aim": {
+   "levels": [
+    -14.0,
+    -8.0,
+    -4.0,
+    0.0,
+    4.0,
+    8.0,
+    11.0,
+    14.0,
+    17.0
+   ],
+   "success": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tolerance": {
+    "low": -14.0,
+    "high": 17.0
+   }
+  },
+  "kp_scale": {
+   "levels": [
+    0.4,
+    0.55,
+    0.7,
+    0.85,
+    1.0,
+    1.15,
+    1.3,
+    1.6
+   ],
+   "success": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.95
+   ],
+   "tolerance": {
+    "low": 0.4,
+    "high": 1.6
+   }
+  },
+  "mu_tip_paper": {
+   "levels": [
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "success": [
+    0.0,
+    0.6,
+    0.6,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tolerance": {
+    "low": 0.3,
+    "high": 0.6
+   }
+  }
+ }
+}

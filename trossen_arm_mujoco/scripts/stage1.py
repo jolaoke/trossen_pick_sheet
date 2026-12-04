@@ -7,6 +7,8 @@ and runs resume from them):
               combined moderate perturbation set; C1 first, C2-C4 use C1's tuned k and lam
     oat       one perturbation at a time over 5-7 levels, every controller on the same 20 seeds
     combined  all perturbations drawn together, 200 episodes per controller (realistic and moderate)
+    c3fn9     supplementary: C3 with its tuning runner-up (F_n* 9 N, from the close) on the realistic
+              seeds, against C4 on fresh seeds, and one at a time on the four separating factors
     trace     force and fingertip-bend traces of every controller at table offsets -3, 0, +3 mm
     report    summaries and figures (docs/figures/stage1/)
 
@@ -305,6 +307,39 @@ def plot_traces(res):
     plt.close(fig)
 
 
+def cmd_c3fn9(args):
+    tuned = json.loads(TUNED.read_text())
+    alt = tuned["C3"]["rounds"][2][1]["gains"]  # round-3 runner-up: F_n* 9 N from the close
+    s0, s1 = SEEDS["combined"], SEEDS["combined"] + 20_000
+    same = run_jobs([dict(tag="combined-realistic-alt", ctrl="C3", gains=alt, seed=s0 + i,
+                          perturb=sample_perturb(s0 + i, REALISTIC)) for i in range(200)],
+                    OUT / "combined_realistic_C3alt.jsonl")
+    fresh = run_jobs([dict(tag="confirm-realistic", ctrl=c, gains=g, seed=s1 + i, perturb=sample_perturb(s1 + i, REALISTIC))
+                      for c, g in (("C3", alt), ("C4", tuned["C4"]["gains"])) for i in range(200)],
+                     OUT / "confirm_realistic.jsonl")
+    keys = ("table_dz", "kp_scale", "mu_tip_paper", "aim")
+    oat = run_jobs([dict(tag=f"oat-{k}", ctrl="C3", gains=alt, seed=SEEDS["oat"] + i, perturb={k: lv})
+                    for k, _, levels, *_ in OAT if k in keys for lv in levels for i in range(20)],
+                   OUT / "oat_C3alt.jsonl")
+
+    def res(rows):
+        k = int(sum(r["success"] for r in rows))
+        return dict(success=k, episodes=len(rows), ci95=wilson(k, len(rows)), **safety(rows))
+    out = dict(git=git_sha(), gains=alt, note="C3's tuning round-3 runner-up. Chosen after seeing the realistic "
+               "combined seeds, so confirmed against C4 on fresh seeds.", realistic_same_seeds=res(same),
+               realistic_fresh_seeds={"C3_fn9": res([r for r in fresh if r["ctrl"] == "C3"]),
+                                      "C4": res([r for r in fresh if r["ctrl"] == "C4"])}, oat={})
+    for key, _, levels, sc, _, nom in OAT:
+        sel = [r for r in oat if key in r["perturb"]]
+        if sel:
+            rates = [float(np.mean([r["success"] for r in sel if r["perturb"][key] == lv])) for lv in levels]
+            out["oat"][key] = dict(levels=[lv * sc for lv in levels], success=rates,
+                                   tolerance=tolerance([lv * sc for lv in levels], rates, nom * sc))
+    (OUT / "supplementary_C3_fn9.json").write_text(json.dumps(out, indent=1, default=float))
+    print(json.dumps({k: (v["success"] if "success" in v else {c: x["success"] for c, x in v.items()})
+                      for k, v in out.items() if k.startswith("realistic")}))
+
+
 def cmd_combined(args):
     tuned = load_tuned()
     for name in args.sets:
@@ -537,11 +572,12 @@ def main():
     p.add_argument("--episodes", type=int, default=200)
     p.add_argument("--sets", nargs="+", default=["realistic", "moderate"])
     sub.add_parser("trace")
+    sub.add_parser("c3fn9")
     sub.add_parser("report")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
-    dict(check=cmd_check, tune=cmd_tune, trace=cmd_trace, oat=cmd_oat, combined=cmd_combined, report=cmd_report)[args.cmd](args)
+    dict(check=cmd_check, tune=cmd_tune, trace=cmd_trace, c3fn9=cmd_c3fn9, oat=cmd_oat, combined=cmd_combined, report=cmd_report)[args.cmd](args)
 
 
 if __name__ == "__main__":
