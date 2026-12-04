@@ -256,6 +256,7 @@ class ScoopEnv:
                        min_sigma=np.inf, near_limit_s=0.0, saturated_s=0.0, action_rate=[], unstable=False,
                        f_err=[], f_true=[], f_est=[])
         self._prev_action = None
+        self.step_stats = dict(tip_table_n=0.0, nonfinger_table=False, self_collision=False)
         self.trace = []
 
     # ---------------------------------------------------------------------------------- step
@@ -285,6 +286,7 @@ class ScoopEnv:
             on = self._push[0] <= self.steps < self._push[1]
             d.xfrc_applied[self.push_body, :3] = self._push[2] if on else 0.0
         start = self.cmd.copy()
+        self.step_stats = dict(tip_table_n=0.0, nonfinger_table=False, self_collision=False)
         if self._prev_action is not None:
             self.mt["action_rate"].append(float(np.abs(a[:ARM_DOF] - self._prev_action[:ARM_DOF]).max() / self.control_dt))
         self._prev_action = a.copy()
@@ -341,6 +343,10 @@ class ScoopEnv:
             elif self.arm_body[b1] and self.arm_body[b2]:
                 selfc += 1
         mt["peak_tip_table_n"] = max(mt["peak_tip_table_n"], tip_table)
+        ss = self.step_stats  # this control step only (Stage 2 reward and termination)
+        ss["tip_table_n"] = max(ss["tip_table_n"], tip_table)
+        ss["nonfinger_table"] |= nonfinger > 0
+        ss["self_collision"] |= selfc > 0
         mt["nonfinger_table_steps"] += nonfinger > 0
         mt["self_collision_steps"] += selfc > 0
         J = self._jac()

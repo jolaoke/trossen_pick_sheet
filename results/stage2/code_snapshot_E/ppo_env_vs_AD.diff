@@ -1,0 +1,20 @@
+8a9
+>     E  B' (added after A-D): joint residual on C3 with the gains retuned on REALISTIC with the effort signal
+38a40
+> RETUNED = ROOT / "results/stage1_effort_retune/tuned_gains.json"  # C3 and C4 only
+44a47
+>     "E": dict(base="C3", kind="joint", tuned=RETUNED),
+46c49
+< JOINT_BOUND = 0.05  # rad (residual, A and B)
+---
+> JOINT_BOUND = 0.05  # rad (residual, A, B and E)
+91,92c94,95
+< def load_gains():
+<     tuned = json.loads(TUNED.read_text())
+---
+> def load_gains(path=TUNED):
+>     tuned = json.loads(path.read_text())
+133c136
+<         gains = load_gains()
+---
+>         gains = load_gains(COMBOS[combo].get("tuned", TUNED))

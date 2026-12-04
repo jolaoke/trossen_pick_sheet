@@ -49,6 +49,11 @@ the real arm's force signal: C4 needs only a kp estimate, C3 needs a calibrated 
 that, consider giving the task's reference 1–2 mm more press (or a scripted downward search),
 since much of what the force controllers buy here is press depth.
 
+**Update (addendum below):** with both retuned on the realistic ranges, C3 (F_n* 9 N from the
+close) beats C4 by about 4 points, 95 % against 90.5 % (paired p ≈ 0.009 on effort, 0.002 on
+tracking error). The tuning ranges caused the change, not the force signal: C3 picks the same gains
+on both signals.
+
 ## Setup
 
 ### Perturbation hooks
@@ -285,6 +290,116 @@ keeping these gains (`results/stage1_effort/`, commit 7850512). Combined realist
 C0 112, C1 116, C2 113, C3 154, C4 183 of 200. It helps C3 a little (143 → 154), as expected since
 the effort reading doesn't depend on knowing kp, and leaves the ranking unchanged.
 
+## Addendum: C3 vs C4, both retuned on REALISTIC
+
+A separate experiment run after Stage 1, alongside Stage 2's training (`results/stage1_effort_retune/`,
+`scripts/stage1_retune.py`). It asks one question: which of C3 and C4 is better when neither is
+affected by the tracking-error force estimate. Nothing above is changed by it, and its numbers
+don't go in the five-controller table: C1 and C2 were tuned on MODERATE, so comparing them with
+controllers tuned on REALISTIC would favour the latter.
+
+**Method.** Both controllers re-run Stage 1's tuning with the effort signal and the realistic
+ranges in place of the moderate ones: the same grids, rounds (5 → 15 → 65 episodes per setting),
+ranking and tuning seeds. C3 keeps C1's k and lam, C4 its lam. The winners are then evaluated on
+Stage 1's combined seeds (realistic 300000–300199, moderate 310000–310199) and the fresh realistic
+seeds of the F_n* = 9 N check (320000–320199), 200 episodes each.
+
+**Retuned gains.**
+
+| | Stage 1 (moderate, tracking error) | Retune (realistic, effort) | Success, last tuning round |
+|---|---|---|---|
+| C3 | F_n* 3 N, damping 1000, from the descent | **F_n* 9 N, damping 300, from the close** | 0.92 (60/65) |
+| C4 | F_n* 4 N, full press, ki 0 | F_n* 8 N, full press, ki 2 | 0.95 (62/65) |
+
+Every C3 setting with F_n* = 3 N went 3/5 in the first realistic round and was cut, so C3's
+tuning depends heavily on the ranges it's tuned on. C4's doesn't: **the Stage 1 C4 gains (4 N,
+ki 0) tied for first in the last round, also 62/65**, and lost only on the tie-break (grip margin).
+
+**Results, success of 200 (95 % CI).**
+
+| Set | C3 retuned | C4 retuned (ki 2) | C4 Stage 1 (ki 0) |
+|---|---|---|---|
+| Realistic | **190** (91–97 %) | 180 (85–93 %) | 183 (87–95 %) |
+| Moderate | 197 (96–99.5 %) | 200 (98–100 %) | 200 |
+| Realistic, fresh seeds | **188** (90–97 %) | 165 (77–87 %) | 179 (84–93 %) |
+
+No controller touched the table with a non-finger link, collided with itself, saturated or went
+unstable. C4 presses the fingertip harder (median peak 11 N against C3's 9.2–9.5 N) and grips
+with more margin (0.11 N against 0.08 N).
+
+**Which C4 to compare against.** The retuned C4 is worse on held-out seeds than the Stage 1 C4
+(165 against 179 fresh), so its ki = 2 looks like tuning noise from 65 episodes: the two tied on
+the tuning seeds. With ki = 0, C4 never reads the force estimate, so the Stage 1 C4 behaves the
+same on either signal. And since the realistic retune rated it joint-first, it is effectively
+what realistic tuning would also pick. The fair C4 is therefore the Stage 1 one: each controller
+is taken at its best available version, and both versions are what realistic tuning selects. One
+caveat: picking the Stage 1 C4 over the retuned one used the evaluation seeds. That favours C4,
+not C3.
+
+**Paired comparison, retuned C3 against Stage 1 C4 on the same seeds.**
+
+| Set | C3 | C4 | Only C3 succeeded | Only C4 succeeded | McNemar p (exact) |
+|---|---|---|---|---|---|
+| Realistic | 190 | 183 | 12 | 5 | 0.14 |
+| Realistic, fresh | 188 | 179 | 13 | 4 | 0.05 |
+| Both (400 episodes) | 95 % | 90.5 % | 25 | 9 | **0.009** |
+
+### Separating the signal from the ranges
+
+The retune above changed two things at once: the force signal (tracking error → effort) and the
+tuning ranges (MODERATE → REALISTIC). To separate them, the same retune was rerun on REALISTIC
+with Stage 1's tracking-error signal (`stage1_retune.py --signal error`,
+`results/stage1_error_retune/`), with the same grids, tuning seeds and evaluation seeds. The
+effort-on-MODERATE cell wasn't run: on MODERATE nearly every setting goes 5/5 in the first round
+whatever the signal, so the tuning can't rank them.
+
+**What each cell picks** (last tuning round, 65 episodes):
+
+| Tuned on | Signal | C3 | C4 |
+|---|---|---|---|
+| MODERATE | tracking error | 3 N, damping 1000, from the descent | 4 N, full press, ki 0 (tied with ki 2) |
+| REALISTIC | tracking error | **9 N, damping 300, from the close** (0.95) | 6 N, half press, ki 2 (0.97) |
+| REALISTIC | effort | **9 N, damping 300, from the close** (0.92) | 8 N, full press, ki 2 (0.95, tied with 4 N, ki 0) |
+
+**Held-out results, success of 200:**
+
+| Set | C3, error | C3, effort | C4 error retune | C4 effort retune | C4 Stage 1 |
+|---|---|---|---|---|---|
+| Realistic | 191 | 190 | 181 | 180 | 183 |
+| Realistic, fresh | 189 | 188 | 183 | 165 | 179 |
+| Moderate | 197 | 197 | 200 | 200 | 200 |
+
+- **C3: the ranges decide, the signal doesn't.** Both signals pick identical gains on REALISTIC,
+  and those gains score the same on either signal: 191 against 190 and 189 against 188, with
+  2–3 seeds differing each way (p = 1.0).
+- **C4: the pick isn't stable, but its performance is.** Each cell picks different gains, because
+  the top settings are within 1–3 episodes of each other on 65 tuning episodes. On held-out seeds
+  the tracking-error retune and Stage 1's C4 are statistically the same (181 vs 183, p = 0.82;
+  183 vs 179, p = 0.56). Only the effort retune's pick drops on fresh seeds (165). Stage 1's C4
+  remains a fair representative, so B's base stands.
+- **C3 beats C4 in every pairing.** C3 (error) against C4 (error retune): 380 against 364 of 400,
+  29 to 13 discordant, p = 0.02. Against Stage 1's C4: 380 against 362, 25 to 7, p = 0.002.
+
+**Conclusion.** With both controllers tuned on realistic conditions, C3 is better in simulation
+by about 4 points (95 % against 90.5 %), on either force signal. The 2×2 rules out the effort
+signal as the cause: C3 picks and scores the same on both. It also rules out C4 being under-tuned:
+three different C4 tunings land at 89–92 % on held-out seeds, apart from the effort retune's
+overfit pick. What made the difference is C3's force target. Tuning on MODERATE picked 3 N
+for C3. Under realistic variation (a lower table, less friction) C3 needs a firm press, which
+only realistic tuning selects. The earlier Stage 1 result, C4 92 % against C3 72 %, came from
+tuning C3 on the easier ranges.
+
+**What it doesn't show.** C3 depends on the force estimate and C4 (ki 0) doesn't. In simulation
+the effort reading is almost exact; on the real arm it comes from motor current, with bias,
+scale error, noise and lag. The 4-point lead hasn't been tested against estimate error. For
+Stage 2 and later, the retuned C3 is the strongest classical controller (the bar a PPO policy
+has to beat), and the Stage 1 C4 is the strongest one that needs no force sensing.
+
+**Stage 2 follow-up.** B stays a residual on the Stage 1 C4. B′ (Stage 2 combination E) is the
+same residual on the retuned C3, with two seeds matched to B1/B2. It asks whether a better base
+controller gives a better PPO policy. Its base is unchanged by the 2×2: both signals pick the same
+C3. See `docs/stage2_plan.md`.
+
 ## Limits of this test
 
 - **The ranking is about press depth.** Both force controllers win mainly by pressing deeper
@@ -294,8 +409,8 @@ the effort reading doesn't depend on knowing kp, and leaves the ranking unchange
 - **The moderate tuning set was too easy for C3 and C4.** All C3 settings and every C4 setting
   with the full press went 5/5 in the first round, so the grip margin decided. For C3 that picked
   the setting most exposed to the kp error (72 % realistic vs 92–94.5 % for F_n* = 9 N). Tuning
-  on the realistic set, or ranking on the worst case, would have picked better. C4's runner-ups were
-  not re-checked on the realistic set.
+  on the realistic set, or ranking on the worst case, would have picked better. The addendum
+  above does that: C3 then picks 9 N, and C4's Stage 1 gains tie for first.
 - **20 episodes per point is coarse**, but outcomes are nearly deterministic at a given level.
   The sheet randomization barely changes them, and each failure mode has its own grip value
   (0.028 N trapped, about 0.06 N held but not clamped).
@@ -315,6 +430,8 @@ S=trossen_arm_mujoco/scripts/stage1.py
 .venv/bin/python $S c3fn9                  # supplementary C3 with F_n* 9 N, and the fresh-seed check
 .venv/bin/python $S trace                  # the force and bend figure
 .venv/bin/python $S report                 # summary.json and the figures
+.venv/bin/python trossen_arm_mujoco/scripts/stage1_retune.py   # addendum: C3/C4 retuned on realistic, effort
+.venv/bin/python trossen_arm_mujoco/scripts/stage1_retune.py --signal error   # addendum: same, tracking error
 ```
 
 The runner uses 24 worker processes; about 0.6 s per episode effective on an otherwise idle

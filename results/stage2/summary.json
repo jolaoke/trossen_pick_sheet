@@ -1,0 +1,687 @@
+{
+ "note": "Best-validation checkpoint, deterministic, Stage 1 combined seeds. Paired McNemar tests on the same seeds. C3_retuned = results/stage1_effort_retune.",
+ "runs": {
+  "A1": {
+   "best_validation": 0.96,
+   "state": {
+    "level": 3,
+    "best": 0.96,
+    "since_best": 7,
+    "steps": 2500020,
+    "git": "203e4b9",
+    "time": 1796366853.0159678
+   },
+   "realistic": {
+    "success": 171,
+    "episodes": 200,
+    "rate": 0.855,
+    "ci95": [
+     0.7995121871510563,
+     0.8971071486469359
+    ],
+    "checks": {
+     "scooped": 198,
+     "clamped": 172,
+     "lifted": 185
+    },
+    "vs": {
+     "C0": {
+      "only_run": 66,
+      "only_ref": 7,
+      "p_mcnemar": 3.845005957472025e-13
+     },
+     "C1": {
+      "only_run": 64,
+      "only_ref": 9,
+      "p_mcnemar": 2.378889919863532e-11
+     },
+     "C4": {
+      "only_run": 6,
+      "only_ref": 18,
+      "p_mcnemar": 0.022655844688415527
+     },
+     "C3_retuned": {
+      "only_run": 3,
+      "only_ref": 22,
+      "p_mcnemar": 0.00015652179718017578
+     }
+    }
+   },
+   "moderate": {
+    "success": 200,
+    "episodes": 200,
+    "rate": 1.0,
+    "ci95": [
+     0.9811539940816791,
+     1.0
+    ],
+    "checks": {
+     "scooped": 200,
+     "clamped": 200,
+     "lifted": 200
+    },
+    "vs": {
+     "C0": {
+      "only_run": 30,
+      "only_ref": 0,
+      "p_mcnemar": 1.862645149230957e-09
+     },
+     "C1": {
+      "only_run": 23,
+      "only_ref": 0,
+      "p_mcnemar": 2.384185791015625e-07
+     },
+     "C4": {
+      "only_run": 0,
+      "only_ref": 0,
+      "p_mcnemar": 1.0
+     },
+     "C3_retuned": {
+      "only_run": 3,
+      "only_ref": 0,
+      "p_mcnemar": 0.25
+     }
+    }
+   }
+  },
+  "A2": {
+   "best_validation": 0.96,
+   "state": {
+    "level": 3,
+    "best": 0.96,
+    "since_best": 6,
+    "steps": 2500020,
+    "git": "203e4b9",
+    "time": 1796387193.0309002
+   },
+   "realistic": {
+    "success": 170,
+    "episodes": 200,
+    "rate": 0.85,
+    "ci95": [
+     0.7939430617334484,
+     0.892864734123727
+    ],
+    "checks": {
+     "scooped": 193,
+     "clamped": 177,
+     "lifted": 188
+    },
+    "vs": {
+     "C0": {
+      "only_run": 72,
+      "only_ref": 14,
+      "p_mcnemar": 1.445015766748674e-10
+     },
+     "C1": {
+      "only_run": 69,
+      "only_ref": 15,
+      "p_mcnemar": 1.938192405161976e-09
+     },
+     "C4": {
+      "only_run": 8,
+      "only_ref": 21,
+      "p_mcnemar": 0.0241195447742939
+     },
+     "C3_retuned": {
+      "only_run": 3,
+      "only_ref": 23,
+      "p_mcnemar": 8.797645568847656e-05
+     }
+    }
+   },
+   "moderate": {
+    "success": 200,
+    "episodes": 200,
+    "rate": 1.0,
+    "ci95": [
+     0.9811539940816791,
+     1.0
+    ],
+    "checks": {
+     "scooped": 200,
+     "clamped": 200,
+     "lifted": 200
+    },
+    "vs": {
+     "C0": {
+      "only_run": 30,
+      "only_ref": 0,
+      "p_mcnemar": 1.862645149230957e-09
+     },
+     "C1": {
+      "only_run": 23,
+      "only_ref": 0,
+      "p_mcnemar": 2.384185791015625e-07
+     },
+     "C4": {
+      "only_run": 0,
+      "only_ref": 0,
+      "p_mcnemar": 1.0
+     },
+     "C3_retuned": {
+      "only_run": 3,
+      "only_ref": 0,
+      "p_mcnemar": 0.25
+     }
+    }
+   }
+  },
+  "B1": {
+   "best_validation": 0.94,
+   "state": {
+    "level": 3,
+    "best": 0.94,
+    "since_best": 9,
+    "steps": 2500020,
+    "git": "203e4b9",
+    "time": 1796371530.1362813
+   },
+   "realistic": {
+    "success": 184,
+    "episodes": 200,
+    "rate": 0.92,
+    "ci95": [
+     0.8740095102048769,
+     0.9501598448237337
+    ],
+    "checks": {
+     "scooped": 197,
+     "clamped": 187,
+     "lifted": 191
+    },
+    "vs": {
+     "C0": {
+      "only_run": 78,
+      "only_ref": 6,
+      "p_mcnemar": 4.543102530270037e-17
+     },
+     "C1": {
+      "only_run": 73,
+      "only_ref": 5,
+      "p_mcnemar": 1.4966458740841218e-16
+     },
+     "C4": {
+      "only_run": 9,
+      "only_ref": 8,
+      "p_mcnemar": 1
+     },
+     "C3_retuned": {
+      "only_run": 7,
+      "only_ref": 13,
+      "p_mcnemar": 0.26317596435546875
+     }
+    }
+   },
+   "moderate": {
+    "success": 198,
+    "episodes": 200,
+    "rate": 0.99,
+    "ci95": [
+     0.9642775148038205,
+     0.9972533993962251
+    ],
+    "checks": {
+     "scooped": 199,
+     "clamped": 199,
+     "lifted": 199
+    },
+    "vs": {
+     "C0": {
+      "only_run": 30,
+      "only_ref": 2,
+      "p_mcnemar": 2.4633482098579407e-07
+     },
+     "C1": {
+      "only_run": 23,
+      "only_ref": 2,
+      "p_mcnemar": 1.9431114196777344e-05
+     },
+     "C4": {
+      "only_run": 0,
+      "only_ref": 2,
+      "p_mcnemar": 0.5
+     },
+     "C3_retuned": {
+      "only_run": 3,
+      "only_ref": 2,
+      "p_mcnemar": 1
+     }
+    }
+   }
+  },
+  "B2": {
+   "best_validation": 0.98,
+   "state": {
+    "level": 3,
+    "best": 0.98,
+    "since_best": 6,
+    "steps": 2500020,
+    "git": "203e4b9",
+    "time": 1796391842.7088552
+   },
+   "realistic": {
+    "success": 184,
+    "episodes": 200,
+    "rate": 0.92,
+    "ci95": [
+     0.8740095102048769,
+     0.9501598448237337
+    ],
+    "checks": {
+     "scooped": 200,
+     "clamped": 184,
+     "lifted": 194
+    },
+    "vs": {
+     "C0": {
+      "only_run": 77,
+      "only_ref": 5,
+      "p_mcnemar": 1.2046380153120002e-17
+     },
+     "C1": {
+      "only_run": 74,
+      "only_ref": 6,
+      "p_mcnemar": 5.396645380673323e-16
+     },
+     "C4": {
+      "only_run": 7,
+      "only_ref": 6,
+      "p_mcnemar": 1
+     },
+     "C3_retuned": {
+      "only_run": 2,
+      "only_ref": 8,
+      "p_mcnemar": 0.109375
+     }
+    }
+   },
+   "moderate": {
+    "success": 199,
+    "episodes": 200,
+    "rate": 0.995,
+    "ci95": [
+     0.9722256001302286,
+     0.999116854010634
+    ],
+    "checks": {
+     "scooped": 200,
+     "clamped": 199,
+     "lifted": 200
+    },
+    "vs": {
+     "C0": {
+      "only_run": 30,
+      "only_ref": 1,
+      "p_mcnemar": 2.9802322387695312e-08
+     },
+     "C1": {
+      "only_run": 23,
+      "only_ref": 1,
+      "p_mcnemar": 2.9802322387695312e-06
+     },
+     "C4": {
+      "only_run": 0,
+      "only_ref": 1,
+      "p_mcnemar": 1
+     },
+     "C3_retuned": {
+      "only_run": 3,
+      "only_ref": 1,
+      "p_mcnemar": 0.625
+     }
+    }
+   }
+  },
+  "C1": {
+   "best_validation": 0.94,
+   "state": {
+    "level": 3,
+    "best": 0.94,
+    "since_best": 1,
+    "steps": 3000000,
+    "git": "203e4b9",
+    "time": 1796377537.2418365
+   },
+   "realistic": {
+    "success": 169,
+    "episodes": 200,
+    "rate": 0.845,
+    "ci95": [
+     0.7883919410627441,
+     0.8886043148536146
+    ],
+    "checks": {
+     "scooped": 188,
+     "clamped": 179,
+     "lifted": 190
+    },
+    "vs": {
+     "C0": {
+      "only_run": 70,
+      "only_ref": 13,
+      "p_mcnemar": 1.3333193226298718e-10
+     },
+     "C1": {
+      "only_run": 68,
+      "only_ref": 15,
+      "p_mcnemar": 3.1961254620309685e-09
+     },
+     "C4": {
+      "only_run": 8,
+      "only_ref": 22,
+      "p_mcnemar": 0.016124801710247993
+     },
+     "C3_retuned": {
+      "only_run": 4,
+      "only_ref": 25,
+      "p_mcnemar": 0.00010371580719947815
+     }
+    }
+   },
+   "moderate": {
+    "success": 199,
+    "episodes": 200,
+    "rate": 0.995,
+    "ci95": [
+     0.9722256001302286,
+     0.999116854010634
+    ],
+    "checks": {
+     "scooped": 199,
+     "clamped": 200,
+     "lifted": 200
+    },
+    "vs": {
+     "C0": {
+      "only_run": 30,
+      "only_ref": 1,
+      "p_mcnemar": 2.9802322387695312e-08
+     },
+     "C1": {
+      "only_run": 23,
+      "only_ref": 1,
+      "p_mcnemar": 2.9802322387695312e-06
+     },
+     "C4": {
+      "only_run": 0,
+      "only_ref": 1,
+      "p_mcnemar": 1
+     },
+     "C3_retuned": {
+      "only_run": 3,
+      "only_ref": 1,
+      "p_mcnemar": 0.625
+     }
+    }
+   }
+  },
+  "C2": {
+   "best_validation": 0.92,
+   "state": {
+    "level": 3,
+    "best": 0.92,
+    "since_best": 2,
+    "steps": 3000000,
+    "git": "203e4b9",
+    "time": 1796398423.6873233
+   },
+   "realistic": {
+    "success": 163,
+    "episodes": 200,
+    "rate": 0.815,
+    "ci95": [
+     0.7554281794988185,
+     0.8626988367726394
+    ],
+    "checks": {
+     "scooped": 191,
+     "clamped": 168,
+     "lifted": 182
+    },
+    "vs": {
+     "C0": {
+      "only_run": 60,
+      "only_ref": 9,
+      "p_mcnemar": 2.2444496451277593e-10
+     },
+     "C1": {
+      "only_run": 60,
+      "only_ref": 13,
+      "p_mcnemar": 2.3070738505242644e-08
+     },
+     "C4": {
+      "only_run": 8,
+      "only_ref": 28,
+      "p_mcnemar": 0.0011932429624721408
+     },
+     "C3_retuned": {
+      "only_run": 4,
+      "only_ref": 31,
+      "p_mcnemar": 3.4654513001441956e-06
+     }
+    }
+   },
+   "moderate": {
+    "success": 198,
+    "episodes": 200,
+    "rate": 0.99,
+    "ci95": [
+     0.9642775148038205,
+     0.9972533993962251
+    ],
+    "checks": {
+     "scooped": 199,
+     "clamped": 199,
+     "lifted": 200
+    },
+    "vs": {
+     "C0": {
+      "only_run": 30,
+      "only_ref": 2,
+      "p_mcnemar": 2.4633482098579407e-07
+     },
+     "C1": {
+      "only_run": 23,
+      "only_ref": 2,
+      "p_mcnemar": 1.9431114196777344e-05
+     },
+     "C4": {
+      "only_run": 0,
+      "only_ref": 2,
+      "p_mcnemar": 0.5
+     },
+     "C3_retuned": {
+      "only_run": 3,
+      "only_ref": 2,
+      "p_mcnemar": 1
+     }
+    }
+   }
+  },
+  "D1": {
+   "best_validation": 0.82,
+   "state": {
+    "level": 3,
+    "best": 0.82,
+    "since_best": 8,
+    "steps": 2500020,
+    "git": "203e4b9",
+    "time": 1796382629.4250531
+   },
+   "realistic": {
+    "success": 159,
+    "episodes": 200,
+    "rate": 0.795,
+    "ci95": [
+     0.7337418048192546,
+     0.8451390516889363
+    ],
+    "checks": {
+     "scooped": 172,
+     "clamped": 162,
+     "lifted": 167
+    },
+    "vs": {
+     "C0": {
+      "only_run": 71,
+      "only_ref": 24,
+      "p_mcnemar": 1.4640982465812786e-06
+     },
+     "C1": {
+      "only_run": 68,
+      "only_ref": 25,
+      "p_mcnemar": 9.375635307717017e-06
+     },
+     "C4": {
+      "only_run": 10,
+      "only_ref": 34,
+      "p_mcnemar": 0.00038813090293388086
+     },
+     "C3_retuned": {
+      "only_run": 6,
+      "only_ref": 37,
+      "p_mcnemar": 1.636124125070637e-06
+     }
+    }
+   },
+   "moderate": {
+    "success": 199,
+    "episodes": 200,
+    "rate": 0.995,
+    "ci95": [
+     0.9722256001302286,
+     0.999116854010634
+    ],
+    "checks": {
+     "scooped": 200,
+     "clamped": 199,
+     "lifted": 199
+    },
+    "vs": {
+     "C0": {
+      "only_run": 30,
+      "only_ref": 1,
+      "p_mcnemar": 2.9802322387695312e-08
+     },
+     "C1": {
+      "only_run": 23,
+      "only_ref": 1,
+      "p_mcnemar": 2.9802322387695312e-06
+     },
+     "C4": {
+      "only_run": 0,
+      "only_ref": 1,
+      "p_mcnemar": 1
+     },
+     "C3_retuned": {
+      "only_run": 3,
+      "only_ref": 1,
+      "p_mcnemar": 0.625
+     }
+    }
+   }
+  },
+  "D2": {
+   "best_validation": 0.96,
+   "state": {
+    "level": 0,
+    "best": 0.96,
+    "since_best": 8,
+    "steps": 2500020,
+    "git": "203e4b9",
+    "time": 1796403476.5061502
+   },
+   "realistic": {
+    "success": 190,
+    "episodes": 200,
+    "rate": 0.95,
+    "ci95": [
+     0.9104209437021562,
+     0.9726176509713551
+    ],
+    "checks": {
+     "scooped": 198,
+     "clamped": 191,
+     "lifted": 198
+    },
+    "vs": {
+     "C0": {
+      "only_run": 80,
+      "only_ref": 2,
+      "p_mcnemar": 1.4078614025652531e-21
+     },
+     "C1": {
+      "only_run": 77,
+      "only_ref": 3,
+      "p_mcnemar": 1.4128410298528223e-19
+     },
+     "C4": {
+      "only_run": 16,
+      "only_ref": 9,
+      "p_mcnemar": 0.2295229434967041
+     },
+     "C3_retuned": {
+      "only_run": 9,
+      "only_ref": 9,
+      "p_mcnemar": 1
+     }
+    }
+   },
+   "moderate": {
+    "success": 195,
+    "episodes": 200,
+    "rate": 0.975,
+    "ci95": [
+     0.9428208558483829,
+     0.9892754385292123
+    ],
+    "checks": {
+     "scooped": 200,
+     "clamped": 195,
+     "lifted": 199
+    },
+    "vs": {
+     "C0": {
+      "only_run": 29,
+      "only_ref": 4,
+      "p_mcnemar": 1.0928604751825333e-05
+     },
+     "C1": {
+      "only_run": 23,
+      "only_ref": 5,
+      "p_mcnemar": 0.0009122341871261597
+     },
+     "C4": {
+      "only_run": 0,
+      "only_ref": 5,
+      "p_mcnemar": 0.0625
+     },
+     "C3_retuned": {
+      "only_run": 3,
+      "only_ref": 5,
+      "p_mcnemar": 0.7265625
+     }
+    }
+   }
+  }
+ },
+ "references": {
+  "realistic": {
+   "C0": 112,
+   "C1": 116,
+   "C2": 115,
+   "C3": 143,
+   "C4": 183,
+   "C3_retuned": 190
+  },
+  "moderate": {
+   "C0": 170,
+   "C1": 177,
+   "C2": 169,
+   "C3": 198,
+   "C4": 200,
+   "C3_retuned": 197
+  }
+ }
+}

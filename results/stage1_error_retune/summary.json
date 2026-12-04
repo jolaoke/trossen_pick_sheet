@@ -1,0 +1,193 @@
+{
+ "git": "203e4b9",
+ "force_signal": "error",
+ "tuning_set": "realistic",
+ "gains": {
+  "C3": {
+   "k": 1.5,
+   "lam": 0.003,
+   "f_n": 9.0,
+   "damping": 300.0,
+   "start": "close"
+  },
+  "C4": {
+   "lam": 0.003,
+   "f_n": 6.0,
+   "press_frac": 0.5,
+   "ki": 2.0
+  }
+ },
+ "stage1_gains": {
+  "C3": {
+   "k": 1.5,
+   "lam": 0.003,
+   "f_n": 3.0,
+   "damping": 1000.0,
+   "start": "descend"
+  },
+  "C4": {
+   "lam": 0.003,
+   "f_n": 4.0,
+   "press_frac": 1.0,
+   "ki": 0.0
+  }
+ },
+ "results": {
+  "realistic": {
+   "C3": {
+    "success": 191,
+    "episodes": 200,
+    "rate": 0.955,
+    "ci95": [
+     0.9167024063390322,
+     0.9761477282752958
+    ],
+    "checks": {
+     "lifted": 198,
+     "scooped": 200,
+     "clamped": 191
+    },
+    "grip_margin_median_n": 0.07811597933683152,
+    "grip_margin_p10_n": 0.0586337491734823,
+    "peak_tip_table_median_n": 9.540715671209465,
+    "peak_tip_table_max_n": 12.98018605967339,
+    "nonfinger_table_episodes": 0,
+    "self_collision_episodes": 0,
+    "saturated_episodes": 0,
+    "unstable_episodes": 0,
+    "errors": 0,
+    "min_sigma_m": 0.04366354744829835,
+    "peak_action_rate_rad_s": 1.406289580884884
+   },
+   "C4": {
+    "success": 181,
+    "episodes": 200,
+    "rate": 0.905,
+    "ci95": [
+     0.8563973488560237,
+     0.9383373863501365
+    ],
+    "checks": {
+     "lifted": 196,
+     "scooped": 198,
+     "clamped": 182
+    },
+    "grip_margin_median_n": 0.09947835295982746,
+    "grip_margin_p10_n": 0.07842506985008407,
+    "peak_tip_table_median_n": 8.735459271291052,
+    "peak_tip_table_max_n": 11.071357116437024,
+    "nonfinger_table_episodes": 0,
+    "self_collision_episodes": 0,
+    "saturated_episodes": 0,
+    "unstable_episodes": 0,
+    "errors": 0,
+    "min_sigma_m": 0.04366389509748649,
+    "peak_action_rate_rad_s": 1.3716639703508227
+   }
+  },
+  "moderate": {
+   "C3": {
+    "success": 197,
+    "episodes": 200,
+    "rate": 0.985,
+    "ci95": [
+     0.9568335194437211,
+     0.9948858548155076
+    ],
+    "checks": {
+     "lifted": 200,
+     "scooped": 200,
+     "clamped": 197
+    },
+    "grip_margin_median_n": 0.07824965505453747,
+    "grip_margin_p10_n": 0.06372318411492457,
+    "peak_tip_table_median_n": 9.11926139713499,
+    "peak_tip_table_max_n": 10.953425358766403,
+    "nonfinger_table_episodes": 0,
+    "self_collision_episodes": 0,
+    "saturated_episodes": 0,
+    "unstable_episodes": 0,
+    "errors": 0,
+    "min_sigma_m": 0.04366502129780204,
+    "peak_action_rate_rad_s": 1.3829880957812901
+   },
+   "C4": {
+    "success": 200,
+    "episodes": 200,
+    "rate": 1.0,
+    "ci95": [
+     0.9811539940816791,
+     1.0
+    ],
+    "checks": {
+     "lifted": 200,
+     "scooped": 200,
+     "clamped": 200
+    },
+    "grip_margin_median_n": 0.10685593651382298,
+    "grip_margin_p10_n": 0.0824308912230083,
+    "peak_tip_table_median_n": 8.573969620512782,
+    "peak_tip_table_max_n": 9.693576236976055,
+    "nonfinger_table_episodes": 0,
+    "self_collision_episodes": 0,
+    "saturated_episodes": 0,
+    "unstable_episodes": 0,
+    "errors": 0,
+    "min_sigma_m": 0.04366519673647288,
+    "peak_action_rate_rad_s": 1.366171877428335
+   }
+  },
+  "realistic_fresh": {
+   "C3": {
+    "success": 189,
+    "episodes": 200,
+    "rate": 0.945,
+    "ci95": [
+     0.9042120755340645,
+     0.9690149791986299
+    ],
+    "checks": {
+     "lifted": 195,
+     "scooped": 200,
+     "clamped": 189
+    },
+    "grip_margin_median_n": 0.07874864691019993,
+    "grip_margin_p10_n": 0.0594084084697426,
+    "peak_tip_table_median_n": 9.195667510973713,
+    "peak_tip_table_max_n": 12.399148237798038,
+    "nonfinger_table_episodes": 0,
+    "self_collision_episodes": 0,
+    "saturated_episodes": 0,
+    "unstable_episodes": 0,
+    "errors": 0,
+    "min_sigma_m": 0.043663547672605864,
+    "peak_action_rate_rad_s": 1.457343410563261
+   },
+   "C4": {
+    "success": 183,
+    "episodes": 200,
+    "rate": 0.915,
+    "ci95": [
+     0.8681031145576462,
+     0.9462547005301477
+    ],
+    "checks": {
+     "lifted": 197,
+     "scooped": 198,
+     "clamped": 185
+    },
+    "grip_margin_median_n": 0.10343251859455278,
+    "grip_margin_p10_n": 0.07843183435872278,
+    "peak_tip_table_median_n": 8.778814737997493,
+    "peak_tip_table_max_n": 11.19411882960743,
+    "nonfinger_table_episodes": 0,
+    "self_collision_episodes": 0,
+    "saturated_episodes": 0,
+    "unstable_episodes": 0,
+    "errors": 0,
+    "min_sigma_m": 0.043663878327444464,
+    "peak_action_rate_rad_s": 1.3679584531574918
+   }
+  }
+ }
+}

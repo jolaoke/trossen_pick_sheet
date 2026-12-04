@@ -12,3 +12,8 @@ data/
 # Per-episode sweep logs (large; summaries and calibration are committed)
 results/**/*.jsonl
 results/**/*.log
+# Stage 2 training artifacts (checkpoints, final models, BC data); best.* models are committed
+results/stage2/**/ckpt_*
+results/stage2/**/final.*
+results/stage2/sanity/
+results/stage2/bc/data.npz
