@@ -25,6 +25,7 @@ import argparse
 import itertools
 import json
 import multiprocessing as mp
+import os
 import sys
 import time
 from pathlib import Path
@@ -36,8 +37,13 @@ sys.path.insert(0, str(ROOT))
 from trossen_arm_mujoco.scoop_env import ScoopEnv, git_sha  # noqa: E402
 from trossen_arm_mujoco.src.scoop_controllers import make_controller  # noqa: E402
 
-OUT = ROOT / "results" / "stage1"
-FIG = ROOT / "docs" / "figures" / "stage1"
+# SCOOP_FORCE_SIGNAL=effort reruns with actuator_force as the force signal, into its own folders,
+# keeping the controllers' gains tuned on the tracking-error signal
+SIGNAL = os.environ.get("SCOOP_FORCE_SIGNAL", "error")
+SUFFIX = "" if SIGNAL == "error" else f"_{SIGNAL}"
+OUT = ROOT / "results" / f"stage1{SUFFIX}"
+FIG = ROOT / "docs" / "figures" / f"stage1{SUFFIX}"
+TUNED = ROOT / "results" / "stage1" / "tuned_gains.json"
 CTRLS = ["C0", "C1", "C2", "C3", "C4"]
 WORKERS = 24
 GRIP_MIN = 0.02
@@ -160,7 +166,7 @@ def score(rows):
 
 
 def load_tuned():
-    path = OUT / "tuned_gains.json"
+    path = TUNED
     tuned = json.loads(path.read_text()) if path.exists() else {}
     return {c: tuned.get(c, {}).get("gains", {}) for c in CTRLS}
 
@@ -340,8 +346,9 @@ def safety(rows):
 def tolerance(levels, rates, nominal, thr=0.9):
     """Largest distance from nominal on each side such that every level up to it succeeds >= thr."""
     out = {}
-    for side, sel in (("low", [i for i in range(len(levels)) if levels[i] <= nominal][::-1]),
-                      ("high", [i for i in range(len(levels)) if levels[i] >= nominal])):
+    near = lambda i: abs(levels[i] - nominal)  # noqa: E731  (walk outward from nominal)
+    for side, sel in (("low", sorted([i for i in range(len(levels)) if levels[i] <= nominal], key=near)),
+                      ("high", sorted([i for i in range(len(levels)) if levels[i] >= nominal], key=near))):
         best = None
         for i in sel:
             if rates[i] < thr:
@@ -397,7 +404,7 @@ def cmd_report(args):
         summary[f"combined_{name}"] = res
         failures_by_factor(rows, name, summary)
     plot_combined(summary)
-    tuned_path = OUT / "tuned_gains.json"
+    tuned_path = TUNED
     if tuned_path.exists():
         summary["tuned"] = {c: {k: v for k, v in t.items() if k != "rounds"}
                             for c, t in json.loads(tuned_path.read_text()).items()}

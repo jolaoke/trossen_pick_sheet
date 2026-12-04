@@ -49,6 +49,7 @@ Usage:
 
 from __future__ import annotations
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -98,8 +99,12 @@ class ScoopEnv:
     """
 
     def __init__(self, task_path: str | Path = DEFAULT_PATH, randomize: bool = True,
-                 control_hz: float = CONTROL_HZ, record: bool = False):
+                 control_hz: float = CONTROL_HZ, record: bool = False, force_signal: str | None = None):
         self.task = load_task(task_path)
+        # "error": servo torque rebuilt from kp (q_cmd - q) - kv qdot with the nominal gains;
+        # "effort": the servo's own output (actuator_force), like the real arm's effort reading
+        self.force_signal = force_signal or os.environ.get("SCOOP_FORCE_SIGNAL", "error")
+        assert self.force_signal in ("error", "effort"), self.force_signal
         self.ok = self.task.success
         self.sim = ScoopSim()
         self.model, self.data = self.sim.m, self.sim.d
@@ -362,8 +367,11 @@ class ScoopEnv:
         """Joint torque the environment applies, estimated from the tracking error (no sensor).
         Uses the nominal kp, whatever the servo's actual gain; q defaults to the true position."""
         d = self.data
-        e = d.ctrl[:ARM_DOF] - (d.qpos[:ARM_DOF] if q is None else q)
-        servo = self.kp * e - self.kv * d.qvel[:ARM_DOF]
+        if self.force_signal == "effort":
+            servo = d.actuator_force[:ARM_DOF]
+        else:
+            e = d.ctrl[:ARM_DOF] - (d.qpos[:ARM_DOF] if q is None else q)
+            servo = self.kp * e - self.kv * d.qvel[:ARM_DOF]
         model = d.qfrc_bias[:ARM_DOF] - d.qfrc_gravcomp[:ARM_DOF]
         return model - servo
 

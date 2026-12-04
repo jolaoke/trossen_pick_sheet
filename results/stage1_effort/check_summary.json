@@ -1,0 +1,62 @@
+{
+ "git": "db3b547",
+ "results": {
+  "C0": {
+   "success": 100,
+   "episodes": 100,
+   "gains": {},
+   "grip_weaker_median_n": 0.1000674519619851
+  },
+  "C1": {
+   "success": 20,
+   "episodes": 20,
+   "gains": {
+    "k": 1.5,
+    "lam": 0.003
+   },
+   "grip_weaker_median_n": 0.10039954877521141
+  },
+  "C2": {
+   "success": 20,
+   "episodes": 20,
+   "gains": {
+    "k": 1.5,
+    "lam": 0.003,
+    "stiff": 8000.0,
+    "axes": "xyz",
+    "db": 1.5,
+    "wn": 6.0
+   },
+   "grip_weaker_median_n": 0.1001732654755124
+  },
+  "C3": {
+   "success": 20,
+   "episodes": 20,
+   "gains": {
+    "k": 1.5,
+    "lam": 0.003,
+    "f_n": 3.0,
+    "damping": 1000.0,
+    "start": "descend"
+   },
+   "grip_weaker_median_n": 0.09930719287534914
+  },
+  "C4": {
+   "success": 20,
+   "episodes": 20,
+   "gains": {
+    "lam": 0.003,
+    "f_n": 4.0,
+    "press_frac": 1.0,
+    "ki": 0.0
+   },
+   "grip_weaker_median_n": 0.12387781489979549
+  },
+  "C0 mu_paper_table=0.4": {
+   "success": 20,
+   "episodes": 20,
+   "gains": {},
+   "grip_weaker_median_n": 0.08374146041571509
+  }
+ }
+}
