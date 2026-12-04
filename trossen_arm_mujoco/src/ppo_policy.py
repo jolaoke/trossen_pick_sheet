@@ -1,4 +1,4 @@
-"""Asymmetric actor-critic policy for SB3 PPO (docs/stage2_plan.md).
+"""Asymmetric actor-critic policy for SB3 PPO (docs/stage2.md).
 
 The observation is a Dict with ``actor`` (deployable signals) and ``critic`` (adds privileged sim
 state). The actor network reads only ``actor``, the value network only ``critic``. The actor's

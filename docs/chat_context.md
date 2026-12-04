@@ -141,7 +141,7 @@ checkout on `mj4` (≤ 24 workers). At hand-off it had modified `scoop_env.py` a
 ## 8. PPO plan (stages 2–5): agreed
 
 The PPO plan was discussed and agreed after this file was first written. It's in
-[`stage2_plan.md`](stage2_plan.md): read that, not the earlier draft. In short:
+[`stage2.md`](stage2.md): read that, not the earlier draft. In short:
 
 - 4 combinations (A: I2 on C0; B: I2 on the best force controller; C: I1 through C1; D: I5 with
   a behaviour-cloning warm start), 2 seeds each, 5M steps each, at 50 Hz. No Stage 3.

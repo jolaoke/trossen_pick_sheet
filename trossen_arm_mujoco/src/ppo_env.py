@@ -1,4 +1,4 @@
-"""Stage 2 PPO environment for the scoop task (docs/stage2_plan.md).
+"""Stage 2 PPO environment for the scoop task (docs/stage2.md).
 
 ``PPOScoopEnv`` wraps ``ScoopEnv`` for one PPO combination:
 
@@ -78,7 +78,7 @@ HINGE_NOISE = np.deg2rad(0.5)
 EDGE_NOISE_M, EDGE_NOISE_RAD = 0.002, np.deg2rad(1.0)  # the sheet edge located once at reset
 FORCE_TAU = 0.05  # s, low-pass on the force estimate
 
-# Reward (docs/stage2_plan.md)
+# Reward (docs/stage2.md)
 GAMMA = 0.998
 R_SCOOPED, R_CLAMPED, R_LIFTED_OFF, R_SUCCESS = 1.0, 1.0, 1.0, 5.0
 HEIGHT_K, HEIGHT_CAP = 10.0, 0.20

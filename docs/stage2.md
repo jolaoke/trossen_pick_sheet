@@ -1,19 +1,30 @@
-# Stage 2 onward: PPO plan
+# Stage 2: PPO combinations A–D (and B′)
 
-**Branch:** `mj4` · **Agreed:** 3 Dec 2026 · **Replaces:** the full-scale design in
-[`scoop_task_plan.md`](scoop_task_plan.md) §4.3–4.6 for this project's two-day deadline · **Builds
-on:** [Stage 0](stage0.md) (environment, baseline, force estimate) and [Stage 1](stage1.md)
-(controllers C0–C4, perturbation hooks, tuned gains)
+**Branch:** `mj4` · **Agreed:** 3 Dec 2026 · **Run:** 4 Dec 2026 · **Replaces:** the full-scale
+design in [`scoop_task_plan.md`](scoop_task_plan.md) §4.3–4.6 for this project's two-day deadline ·
+**Builds on:** [Stage 0](stage0.md) (environment, baseline, force estimate) and [Stage 1](stage1.md)
+(controllers C0–C4, perturbation hooks, tuned gains; the addendum's retuned C3)
+**Code:** [`src/ppo_env.py`](../trossen_arm_mujoco/src/ppo_env.py) (environment, reward, combinations),
+[`src/ppo_policy.py`](../trossen_arm_mujoco/src/ppo_policy.py) (asymmetric actor-critic),
+[`scripts/stage2.py`](../trossen_arm_mujoco/scripts/stage2.py) (training, warm start, evaluation)
+**Data:** `results/stage2/` (`summary.json`; per run: `best.*` model, `state.json`, `evals.jsonl`,
+`episodes.jsonl`, `timing.jsonl`, `eval_best_combined_*.jsonl`; logs `train.log`, `bprime.log`)
 
-This is the plan agreed before any PPO code was written. It records the decisions and the reasons
-behind them; results go in a separate `stage2.md`.
+This file has three parts: the plan as agreed before any PPO code was written (kept as it was,
+apart from heading levels), what was run, and the results.
 
-## Stages
+**Outcome:** no PPO combination beats the best classical controller on `REALISTIC`. Residual PPO
+lifts weak base controllers by 24–29 points but adds nothing on top of C4. See
+[Results](#results) below.
+
+## Plan
+
+### Stages
 
 | Stage | What | Machine time |
 |---|---|---|
 | 2 | Train 4 PPO combinations × 2 seeds × 3M steps; evaluate; pick the winner | ~10.6 h training + ~1 h evaluation (overnight) |
-| ~~3~~ | ~~Finalists at a longer budget~~: dropped (see [Why no Stage 3](#why-no-stage-3)) | — |
+| ~~3~~ | ~~Finalists at a longer budget~~: dropped (see Why no Stage 3 below) | — |
 | 4 | Sensor ablations on the winner, at 2.5M | ~6.1 h (2 seeds) or ~3.1 h (1 seed), decided after Stage 2 |
 | 5 | Robustness: evaluation only, no new training | ~1–2 h |
 
@@ -23,7 +34,7 @@ machine has 18 physical cores (36 threads), the 30 environments step in lockstep
 for the slowest, including one re-planning at reset, 0.17 s), and physics is about 70 % of a step.
 The budget was cut from 5M to 3M steps per run so all 8 runs fit overnight.
 
-## The task
+### The task
 
 Unchanged from Stage 1: [`config/scoop_task.json`](../trossen_arm_mujoco/config/scoop_task.json),
 lift to 200 mm and hold 1 s, for both training and evaluation.
@@ -33,7 +44,7 @@ than the one evaluated would score the policy on states it never trained on. Sho
 itself would have meant re-running Stage 1's evaluations. Training on the full episode costs about
 1.3 h more machine time in total and changes nothing in Stage 1.
 
-## Combinations (Stage 2)
+### Combinations (Stage 2)
 
 | | Combination | Policy output |
 |---|---|---|
@@ -60,7 +71,7 @@ simulation cost (physics still runs at 2 ms).
 The actor's output layer starts at zero, so A–C begin exactly at their base controller. Outputs are
 clipped to the actuator ranges.
 
-## Observations: asymmetric actor-critic
+### Observations: asymmetric actor-critic
 
 The critic is only used during training, so it may see anything the simulator knows. The actor
 runs on the robot and gets only signals the real arm has.
@@ -89,7 +100,7 @@ The actor's inputs all pass through `sense()` and the new sensing noise; the cri
 **Implementation:** SB3 has no asymmetric critic built in. The env returns a Dict observation with
 `actor` and `critic` keys, and a small custom policy sends each key to its own network.
 
-## Reward (tentative baseline)
+### Reward (tentative baseline)
 
 Designed so a clean success scores about +9 and an early failure about −5, with shaping penalties
 around 1–2 per episode, so they guide the policy without outweighing success.
@@ -124,9 +135,9 @@ rate −4.8 → −4.5 per episode. The rate weight was lowered to 0.001 for all
 penalty is smaller than estimated (the fingertip–table force exceeds 5 N only briefly), so it
 won't push much toward gentler pressing.
 
-## Randomization
+### Randomization
 
-### The three ranges
+#### The three ranges
 
 All 14 Stage 1 perturbations (`PERTURB_KEYS` in `scoop_env.py`), with ranges from `stage1.py`:
 
@@ -168,7 +179,7 @@ Training on a distribution is PPO's form of tuning and both are scored on the sa
 so this is acceptable. If PPO wins only narrowly, re-run the controllers' final tuning round on
 `REALISTIC` (50 episodes × top settings, a few minutes) before drawing conclusions.
 
-### Training wrapper
+#### Training wrapper
 
 SB3 resets environments without `options`, so a Gymnasium wrapper samples the perturbations and
 passes them to `reset(options={"perturb": ...})`:
@@ -182,7 +193,7 @@ success over the last 200 episodes reaches 80 %. A callback sets it on every env
 a stripped-down form of automatic domain randomization. If the policy learns fine at full width
 from the start, the curriculum can be dropped.
 
-### New sensing randomization
+#### New sensing randomization
 
 Stage 1 already covers joint noise and latency. Added for PPO:
 - keypoints: about 2–3 mm Gaussian noise, plus dropout during the close, when the fingers and the
@@ -190,14 +201,14 @@ Stage 1 already covers joint noise and latency. Added for PPO:
   turns off;
 - hinge angle: about 0.5° noise, plus the switch that removes it for ablation 1.
 
-### Seeds
+#### Seeds
 
 Training seeds come from their own block (1,000,000 and up, one stream per environment), so
 training never sees an evaluation episode. Evaluation reuses Stage 1's seeds and `sample_perturb`
 (`combined` = 300,000, `oat` = 200,000) with deterministic actions, so PPO is scored on exactly the
 same episodes as C0–C4.
 
-### Does PPO behave differently on identical conditions?
+#### Does PPO behave differently on identical conditions?
 
 During training, yes, on purpose: actions are sampled from a Gaussian, which is PPO's exploration.
 At evaluation, no: actions are the mean (`deterministic=True`), and MuJoCo is deterministic, so a
@@ -205,7 +216,7 @@ given seed, perturbation and policy always give the same episode. The policy rea
 observes, not to the hidden perturbation values: a stiffer hinge shows up as a smaller hinge angle
 for the same press.
 
-## PPO settings (fixed for all combinations, no tuning)
+### PPO settings (fixed for all combinations, no tuning)
 
 | Setting | Value | Reason |
 |---|---|---|
@@ -228,7 +239,7 @@ combination is with how well it was tuned. Caveat: C0–C4 had their gains tuned
 winner trails the best controller by only a few points, one small sweep (learning rate × initial
 noise, 4 runs, about 2 h) on that combination is justified before calling it.
 
-## D: behaviour-cloning warm start
+### D: behaviour-cloning warm start
 
 D starts from random actions and wouldn't learn the scoop in 5M steps. It's warm-started from C0, the
 same baseline as A, so D shows what a policy does when it replaces the controller entirely.
@@ -249,7 +260,7 @@ same baseline as A, so D shows what a policy does when it replaces the controlle
 5. **Gate:** the cloned policy alone must succeed in at least 90 % of 50 nominal episodes before PPO
    starts; otherwise add data or a larger network.
 
-## Running overnight
+### Running overnight
 
 The runs don't use Claude usage limits: PPO is ordinary local Python. They're launched from the
 Claude session (the computer stays awake) and checked once an hour to catch failures.
@@ -264,7 +275,7 @@ Claude session (the computer stays awake) and checked once an hour to catch fail
 - **Status on disk:** logs, learning curves and results in `results/stage2/`, plus a one-line status
   file (current run, step, latest evaluation success).
 
-## Stage 2 evaluation and decision
+### Stage 2 evaluation and decision
 
 **All 8 policies:** combined `REALISTIC` and `MODERATE` sets (200 episodes each, deterministic,
 Stage 1's seeds), compared with C0–C4. Reported per seed and pooled:
@@ -293,7 +304,7 @@ that controller).
 If the winner's evaluation success is still rising at 5M, it can be continued from its checkpoint
 (about 1.1 h per 3M steps per seed). A third seed for the winner is optional (about 1.7 h).
 
-### Why no Stage 3
+#### Why no Stage 3
 
 The original plan screened at a short budget, then trained the top combinations longer. With a
 single finalist, that stage only measures the winner more carefully; it can't change the choice. A
@@ -302,7 +313,7 @@ baseline; D may need longer). Training all four to 5M costs about the same as sc
 continuing the top two to 8M (40M vs 42M steps), gives every combination the same budget, and
 needs no rule for how many go forward.
 
-## Stage 4: sensor ablations on the winner
+### Stage 4: sensor ablations on the winner
 
 Each ablation removes one input from the **actor only**. The critic keeps everything; any
 controller underneath keeps its own sensing. They answer hardware questions for the real arm.
@@ -345,7 +356,7 @@ Dropped from the original Stage 4 for time: action representation, policy rate a
 impedance (each needs new interface code); reward shaping vs sparse + demos and curriculum on/off
 are optional extras (about 1 h each at 2.5M).
 
-## Stage 5: robustness
+### Stage 5: robustness
 
 Evaluation only, on the final configuration (the Stage 2 winner, with only the inputs Stage 4 showed
 are needed):
@@ -355,52 +366,206 @@ are needed):
 
 Keep only components that help under these conditions, not just in the nominal case.
 
-## Before launching Stage 2
+## Process
 
-1. ~~Stage 1 session reports; choose B's controller and set `TRAIN` from the tolerances.~~ Done:
-   B = C4, `TRAIN` above.
-2. `ScoopEnv`: Dict actor/critic observation, reward, new sensing hooks; randomization wrapper and
-   curriculum callback.
-3. Install gymnasium, stable-baselines3 and torch.
-4. Training/evaluation driver with checkpoints, resume and status file.
-5. D's warm start and its gate.
-6. Reward sanity run (200k steps) and timing test (5 minutes).
+### Before launch
 
-## Open decisions
+All items on the pre-launch list were done:
 
-- Stage 4 budget: 2.5M or 5M.
-- Reward weights are a first guess; confirmed or fixed by the sanity run.
+1. B = C4 and the `TRAIN` ranges, approved on 3 Dec.
+2. `PPOScoopEnv` (Dict observation, reward, sensing noise, randomization, curriculum), and the
+   asymmetric policy. The only change to `ScoopEnv` records per-step contact quantities for the
+   reward (`step_stats`); its behaviour is unchanged.
+3. gymnasium, stable-baselines3 and torch, as the `rl` extra in `pyproject.toml`.
+4. `stage2.py train/eval` with checkpoints, resume, a lock file and `status.json`.
+5. D's warm start: 200 C0 episodes with action noise, actor MSE 0.0013, **gate 50/50**.
+6. Sanity run and timing. The rate weight was lowered from 0.01 to 0.001 (see the reward table),
+   and throughput was 680 steps/s, so the budget was cut to 3M.
 
-## Launch (4 Dec 2026, ~00:40)
+**Checks:**
+- **Regression:** with a zero residual, A, B and C reproduced 18 of Stage 1's C0, C4 and C1
+  episodes exactly.
+- **Determinism:** the same seed and actions give identical actor observations for A–D.
 
-- D's warm start redone with the final reward: actor MSE 0.0013, gate 50/50.
-- Code state recorded in `results/stage2/code_snapshot/` (HEAD, diff of tracked files, the new
-  files, installed packages), since the Stage 2 code isn't committed yet.
-- `results/stage2_chain.sh` runs the queue and then the evaluation; re-running it resumes. Log:
-  `results/stage2/train.log`; progress: `results/stage2/status.json`.
+The code state at launch is in `results/stage2/code_snapshot/`. The code was committed afterwards
+in `66166ab`.
 
-## B′: residual on the retuned C3 (added 4 Dec, ~08:45)
+### Run
 
-**On hold (08:55):** the queue was stopped before E1 started. First comes the tracking-error
-retune on REALISTIC (`results/stage1_error_retune/`), the fourth cell of the signal × ranges design,
-in case it changes which C3 gains E should use. To queue E again, rerun `results/stage2_bprime.sh`.
-**Result (10:40):** it doesn't change them. Tuned on REALISTIC, C3 picks the same gains on both
-signals (9 N, damping 300, from the close), so E's base stays as above.
+- **Launch:** 00:40 on 4 Dec, `results/stage2_chain.sh` (queue A1 B1 C1 D1 A2 B2 C2 D2, then
+  evaluation). Checked hourly. No crashes, NaNs or resumes.
+- **Training:** 11.6 h in total, 1.27–1.83 h per run, at 456–614 steps/s. Throughput was lower
+  than the 680 measured, because the two C3/C4 retunes from Stage 1's addendum shared the machine
+  for part of the time.
+- **Evaluation:** 12:00–12:37, best-validation checkpoint of each run, deterministic, on Stage 1's
+  combined seeds.
+- **Early stopping:** A1, A2, B1, B2, D1 and D2 stopped at 2.5M (the minimum); C1 and C2 ran the
+  full 3M.
 
-Added after the C3/C4 retune (`docs/stage1.md`, addendum), in which C3 retuned on REALISTIC with
-the effort signal beat C4 by about 4 points. B′ asks whether a better base controller gives a
-better PPO policy. B itself is unchanged.
+| Run | Steps | Hours | Best validation (step) | Validation ≥ 50 % / ≥ 80 % first at | Curriculum levels 1 / 2 / 3 at |
+|---|---|---|---|---|---|
+| A1 | 2.5M | 1.41 | 96 % (750k) | 250k / 500k | 176k / 352k / 554k |
+| A2 | 2.5M | 1.27 | 96 % (1.0M) | 250k / 750k | 176k / 428k / 805k |
+| B1 | 2.5M | 1.30 | 94 % (250k) | 250k / 250k | 176k / 352k / 529k |
+| B2 | 2.5M | 1.29 | 98 % (1.0M) | 250k / 250k | 176k / 352k / 529k |
+| C1 | 3.0M | 1.67 | 94 % (2.75M) | 250k / 1.25M | 1.21M / 1.81M / 2.34M |
+| C2 | 3.0M | 1.83 | 92 % (2.5M) | 250k / 2.0M | 1.23M / 1.59M / 1.93M |
+| D1 | 2.5M | 1.41 | 82 % (500k) | 500k / 500k | 892k / 1.06M / 1.23M |
+| D2 | 2.5M | 1.40 | 96 % (500k) | 250k / 250k | never left level 0 |
 
-- Combination `E` in `ppo_env.py`: the same as B (joint residual ±0.05 rad, no gripper residual,
-  same observation, reward, TRAIN ranges, curriculum, PPO settings and early stopping), with C3 at
-  its retuned gains (F_n* 9 N, damping 300, from the close; `results/stage1_effort_retune/tuned_gains.json`).
-- Runs E1 and E2 use the same seeds as B1 and B2 (policy initialization and environment streams).
-- Fair to compare with B: B's C4 (Stage 1 gains) tied for first when C4 was retuned on REALISTIC,
-  so both bases are what realistic tuning selects. The only intended difference is the base controller.
-- Check before launch: E with zero residual reproduced 18 retuned-C3 episodes exactly (6 failures,
+Validation is 50 fixed `REALISTIC` episodes, every 250k steps. The full curves are in each run's
+`evals.jsonl`.
+
+### B′: residual on the retuned C3 (added 4 Dec)
+
+Added after Stage 1's addendum, in which C3 retuned on `REALISTIC` beat C4 by about 4 points
+(95 % against 90.5 %, paired p ≈ 0.009). B′ asks whether a better base controller gives a better
+PPO policy. B itself is unchanged.
+
+- **Combination `E`** in `ppo_env.py`: the same as B (joint residual ±0.05 rad, no gripper
+  residual, same observation, reward, `TRAIN` ranges, curriculum, PPO settings and early stopping),
+  with C3 at its retuned gains (F_n* 9 N, damping 300, from the close;
+  `results/stage1_effort_retune/tuned_gains.json`).
+- **Seeds:** E1 and E2 use the same seeds as B1 and B2 (policy initialization and environment
+  streams).
+- **Fair to compare with B:** B's C4 (Stage 1 gains) tied for first when C4 was retuned on
+  `REALISTIC`, so both bases are what realistic tuning selects. The only intended difference is the
+  base controller.
+- **Same base on either signal:** the tracking-error retune on `REALISTIC` (Stage 1 addendum, 2×2)
+  picks the same C3 gains, so E's base doesn't depend on the signal. E was held until that result
+  came in (08:55–10:40).
+- **Check:** with a zero residual, E reproduced 18 retuned-C3 episodes exactly (6 failures and
   12 successes; success, checks and peak fingertip force).
-- The change to `ppo_env.py` only adds code, so A–D behave the same. It is recorded in
+- **Code:** the change to `ppo_env.py` only adds code, so A–D behave the same. It is recorded in
   `results/stage2/code_snapshot_E/`.
-- `results/stage2_bprime.sh` waits for `stage2_chain.sh` (training A1–D2 and its evaluation) to
-  exit, then trains E1 and E2 and evaluates them on the same combined sets. Log:
-  `results/stage2/bprime.log`.
+- **Status:** launched 13:45 with `results/stage2_bprime.sh` (log `results/stage2/bprime.log`).
+  Results go below when the runs finish.
+
+## Results
+
+### Success on the combined sets
+
+Best checkpoint, deterministic, Stage 1's 200 combined seeds. Reference controllers on the same
+seeds: C0 56 %, C1 58 %, C2 57.5 %, C3 (Stage 1 gains) 71.5 %, **C4 91.5 %**, **C3 retuned 95 %**.
+Paired McNemar tests count only the episodes where exactly one of the two succeeded.
+
+| Run | `REALISTIC` | 95 % CI | Against base (paired) | Against C4 | Against C3 retuned | `MODERATE` |
+|---|---|---|---|---|---|---|
+| A1, residual on C0 | 85.5 % | 80–90 | +29.5 pts (66/7, p < 0.001) | worse (6/18, p = 0.02) | worse (3/22, p < 0.001) | 100 % |
+| A2 | 85.0 % | 79–89 | +29 pts (72/14, p < 0.001) | worse (8/21, p = 0.02) | worse (3/23, p < 0.001) | 100 % |
+| B1, residual on C4 | **92.0 %** | 87–95 | = C4 (9/8, p = 1.0) | — | tie (7/13, p = 0.26) | 99 % |
+| B2 | **92.0 %** | 87–95 | = C4 (7/6, p = 1.0) | — | tie (2/8, p = 0.11) | 99.5 % |
+| C1, Cartesian on C1 | 84.5 % | 79–89 | +26.5 pts (68/15, p < 0.001) | worse (8/22, p = 0.02) | worse (4/25, p < 0.001) | 99.5 % |
+| C2 | 81.5 % | 76–86 | +23.5 pts (60/13, p < 0.001) | worse (8/28, p = 0.001) | worse (4/31, p < 0.001) | 99 % |
+| D1, full setpoints | 79.5 % | 73–85 | +23.5 pts over C0 (71/24) | worse (10/34, p < 0.001) | worse (6/37, p < 0.001) | 99.5 % |
+| D2 | **95.0 %** | 91–97 | +39 pts over C0 (80/2) | tie (16/9, p = 0.23) | tie (9/9, p = 1.0) | 97.5 % |
+
+Pooled over both seeds (400 episodes): A 85.2 % (81–88), **B 92.0 % (89–94)**, C 83.0 % (79–86),
+D 87.2 % (84–90). On `MODERATE` every combination is at 98.5–100 %, so that set doesn't separate
+them.
+
+### Against the decision rule
+
+1. **Success on `REALISTIC` against the best non-PPO controller.** No combination beats it on
+   both seeds, whether the reference is C4 (91.5 %, the best in Stage 1's table) or the retuned C3
+   (95 %). B ties C4 on both seeds; A and C are significantly worse. D2 ties both controllers,
+   but D1 is significantly worse, so D's result isn't consistent across seeds.
+2. Edges of `TRAIN` and 3. force and smoothness only break ties between PPO combinations, and
+   aren't needed once rule 1 has no winner.
+
+**Per the plan, this is the result: the controller is the solution, and Stages 4–5 run on it**
+(the ablations become sensing tests for that controller). The one-at-a-time sweeps planned for the
+winner were therefore not run.
+
+### What PPO learned
+
+Successes out of the episodes in each bin (`REALISTIC` combined set):
+
+| Bin | Episodes | C0 | C4 | C3 retuned | A1 | A2 | B1 | B2 | C1 | C2 | D1 | D2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Table lower than −2 mm | 38 | 0 | 36 | 38 | 29 | 31 | 36 | 37 | 28 | 28 | 34 | 34 |
+| Table within ±2 mm | 128 | 82 | 115 | 119 | 110 | 110 | 116 | 115 | 113 | 108 | 95 | 123 |
+| Table higher than +2 mm | 34 | 30 | 32 | 33 | 32 | 29 | 32 | 32 | 28 | 27 | 30 | 33 |
+| Finger–paper friction < 0.3 | 43 | 24 | 35 | 35 | 33 | 26 | 38 | 33 | 24 | 27 | 29 | 38 |
+| Servo kp < ×0.85 | 51 | 27 | 42 | 49 | 39 | 45 | 47 | 45 | 43 | 40 | 34 | 48 |
+
+- **The residuals learned to press deeper when the table is low,** the failure that dominates C0
+  and C1 in Stage 1 (C0 0/38 below −2 mm; A 29–31/38). That is the same fix C3 and C4 make by
+  force control, learned from reward alone with corrections of a few mrad: A's mean residual
+  penalty on the evaluation set is −0.011 per episode, about 2 mrad RMS per joint.
+- **The residuals don't learn the force controllers' full margin.** A and C still lose about a
+  quarter of the low-table episodes, plus several in the middle bin. C4 and C3 lose 0–2 of them.
+- **On top of C4 there is nothing left to fix:** B's residual is smaller still (−0.004 to −0.012
+  per episode), and B fails on essentially the same episodes as C4.
+
+### Learning behaviour
+
+- **Residuals on a good base learn fast; through IK slowly.** A and B pass 80 % validation within
+  250–750k steps and reach the full `TRAIN` ranges by about 550–800k. C needs 1.25–2M steps to
+  reach 80 % and 1.9–2.3M to reach level 3, so it was still improving at 3M (C1's best is at
+  2.75M).
+- **D is unstable.** Both seeds peak at 500k, just after the warm start, then fall: D1 to 54–80 %,
+  D2 to 30–60 % before recovering to 76–84 %. D2 never reached curriculum level 1. Its training
+  success stayed below the 80 % threshold for 2.5M steps, so its best checkpoint is barely trained
+  beyond the clone. D2's 95 % is the 500k checkpoint on a lucky seed, not a stable outcome.
+- **D's reward is dominated by its deviation penalty.** For D the "residual" term measures the
+  distance from C0's reference (scaled by D's ±0.1 rad and ±5 mm bounds). It costs about −3 per
+  episode at the start of training and −9 to −11 by the end, more than the difference between
+  success and failure. PPO isn't keeping it small: the policy drifts from the reference while the
+  penalty grows. Split by action on 5 evaluation episodes, about 4.5 per episode comes from the
+  gripper in both seeds. D can only command the gripper within ±5 mm of where it is, while the
+  reference commands the closed position, so that part can't be avoided. The rest is arm drift:
+  1.6 per episode for D2, but 23 for D1, mostly the shoulder (13). This likely contributes to D's
+  instability. The weight was set for residuals
+  (A–C pay −0.2 per episode in training), and the plan applied it to D unchanged.
+- **Validation overstated every run by 2–11 points** (for example A1: 96 % validation, 85.5 %
+  test). Picking the best of 10–12 checkpoints on 50 episodes inflates it. The test set is the
+  number to use.
+
+### Safety and smoothness (`REALISTIC`, best checkpoints)
+
+- **No episode** of any run touched the table with a non-finger link, collided with itself,
+  saturated a servo or went unstable.
+- **Sheet drops** after lift-off (episode ended early): C1 1, C2 2, D1 6.
+- **Median peak fingertip–table force:** A 8.8–8.9 N, B 9.2–9.7 N, C 10.1–10.3 N, D 8.9–10.6 N.
+  This is close to the controllers' 9–11 N. D2's maximum is 20.6 N in one episode (others ≤ 14 N).
+- **Median grip on the weaker finger** in successful episodes: 0.10–0.13 N, the same as C4's
+  0.10 N.
+- **Peak action rate:** 1.34–1.40 rad/s for A, B and D2, about the reference's own 1.37 rad/s.
+  C reaches 1.6–1.8 and D1 1.9.
+
+### Not done from the plan
+
+- The one-at-a-time sweeps for the winner (no winner).
+- Success at the `TRAIN` edges (rule 2; not needed).
+- Bootstrap intervals: Wilson intervals and paired McNemar tests are used instead. Both use the
+  same episodes, so they are the more direct comparison.
+
+### Limits
+
+- **Two seeds per combination.** D's seeds disagree by 15.5 points, so a third seed would be needed
+  to say anything firm about D. A and B's seeds agree within 0.5 points.
+- **No per-combination hyperparameter tuning**, by design. The plan allows one small sweep if the
+  winner trails the best controller by only a few points. B trails the retuned C3 by 3 points
+  (not significant), but adds nothing over its own base, so a sweep is unlikely to change the
+  conclusion.
+- **3M steps.** C was still improving at 3M; it might close part of its gap with more training.
+  A and B had flattened by 750k.
+- **D's reward** penalizes deviation from a reference D isn't meant to follow (see above). A
+  reweighted D might behave differently.
+- **Simulation only.** The PPO actor uses the effort force estimate and the hinge angle, like the
+  controllers; none of it has been checked on the real arm.
+
+### Commands
+
+```bash
+S=trossen_arm_mujoco/scripts/stage2.py
+.venv/bin/python $S check                   # determinism for every combination
+.venv/bin/python $S timing --envs 30        # steps/s
+.venv/bin/python $S bc                      # D's warm start and gate
+.venv/bin/python $S sanity --combo A        # 200k-step reward sanity run
+results/stage2_chain.sh                     # train A1..D2, then evaluate (resumes)
+results/stage2_bprime.sh                    # B′: train E1, E2, then evaluate (resumes)
+.venv/bin/python $S eval --runs A1 B1       # evaluate selected runs
+.venv/bin/python $S oat --runs B1 B2        # one-at-a-time sweeps for selected runs
+```

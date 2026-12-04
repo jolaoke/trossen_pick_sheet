@@ -398,7 +398,7 @@ has to beat), and the Stage 1 C4 is the strongest one that needs no force sensin
 **Stage 2 follow-up.** B stays a residual on the Stage 1 C4. B′ (Stage 2 combination E) is the
 same residual on the retuned C3, with two seeds matched to B1/B2. It asks whether a better base
 controller gives a better PPO policy. Its base is unchanged by the 2×2: both signals pick the same
-C3. See `docs/stage2_plan.md`.
+C3. See `docs/stage2.md`.
 
 ## Limits of this test
 

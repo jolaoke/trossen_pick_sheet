@@ -500,7 +500,7 @@ unknown.
 ### 4.6 Staged experiment design
 
 > **Superseded for this project (3 Dec 2026):** the two-day plan actually run is in
-> [`stage2_plan.md`](stage2_plan.md): 4 combinations × 2 seeds × 5M steps, no Stage 3, sensor
+> [`stage2.md`](stage2.md): 4 combinations × 2 seeds × 5M steps, no Stage 3, sensor
 > ablations in Stage 4. The design below is the original full-scale version.
 
 1. **Stage 0: infrastructure.** Build a Gym-style env around `scene_wxai_paper.xml` with the

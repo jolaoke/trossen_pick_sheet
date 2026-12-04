@@ -1,4 +1,4 @@
-"""Stage 2: train and evaluate the PPO combinations A-D (docs/stage2_plan.md).
+"""Stage 2: train and evaluate the PPO combinations A-D (docs/stage2.md).
 
 Commands:
     check     determinism and zero-residual checks
