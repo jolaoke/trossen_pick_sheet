@@ -45,6 +45,10 @@ EVAL_EPISODES = 50
 EARLY_STOP_EVALS = 3  # evaluations without improvement before stopping ...
 EARLY_STOP_MIN = 2_500_000  # ... but never before this many steps (keeps the 2.5M checkpoint for Stage 4)
 VAL_SEED = 2_000_000  # validation episodes for early stopping and curriculum-free monitoring
+VAL_RANGES = REALISTIC  # validation draws every perturbation from these ranges
+EVAL_SETS = ("combined_realistic", "combined_moderate")  # Stage 1 sets every finished run is evaluated on
+CHECK_COMBOS = "ABCD"
+CHECK_PERTURB = dict(table_dz=-2e-3, q_noise=5e-4, latency=2)
 CURRIC_WINDOW, CURRIC_SUCCESS = 200, 0.8
 PPO_KW = dict(n_steps=1024, batch_size=2048, n_epochs=5, learning_rate=3e-4, gamma=GAMMA, gae_lambda=0.95,
               clip_range=0.2, ent_coef=0.0, target_kl=0.02, device="cpu")
@@ -120,7 +124,7 @@ def validation_jobs(n=EVAL_EPISODES):
     jobs = []
     for i in range(n):
         p = {k: (int(rng.integers(lo, hi + 1)) if k == "latency" else float(rng.uniform(lo, hi)))
-             for k, (lo, hi) in REALISTIC.items()}
+             for k, (lo, hi) in VAL_RANGES.items()}
         jobs.append(dict(seed=VAL_SEED + i, perturb=p))
     return jobs
 
@@ -308,11 +312,11 @@ def cmd_train(args):
                 if (OUT / run / "done").exists():
                     print(f"{run}: done, skipping", flush=True)
                     continue
-                init = OUT / "bc" / "D_bc.zip" if run[0] == "D" else None
+                init = OUT / "bc" / f"{BC_COMBO}_bc.zip" if run[0] == BC_COMBO else None
                 if init is not None and not init.exists():
-                    sys.exit("D needs the warm start first: stage2.py bc")
+                    sys.exit(f"{BC_COMBO} needs the warm start first: the bc command")
                 t0 = time.time()
-                Trainer(run, total=args.steps, pool=pool, init_from=init).train()
+                Trainer(run, total=args.steps, out=OUT, pool=pool, init_from=init).train()
                 print(f"{run}: finished in {(time.time() - t0) / 3600:.2f} h", flush=True)
     finally:
         lock.unlink(missing_ok=True)
@@ -322,11 +326,11 @@ def cmd_train(args):
 
 def cmd_check(args):
     """Determinism: the same seed and zero action give identical episodes, for every combination."""
-    for combo in "ABCD":
+    for combo in CHECK_COMBOS:
         outs = []
         for _ in range(2):
             env = PPOScoopEnv(combo, force_signal=FORCE_SIGNAL)
-            obs, _ = env.reset(seed=300000, options=dict(perturb=dict(table_dz=-2e-3, q_noise=5e-4, latency=2)))
+            obs, _ = env.reset(seed=300000, options=dict(perturb=CHECK_PERTURB))
             obs_trace = [obs["actor"].copy()]
             for _ in range(200):
                 obs, *_ = env.step(np.full(7, 0.3) * np.sin(len(obs_trace)))
@@ -380,13 +384,21 @@ def cmd_sanity(args):
 BC_EPISODES = 200
 BC_NOISE_ARM, BC_NOISE_GRIP = 0.01, 0.0005
 BC_SEED = 1_500_000
+BC_COMBO = "D"  # the combination warm-started by cloning C0
 
 
-def _bc_episode(i):
+def gate_perturb(i):
+    """Perturbation of gate episode i (v1: nominal; the sheet placement is still randomized)."""
+    return {}
+
+
+def _bc_episode(job):
+    """job = (episode index, combination, seed block, curriculum scale); everything a worker needs."""
     from trossen_arm_mujoco.src.ppo_env import FULL_ARM, FULL_GRIP
-    env = PPOScoopEnv("D", rank=BC_SEED + i, force_signal=FORCE_SIGNAL, scale=1.0 if i % 2 else 0.0)
+    i, combo, seed, scale = job
+    env = PPOScoopEnv(combo, rank=seed + i, force_signal=FORCE_SIGNAL, scale=scale)
     obs, _ = env.reset()
-    rng = np.random.default_rng([BC_SEED, i])
+    rng = np.random.default_rng([seed, i])
     bound = np.r_[[FULL_ARM] * 6, FULL_GRIP]
     A, C, Y, R, clipped = [], [], [], [], 0
     while True:
@@ -420,7 +432,7 @@ def cmd_bc(args):
     if not data.exists():
         t0 = time.time()
         with mp.get_context("forkserver").Pool(args.workers) as pool:
-            eps = pool.map(_bc_episode, range(args.episodes))
+            eps = pool.map(_bc_episode, [(i, BC_COMBO, BC_SEED, 1.0 if i % 2 else 0.0) for i in range(args.episodes)])
         print(f"collected {args.episodes} episodes in {time.time() - t0:.0f} s; "
               f"reference success {np.mean([e[5] for e in eps]):.2f}; "
               f"steps with a clipped label {sum(e[4] for e in eps)} of {sum(len(e[0]) for e in eps)}", flush=True)
@@ -441,7 +453,7 @@ def cmd_bc(args):
     A, C, Y, G, RET = d["A"], d["C"], d["Y"], d["G"], d["RET"]
     print(f"{len(A)} samples", flush=True)
 
-    venv = DummyVecEnv([lambda: PPOScoopEnv("D", force_signal=FORCE_SIGNAL)])
+    venv = DummyVecEnv([lambda: PPOScoopEnv(BC_COMBO, force_signal=FORCE_SIGNAL)])
     vn = VecNormalize(venv, norm_obs=True, norm_reward=True, gamma=GAMMA, clip_obs=10.0)
     for key, X in (("actor", A), ("critic", C)):
         vn.obs_rms[key].mean, vn.obs_rms[key].var, vn.obs_rms[key].count = X.mean(0), X.var(0), len(X)
@@ -474,18 +486,18 @@ def cmd_bc(args):
             lv += loss_v.item() * len(idx)
         if epoch % 10 == 0 or epoch == args.epochs - 1:
             print(f"epoch {epoch}: actor mse {la / n:.5f}  value mse {lv / n:.4f}", flush=True)
-    model.save(str(out / "D_bc.zip"))
-    vn.save(str(out / "D_bc.vecnorm.pkl"))
+    model.save(str(out / f"{BC_COMBO}_bc.zip"))
+    vn.save(str(out / f"{BC_COMBO}_bc.vecnorm.pkl"))
 
-    # Gate: the clone alone, deterministic, on nominal episodes (sheet placement still randomized)
+    # Gate: the clone alone, deterministic, on the gate episodes (v1: nominal, placement randomized)
     params_np, stats = actor_params(model), obs_stats(vn)
-    jobs = [dict(combo="D", seed=BC_SEED + 10_000 + i, perturb={}, params=params_np, stats=stats)
+    jobs = [dict(combo=BC_COMBO, seed=BC_SEED + 10_000 + i, perturb=gate_perturb(i), params=params_np, stats=stats)
             for i in range(args.gate)]
     with mp.get_context("forkserver").Pool(args.workers) as pool:
         rows = pool.map(_episode, jobs)
     sr = np.mean([r["success"] for r in rows])
     (out / "gate.json").write_text(json.dumps(dict(success=sr, episodes=len(rows), git=git_sha())))
-    print(f"gate: cloned policy succeeds {sr:.2f} on {len(rows)} nominal episodes "
+    print(f"gate: cloned policy succeeds {sr:.2f} on {len(rows)} gate episodes "
           f"({'PASS' if sr >= 0.9 else 'FAIL'}, need 0.90)", flush=True)
 
 
@@ -520,7 +532,7 @@ def cmd_eval(args):
         if not (OUT / run / "done").exists():
             print(f"{run}: not finished, skipping", flush=True)
             continue
-        for name in ("combined_realistic", "combined_moderate"):
+        for name in EVAL_SETS:
             sr, n = run_eval(run, args.which, stage1_jobs(name), OUT / run / f"eval_{args.which}_{name}.jsonl",
                              args.workers)
             print(f"{run} {args.which} {name}: {sr:.3f} of {n}", flush=True)

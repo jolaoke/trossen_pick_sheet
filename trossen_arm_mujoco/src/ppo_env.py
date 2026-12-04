@@ -21,11 +21,16 @@ Randomization: with no ``options`` at reset, the env samples its own perturbatio
 current curriculum range (``set_scale``): each Stage 1 perturbation on with probability 0.7,
 10 % of episodes nominal, between MODERATE (scale 0) and TRAIN (scale 1). Passing
 ``options={"perturb": ...}`` (evaluation) uses those values instead.
+
+Protocol v2 (``SCOOP_PROTOCOL=v2`` or ``protocol="v2"``; docs/stage2_v2.md): combinations A (residual on
+C0), B (on C4), C (on C3), D (Cartesian through C1), E (full setpoints, cloned from C0), every base at
+its Stage 1 v2 gains, and training episodes drawn from REALISTIC v2 with no curriculum.
 """
 
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import gymnasium
@@ -53,7 +58,7 @@ FULL_ARM, FULL_GRIP = 0.10, 0.005  # rad, m from the measured position (D)
 
 NOMINAL = dict(table_dz=0.0, aim=0.0, hinge_scale=1.0, mu_tip_table=0.3, mu_paper_table=0.4, mu_tip_paper=0.4,
                young=4e9, kp_scale=1.0, frictionloss=0.1, q_noise=0.0, latency=0, closed_m=-2e-3, nudge_mm=0.0,
-               push_n=0.0)
+               push_n=0.0, f_scale=0.0, f_grav=0.0)
 # Stage 1's combined sets (scripts/stage1.py), and TRAIN: 1.3x REALISTIC around nominal, finger-paper
 # friction kept at REALISTIC (every controller fails at 0.15; above 0.6 is untested). Agreed 3 Dec 2026.
 MODERATE = dict(table_dz=(-1.5e-3, 1.5e-3), aim=(-3e-3, 3e-3), hinge_scale=(1.0, 1.5), mu_tip_table=(0.25, 0.45),
@@ -70,6 +75,24 @@ TRAIN = dict(table_dz=(-3.9e-3, 3.9e-3), aim=(-6.5e-3, 6.5e-3), hinge_scale=(1.0
              nudge_mm=(0, 5.2), push_n=(0, 6.5))
 CURRICULUM = [0.0, 1 / 3, 2 / 3, 1.0]  # range scale levels, MODERATE -> TRAIN
 TRAIN_SEED = 1_000_000  # training seeds never overlap Stage 1's evaluation seeds (< 400,000)
+
+# REALISTIC protocol, v2 (docs/stage1_v2.md, docs/stage2_v2.md): one distribution for tuning, PPO
+# training and evaluation. Every perturbation on in every episode, uniform within its range; no
+# curriculum. SCOOP_PROTOCOL=v2 selects it (workers inherit the environment variable).
+PROTOCOL = os.environ.get("SCOOP_PROTOCOL", "v1")
+REALISTIC_V2 = dict(table_dz=(-3e-3, 3e-3), aim=(-8e-3, 8e-3), mu_tip_table=(0.2, 0.6), mu_paper_table=(0.2, 0.6),
+                    mu_tip_paper=(0.2, 0.6), young=(2e9, 6e9), kp_scale=(0.7, 1.3), nudge_mm=(0, 4),
+                    f_scale=(-0.10, 0.10), f_grav=(-0.05, 0.05))
+V2_KEYS = list(REALISTIC_V2)
+V2_TUNED = ROOT / "results/stage1_v2/tuned_gains.json"
+V2_COMBOS = {
+    "A": dict(base="C0", kind="joint"),
+    "B": dict(base="C4", kind="joint"),
+    "C": dict(base="C3", kind="joint"),
+    "D": dict(base="C1", kind="cart"),
+    "E": dict(base="C0", kind="full"),
+}
+V2_TRAIN_SEED = 6_000_000  # v2 seed blocks are offset by 5,000,000 from v1's
 
 # Sensing added for PPO (the controllers don't use these signals)
 KP_NOISE_M = 0.0025  # wrist-camera keypoint noise
@@ -88,7 +111,15 @@ R_CRASH, R_DROP = -5.0, -3.0
 LIFTED_OFF_M = 0.005  # every sheet vertex this far above its resting height
 DROP_STEPS = 10  # no finger-paper contact for this many control steps after lift-off = dropped
 
+# The 14 Stage 1 perturbations, in the order the v1 critic sees them (later keys are not v1 inputs).
+V1_KEYS = list(PERTURB_KEYS)[:14]
+
 ACTOR_PARTS = ["hinge", "force", "keypoints"]  # inputs an ablation can remove from the actor
+
+
+def sample_v2_perturb(rng) -> dict:
+    """One REALISTIC v2 draw, the same form as stage1.sample_perturb (no integer keys in v2)."""
+    return {k: float(rng.uniform(lo, hi)) for k, (lo, hi) in REALISTIC_V2.items()}
 
 
 def load_gains(path=TUNED):
@@ -125,16 +156,22 @@ class PPOScoopEnv(gymnasium.Env):
     metadata = {"render_modes": []}
 
     def __init__(self, combo: str = "A", rank: int = 0, hide: tuple = (), force_signal: str = "effort",
-                 scale: float = 0.0, p_active: float = 0.7, p_nominal: float = 0.1, seed_base: int = TRAIN_SEED):
-        assert combo in COMBOS, combo
+                 scale: float = 0.0, p_active: float = 0.7, p_nominal: float = 0.1, seed_base: int | None = None,
+                 protocol: str | None = None):
+        self.protocol = protocol or PROTOCOL
+        assert self.protocol in ("v1", "v2"), self.protocol
+        combos = V2_COMBOS if self.protocol == "v2" else COMBOS
+        assert combo in combos, combo
         assert set(hide) <= set(ACTOR_PARTS), hide
-        self.combo, self.kind = combo, COMBOS[combo]["kind"]
+        self.combo, self.kind = combo, combos[combo]["kind"]
         self.hide = tuple(hide)
         self.env = ScoopEnv(force_signal=force_signal)
         self.scale, self.p_active, self.p_nominal = scale, p_active, p_nominal
+        if seed_base is None:
+            seed_base = V2_TRAIN_SEED if self.protocol == "v2" else TRAIN_SEED
         self.rng = np.random.default_rng([seed_base, rank])
-        gains = load_gains(COMBOS[combo].get("tuned", TUNED))
-        base = COMBOS[combo]["base"]
+        gains = load_gains(V2_TUNED if self.protocol == "v2" else combos[combo].get("tuned", TUNED))
+        base = combos[combo]["base"]
         self.ctrl = ResidualC1(**gains["C1"]) if self.kind == "cart" else make_controller(base, **gains.get(base, {}))
         self.bound = {"joint": np.r_[[JOINT_BOUND] * ARM_DOF, GRIP_BOUND],
                       "cart": np.r_[[CART_POS] * 3, [CART_ROT] * 3, GRIP_BOUND],
@@ -156,8 +193,12 @@ class PPOScoopEnv(gymnasium.Env):
         options = options or {}
         for _ in range(20):  # a placement the planner can't solve counts as a failure in Stage 1; skip it here
             s = int(self.rng.integers(2**31)) if seed is None else seed
-            p = options["perturb"] if "perturb" in options else sample_train_perturb(
-                self.rng, self.scale, self.p_active, self.p_nominal)
+            if "perturb" in options:
+                p = options["perturb"]
+            elif self.protocol == "v2":  # no curriculum: always the full REALISTIC v2 distribution
+                p = sample_v2_perturb(self.rng)
+            else:
+                p = sample_train_perturb(self.rng, self.scale, self.p_active, self.p_nominal)
             try:
                 self._reset_inner(s, p)
                 break
@@ -324,7 +365,7 @@ class PPOScoopEnv(gymnasium.Env):
         actor += [self.pi_prev, ph, [t_left], self.edge_obs]
         actor = np.concatenate(actor)
         parts, tip_table = self.contact
-        pert = np.array([self._pert_norm(k) for k in PERTURB_KEYS])
+        pert = np.array([self._pert_norm(k) for k in (V2_KEYS if self.protocol == "v2" else V1_KEYS)])
         critic = np.concatenate([
             actor, d.qpos[:ARM_DOF], m["kp_true"], [m["hinge_true"]], env.true_gripper_force(),
             *[np.r_[parts[k][0], parts[k][1]] for k in ("L", "tip", "prox")], [tip_table],
@@ -342,7 +383,7 @@ class PPOScoopEnv(gymnasium.Env):
     def _pert_norm(self, k):
         p = self.env.perturb
         v = self.env.placement["aim_m"] if k == "aim" else p.get(k, NOMINAL[k])
-        lo, hi = TRAIN[k]
+        lo, hi = (REALISTIC_V2 if self.protocol == "v2" else TRAIN)[k]
         return 0.0 if hi == lo else (2 * (v - lo) / (hi - lo) - 1)
 
     def _info(self, info=None):

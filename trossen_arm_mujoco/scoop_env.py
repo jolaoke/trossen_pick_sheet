@@ -84,6 +84,8 @@ PERTURB_KEYS = {
     "closed_m": "gripper closed command per carriage, m",
     "nudge_mm": "sheet kicked during the close by the speed that slides a free sheet this far, mm",
     "push_n": "force on link_6 for 0.3 s during the lift, N, random direction",
+    "f_scale": "effort signal only: scale error of the effort reading, which carries the gravity load (0 = exact)",
+    "f_grav": "effort signal only: error of the gravity model subtracted from it, fraction (0 = exact)",
 }
 CONTROL_HZ = 50.0  # = the reference's 20 ms sample spacing, so the baseline replays it exactly
 JOINT_LIMIT_MARGIN = np.deg2rad(5.0)
@@ -171,6 +173,8 @@ class ScoopEnv:
         unknown = set(p) - set(PERTURB_KEYS)
         if unknown:
             raise ValueError(f"unknown perturbations {sorted(unknown)}")
+        if self.force_signal != "effort" and ({"f_scale", "f_grav"} & set(p)):
+            raise ValueError("f_scale and f_grav model the effort reading; use force_signal='effort'")
         self.perturb = p
         m, d = self.model, self.data
         for k, v in self._nominal.items():  # plan on the nominal world
@@ -375,6 +379,12 @@ class ScoopEnv:
         d = self.data
         if self.force_signal == "effort":
             servo = d.actuator_force[:ARM_DOF]
+            s, g = self.perturb.get("f_scale", 0.0), self.perturb.get("f_grav", 0.0)
+            if s or g:
+                # A real motor's effort reading also carries the gravity load (here: gravcomp), and the
+                # estimate subtracts a gravity model: scale error s on the reading, model error g.
+                hold = d.qfrc_gravcomp[:ARM_DOF]
+                servo = (1.0 + s) * (servo + hold) - (1.0 + g) * hold
         else:
             e = d.ctrl[:ARM_DOF] - (d.qpos[:ARM_DOF] if q is None else q)
             servo = self.kp * e - self.kv * d.qvel[:ARM_DOF]
