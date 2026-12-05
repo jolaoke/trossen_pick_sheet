@@ -9,7 +9,9 @@ Same training and evaluation code as stage2.py, with these changes:
   2.5M), and a run still improving at 3M (best validation in its last two) continued to 5M;
 - seeds offset by 5,000,000 from v1: training 6,000,000+, E's warm start 6,500,000+, validation
   7,000,000+; E's gate on REALISTIC v2 episodes;
-- evaluation on Stage 1 v2's test set (results/stage1_v2/combined_realistic.jsonl, 400 episodes).
+- evaluation on Stage 1 v2's test set (results/stage1_v2/combined_realistic.jsonl, 400 episodes), with
+  the Stage 1 v2 audit (stage1_v2_audit.py) attached: each row carries the stored checks and the
+  audit's labels, in eval_<which>_<set>.audited.jsonl.
 
 Everything goes to results/stage2_v2/. Commands:
     S=trossen_arm_mujoco/scripts/stage2_v2.py
@@ -19,7 +21,7 @@ Everything goes to results/stage2_v2/. Commands:
     .venv/bin/python $S bc             # E's warm start (C0 demonstrations) and gate
     .venv/bin/python $S dagger         # DAgger rounds on E's clone until the teacher-relative gate passes
     .venv/bin/python $S train          # the queue, with continuation (resumes)
-    .venv/bin/python $S eval           # every finished run on the test set
+    .venv/bin/python $S eval           # every finished run on the test set, audited
 """
 
 from __future__ import annotations
@@ -219,6 +221,56 @@ def cmd_dagger(args):
     g.update(teacher=teacher, need=need)
     gate_path.write_text(json.dumps(g))
     print(f"gate {g['success']:.2f}, need {need:.2f}: {'PASS' if g['success'] >= need else 'FAIL'}", flush=True)
+
+
+# ---------------------------------------------------------------------------------- evaluation
+
+def _episode_audited(job):
+    """s2._episode with the Stage 1 v2 audit attached (stage1_v2_audit.py): the row also carries the
+    audit's per-episode data and its labels, so policies are scored the same way as C0-C4."""
+    from trossen_arm_mujoco.scripts import stage1_v2_audit as audit
+
+    key = (job["combo"], tuple(job.get("hide", ())))
+    if key not in s2._W:
+        env = s2._W[key] = s2.PPOScoopEnv(job["combo"], hide=job.get("hide", ()), force_signal=s2.FORCE_SIGNAL)
+        env.env.auditor = audit.Auditor(env.env)
+        inner = env._reset_inner
+
+        def reset_inner(seed, perturb=None):
+            inner(seed, perturb)
+            env.env.auditor.reset()
+        env._reset_inner = reset_inner
+    row = s2._episode(job)
+    if "error" not in row:
+        row["audit"] = s2._W[key].env.auditor.result()
+        row["geo"] = audit.labels(row["audit"])
+    return row
+
+
+def run_eval(run, which, jobs, path, workers):
+    """s2.run_eval with the audited episode; results go to eval_<which>_<set>.audited.jsonl."""
+    path = path.with_suffix(".audited.jsonl")
+    params, stats = s2.policy_of(run, which)
+    done = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            r = json.loads(line)
+            done[s2.job_key(r)] = r
+    todo = [j for j in jobs if s2.job_key(j) not in done]
+    full = [dict(j, combo=run[0], params=params, stats=stats) for j in todo]
+    with mp.get_context("forkserver").Pool(workers) as pool, path.open("a") as f:
+        for j, r in zip(todo, pool.imap(_episode_audited, full)):
+            r["tag"] = j.get("tag")
+            f.write(json.dumps(r, default=float) + "\n")
+            f.flush()
+            done[s2.job_key(r)] = r
+    rows = [done[s2.job_key(j)] for j in jobs]
+    geo = np.mean([r.get("geo", {}).get("success", False) for r in rows])
+    print(f"{run} {which}: audited {geo:.3f}", flush=True)
+    return float(np.mean([r["success"] for r in rows])), len(rows)
+
+
+s2.run_eval = run_eval
 
 
 # ---------------------------------------------------------------------------------- checks

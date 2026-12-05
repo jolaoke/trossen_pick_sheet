@@ -1,0 +1,922 @@
+[
+ {
+  "id": "clip001",
+  "ctrl": "C0",
+  "seed": 5300235,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": true,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": false,
+   "success": false
+  }
+ },
+ {
+  "id": "clip002",
+  "ctrl": "C0",
+  "seed": 5300378,
+  "kind": "agree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip003",
+  "ctrl": "C2",
+  "seed": 5300304,
+  "kind": "disagree",
+  "stored": {
+   "success": false,
+   "lifted": true,
+   "scooped": true,
+   "clamped": false
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": false,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": true
+  }
+ },
+ {
+  "id": "clip004",
+  "ctrl": "C3",
+  "seed": 5300238,
+  "kind": "disagree",
+  "stored": {
+   "success": false,
+   "lifted": true,
+   "scooped": true,
+   "clamped": false
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": false,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": true
+  }
+ },
+ {
+  "id": "clip005",
+  "ctrl": "C2",
+  "seed": 5300042,
+  "kind": "ambiguous",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": true
+  }
+ },
+ {
+  "id": "clip006",
+  "ctrl": "C0",
+  "seed": 5300256,
+  "kind": "agree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip007",
+  "ctrl": "C3",
+  "seed": 5300066,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip008",
+  "ctrl": "C2",
+  "seed": 5300144,
+  "kind": "agree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip009",
+  "ctrl": "C2",
+  "seed": 5300157,
+  "kind": "agree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip010",
+  "ctrl": "C3",
+  "seed": 5300240,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": true,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": false,
+   "success": false
+  }
+ },
+ {
+  "id": "clip011",
+  "ctrl": "C4",
+  "seed": 5300144,
+  "kind": "agree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip012",
+  "ctrl": "C3",
+  "seed": 5300133,
+  "kind": "disagree",
+  "stored": {
+   "success": false,
+   "lifted": true,
+   "scooped": false,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip013",
+  "ctrl": "C0",
+  "seed": 5300099,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip014",
+  "ctrl": "C4",
+  "seed": 5300317,
+  "kind": "disagree",
+  "stored": {
+   "success": false,
+   "lifted": true,
+   "scooped": false,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip015",
+  "ctrl": "C4",
+  "seed": 5300025,
+  "kind": "ambiguous",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": true
+  }
+ },
+ {
+  "id": "clip016",
+  "ctrl": "C4",
+  "seed": 5300012,
+  "kind": "agree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip017",
+  "ctrl": "C4",
+  "seed": 5300280,
+  "kind": "agree",
+  "stored": {
+   "success": false,
+   "lifted": false,
+   "scooped": true,
+   "clamped": false
+  },
+  "audit": {
+   "scooped": false,
+   "clamped": false,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": false,
+   "success": false
+  }
+ },
+ {
+  "id": "clip018",
+  "ctrl": "C3",
+  "seed": 5300217,
+  "kind": "agree",
+  "stored": {
+   "success": false,
+   "lifted": false,
+   "scooped": true,
+   "clamped": false
+  },
+  "audit": {
+   "scooped": false,
+   "clamped": false,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": false,
+   "success": false
+  }
+ },
+ {
+  "id": "clip019",
+  "ctrl": "C4",
+  "seed": 5300194,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip020",
+  "ctrl": "C0",
+  "seed": 5300243,
+  "kind": "disagree",
+  "stored": {
+   "success": false,
+   "lifted": true,
+   "scooped": true,
+   "clamped": false
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": false,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": true
+  }
+ },
+ {
+  "id": "clip021",
+  "ctrl": "C0",
+  "seed": 5300184,
+  "kind": "agree",
+  "stored": {
+   "success": false,
+   "lifted": false,
+   "scooped": true,
+   "clamped": false
+  },
+  "audit": {
+   "scooped": false,
+   "clamped": false,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": false,
+   "success": false
+  }
+ },
+ {
+  "id": "clip022",
+  "ctrl": "C3",
+  "seed": 5300079,
+  "kind": "ambiguous",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": true
+  }
+ },
+ {
+  "id": "clip023",
+  "ctrl": "C1",
+  "seed": 5300176,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": false,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": false,
+   "success": false
+  }
+ },
+ {
+  "id": "clip024",
+  "ctrl": "C4",
+  "seed": 5300300,
+  "kind": "disagree",
+  "stored": {
+   "success": false,
+   "lifted": true,
+   "scooped": false,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip025",
+  "ctrl": "C2",
+  "seed": 5300381,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": false,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": false,
+   "success": false
+  }
+ },
+ {
+  "id": "clip026",
+  "ctrl": "C1",
+  "seed": 5300096,
+  "kind": "agree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip027",
+  "ctrl": "C2",
+  "seed": 5300161,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip028",
+  "ctrl": "C1",
+  "seed": 5300112,
+  "kind": "ambiguous",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": true
+  }
+ },
+ {
+  "id": "clip029",
+  "ctrl": "C1",
+  "seed": 5300261,
+  "kind": "agree",
+  "stored": {
+   "success": false,
+   "lifted": true,
+   "scooped": true,
+   "clamped": false
+  },
+  "audit": {
+   "scooped": false,
+   "clamped": false,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": false,
+   "success": false
+  }
+ },
+ {
+  "id": "clip030",
+  "ctrl": "C0",
+  "seed": 5300202,
+  "kind": "disagree",
+  "stored": {
+   "success": false,
+   "lifted": true,
+   "scooped": true,
+   "clamped": false
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": false,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": true
+  }
+ },
+ {
+  "id": "clip031",
+  "ctrl": "C3",
+  "seed": 5300124,
+  "kind": "agree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip032",
+  "ctrl": "C0",
+  "seed": 5300210,
+  "kind": "ambiguous",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": true
+  }
+ },
+ {
+  "id": "clip033",
+  "ctrl": "C3",
+  "seed": 5300016,
+  "kind": "agree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip034",
+  "ctrl": "C1",
+  "seed": 5300273,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip035",
+  "ctrl": "C2",
+  "seed": 5300277,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip036",
+  "ctrl": "C1",
+  "seed": 5300134,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip037",
+  "ctrl": "C2",
+  "seed": 5300289,
+  "kind": "agree",
+  "stored": {
+   "success": false,
+   "lifted": false,
+   "scooped": true,
+   "clamped": false
+  },
+  "audit": {
+   "scooped": false,
+   "clamped": false,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": false,
+   "success": false
+  }
+ },
+ {
+  "id": "clip038",
+  "ctrl": "C4",
+  "seed": 5300019,
+  "kind": "disagree",
+  "stored": {
+   "success": false,
+   "lifted": true,
+   "scooped": true,
+   "clamped": false
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": false,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": true
+  }
+ },
+ {
+  "id": "clip039",
+  "ctrl": "C1",
+  "seed": 5300170,
+  "kind": "agree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": true,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": false,
+   "anchor_through": false,
+   "tip_through": false,
+   "success_strict": true,
+   "success": true
+  }
+ },
+ {
+  "id": "clip040",
+  "ctrl": "C1",
+  "seed": 5300061,
+  "kind": "disagree",
+  "stored": {
+   "success": true,
+   "lifted": true,
+   "scooped": true,
+   "clamped": true
+  },
+  "audit": {
+   "scooped": false,
+   "clamped": true,
+   "lifted": true,
+   "skewered": false,
+   "crossed": true,
+   "anchor_through": true,
+   "tip_through": false,
+   "success_strict": false,
+   "success": false
+  }
+ }
+]

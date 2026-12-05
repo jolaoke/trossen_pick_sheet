@@ -1,10 +1,11 @@
 # Stage 1, REALISTIC protocol (v2): controller-only test of C0–C4
 
-**Branch:** `mj4` · **Protocol agreed:** 4 Dec 2026 · **Status:** complete (4 Dec 2026, commit 251175d)
+**Branch:** `mj4` · **Protocol agreed:** 4 Dec 2026 · **Status:** complete (4 Dec 2026, commit 251175d); success checks audited 5 Dec 2026 (below)
 **Code:** [`scoop_env.py`](../trossen_arm_mujoco/scoop_env.py) (perturbation hooks, force-estimate error),
 [`src/scoop_controllers.py`](../trossen_arm_mujoco/src/scoop_controllers.py) (C0–C4),
 [`scripts/stage1_v2.py`](../trossen_arm_mujoco/scripts/stage1_v2.py) (v2 settings on top of
-[`scripts/stage1.py`](../trossen_arm_mujoco/scripts/stage1.py))
+[`scripts/stage1.py`](../trossen_arm_mujoco/scripts/stage1.py)),
+[`scripts/stage1_v2_audit.py`](../trossen_arm_mujoco/scripts/stage1_v2_audit.py) (audit of the success checks)
 **Data:** `results/stage1_v2/` · **Figures:** `docs/figures/stage1_v2/`
 **Next:** [Stage 2, REALISTIC protocol](stage2_v2.md) · **Perturbation sources:**
 [`literature_controllers_perturbations.md`](literature_controllers_perturbations.md)
@@ -147,6 +148,10 @@ v1 episodes, and the training and test samplers draw the same distribution.
 
 ### Summary
 
+> **Read with the audit below.** The success checks mislabel some episodes. Re-scored geometrically,
+> **C4 (99.5 %) is significantly better than C3 (96.2 %)**, and both stay about 35 points above C0–C2
+> (61–64 %). The numbers in this section are the stored checks, as run on 4 Dec.
+
 - **The two force controllers are tied, and both are about 30 points better than the others.**
   Test set (400 episodes each): **C3 92.0 %**, C4 90.3 %, C1 62.8 %, C2 61.0 %, C0 59.3 %. On the same
   episodes, 25 succeeded only with C3 and 18 only with C4 (paired p = 0.36). The bar for Stage 2 v2 is
@@ -220,9 +225,87 @@ C0 and C1 don't read the force estimate, so the two force-error rows can't affec
 but, at its tuned stiffness, isn't affected. Figures: `docs/figures/stage1_v2/oat_success.png` and
 `combined_success.png`; numbers in `results/stage1_v2/summary.json`.
 
+### Audit of the success checks (5 Dec)
+
+**Why.** The failure videos (`stage1_v2_videos.py`) showed episodes labelled wrongly in both
+directions:
+- **False scoops.** In C0–C2 the tip slides over the *top* of the sheet, yet the check credits a scoop.
+  The tip sinks past the sheet's mid-plane, the contact normal flips, and the "under the sheet" test
+  (force > 5 mN, normal z < −0.3, for 0.05 s) passes.
+- **False failures.** In C3 and C4, good scoop-and-clamp grasps are labelled failures. Either the tip
+  was under the sheet with less than 5 mN, or the anchor fingertip slid *through* the sheet during the
+  close. The pass-through is a limit of the flex contact model (1 mm radius, 14.3 mm mesh). Halving the
+  timestep to 1 ms didn't remove it.
+
+**How.** [`stage1_v2_audit.py`](../trossen_arm_mujoco/scripts/stage1_v2_audit.py) replays all 2,000
+test episodes; every replay reproduced its stored checks. It re-scores each episode from geometry
+instead of contact normals:
+- **Side of the sheet:** which side each finger is on, relative to the sheet's top face as it bends.
+- **Scooped:** the tip touches the underside for ≥ 0.05 s.
+- **Clamped:** the fingers are on opposite sides for ≥ 80 % of the hold.
+- **Lifted:** the whole sheet is above the table, with no sheet–table contact, the sheet stays with
+  the gripper, and the fingers (not the housing) carry it.
+- **Skewered:** a finger deeper than 1.5 mm for over half of the hold.
+- **Pass-through:** a fingertip centre crosses the sheet more than 3 mm inside its edge and goes
+  ≥ 1 mm beyond it.
+
+Every label is also computed at three thresholds each, giving 243 combinations.
+
+**Pass-through rule**, decided before the run:
+- **Headline:** an anchor pass-through still counts as a success if the rest of the grasp succeeds.
+  With real paper the anchor would have stayed on top and pressed the sheet into the same grasp.
+- **Strict:** any pass-through fails.
+- A distal tip pushed through the sheet is never a scoop.
+
+**One change after the run.** A flag for "underside contact within 0.2 s of a deep tip contact" was
+meant to catch the tip pushing through the sheet. In 8 of 8 flagged episodes reviewed visually, it was
+the sheet's edge riding up over the tip's wedge. It no longer fails the scoop and is reported only.
+Before this change C0–C2 read 52–54 %; the order of C4/C3 over C0–C2 was the same.
+
+| Controller | Stored | Audited (headline, 95 % CI) | Range over 243 threshold settings | Strict |
+|---|---|---|---|---|
+| **C4** | 90.2 % | **99.5 %** (98.2–99.9) | 87.2–99.5 % | 84.0 % |
+| C3 | 92.0 % | 96.2 % (93.9–97.7) | 79.0–98.0 % | 75.2 % |
+| C0 | 59.2 % | 64.2 % (59.4–68.8) | 58.2–64.8 % | 47.0 % |
+| C2 | 61.0 % | 62.0 % (57.2–66.6) | 53.2–64.2 % | 42.2 % |
+| C1 | 62.8 % | 61.0 % (56.1–65.7) | 53.0–64.8 % | 44.0 % |
+
+The stored percentages are 400-episode rates; C4's 361/400 is 90.25 %, shown as 90.3 % in the tables
+above.
+
+- **C4 overtakes C3.**
+
+  | Scoring | Only C3 succeeds | Only C4 succeeds | Paired p |
+  |---|---|---|---|
+  | Headline | 0 | 13 | 0.0002 |
+  | Strict | 16 | 51 | 2 × 10⁻⁵ |
+
+  37 of C4's stored failures are good grasps:
+  - 20 had the tip under the sheet with less than 5 mN;
+  - 17 were anchor pass-throughs.
+- **C3/C4 against C0–C2 is unchanged:** p < 10⁻²⁶ under every scoring.
+- **The C0–C2 false scoops are real but rarely decide success.** 84–94 stored scoops per controller
+  are not confirmed. Nearly all of those episodes fail the clamp or lift anyway, so the rates move by
+  under 5 points.
+- **The order among C0–C2 is not stable.** C1 and C2 swap between headline and strict, and none of
+  the differences is clearly significant.
+- **Anchor pass-through is common:** 62–85 episodes per controller (16–21 %). This is why strict is
+  lower everywhere.
+- **Likely remaining bias against C0–C3.** The 1.5 mm skewer threshold catches some firm clamps
+  (they read 0 at 2 mm), and the 0.05 s underside minimum rejects some short scoops. With a 2 mm
+  threshold and no minimum, the counts are C0 260, C1 263, C2 261, C3 392, C4 398 of 400. The ranking
+  is unchanged.
+- **Not audited:** the one-at-a-time sweeps and the tuning rounds. They use the stored checks.
+
+Outputs are in `results/stage1_v2/audit/`:
+- `report.md` and `report.json`;
+- `clips/`: 40 blind clips to label in `clips/labels.csv`, with the answer key in `clips_key.json`.
+
 ### What this means for Stage 2 v2
 
-- The bar is **C3, 92.0 %** on the test set.
+- **Under the audit, the bar is C4, 99.5 %** (strict: C4, 84.0 %). It was planned as C3, 92.0 %, under
+  the stored checks. Stage 2 v2 reports all three scorings.
+- The bar under the stored checks is **C3, 92.0 %** on the test set.
 - B (residual on C4) and C (residual on C3) start from bases that are already near the bar; A and D
   start about 30 points below it.
 - E's warm start clones C0, which succeeds about 55–59 % on this distribution, so E's gate can't be
@@ -237,4 +320,9 @@ S=trossen_arm_mujoco/scripts/stage1_v2.py
 .venv/bin/python $S combined               # the 400-episode test set
 .venv/bin/python $S oat                    # one at a time
 .venv/bin/python $S report                 # summary.json and the figures
+A=trossen_arm_mujoco/scripts/stage1_v2_audit.py
+.venv/bin/python $A run --workers 24       # replay and re-score the test set (about 50 min)
+.venv/bin/python $A report                 # report.md / report.json
+.venv/bin/python $A clips --n 8            # blind clips for hand labelling
+.venv/bin/python trossen_arm_mujoco/scripts/stage1_v2_videos.py   # each controller's typical failure
 ```

@@ -1,12 +1,13 @@
 # Stage 2, REALISTIC protocol (v2): PPO combinations A–E
 
-**Branch:** `mj4` · **Protocol agreed:** 4 Dec 2026 · **Status:** running (A–D, then E)
+**Branch:** `mj4` · **Protocol agreed:** 4 Dec 2026 · **Status:** A–D complete and evaluated (5 Dec 2026); E on hold
 **Builds on:** [Stage 1, REALISTIC protocol](stage1_v2.md) (tuned gains, the best controller,
 the test set) and [Stage 0](stage0.md) (environment, baseline)
-**Code (written, not yet run):** [`src/ppo_env.py`](../trossen_arm_mujoco/src/ppo_env.py) (environment, reward,
+**Code:** [`src/ppo_env.py`](../trossen_arm_mujoco/src/ppo_env.py) (environment, reward,
 combinations; v2 mode), [`src/ppo_policy.py`](../trossen_arm_mujoco/src/ppo_policy.py) (asymmetric
 actor-critic), [`scripts/stage2_v2.py`](../trossen_arm_mujoco/scripts/stage2_v2.py) (v2 settings on top of
-[`scripts/stage2.py`](../trossen_arm_mujoco/scripts/stage2.py))
+[`scripts/stage2.py`](../trossen_arm_mujoco/scripts/stage2.py)),
+[`scripts/stage2_v2_summary.py`](../trossen_arm_mujoco/scripts/stage2_v2_summary.py) (stored vs audited results)
 **Data:** `results/stage2_v2/`
 
 This is a standalone run of Stage 2 under the REALISTIC protocol: **PPO trains on the same
@@ -237,9 +238,66 @@ hasn't been checked beyond the 50 gate episodes. E1–E3 are queued after the A�
 **A–D launched 18:27** with `results/stage2_v2_chain_AD.sh` (queue A1 B1 C1 D1, A2 … D3, then
 evaluation; log `results/stage2_v2/train.log`). E1–E3 follow once E's warm start passes.
 
+**A–D training finished 5 Dec, 10:46.** Every run stopped early: 11 at 2.5M steps, and A3 at
+2.75M. None needed continuing. Best validation success (50 episodes, stored checks):
+
+| | Seed 1 | Seed 2 | Seed 3 |
+|---|---|---|---|
+| A | 0.90 | 0.94 | 0.88 |
+| B | 0.90 | 0.94 | 0.92 |
+| C | 0.92 | 0.88 | 0.92 |
+| D | 0.82 | 0.92 | 0.86 |
+
+**Stage 2 paused for the audit.** The automatic evaluation and E's queue were stopped. Stage 1 v2's
+success checks were audited first (see [`stage1_v2.md`](stage1_v2.md), "Audit of the success
+checks"). The evaluation then ran with that audit attached: `stage2_v2.py eval` scores every episode
+with the stored checks and with the audit's labels in one pass.
+
+Two checks passed before the evaluation:
+- with the audit attached, policy episodes are identical (success, return, length);
+- with zero residual, B and C get exactly Stage 1's audit labels for C4 and C3 (12/12).
+
+**A–D evaluation:** 5 Dec, 12:08–14:12. One D3 episode (5300389) went numerically unstable and fails
+under every scoring.
+
 ## Results
 
-Not run yet.
+Each run's best-validation checkpoint on Stage 1 v2's 400-episode test set, deterministic. Pooled
+over 3 seeds, that is 1,200 episodes per combination; paired tests compare the same episodes. Each
+scoring has its own bar: the best controller under that scoring. Full table, with per-seed rates and
+the tests against each base: `results/stage2_v2/eval_audited_summary.md`.
+
+| Combination (base) | Stored (bar C3 92.0 %) | Audited, headline (bar C4 99.5 %) | Strict (bar C4 84.0 %) |
+|---|---|---|---|
+| A (C0) | 90.7 % (89.0 / 92.2 / 90.8) | 98.7 % | 77.8 % |
+| B (C4) | 90.2 % (90.2 / 90.0 / 90.2) | 99.6 % | 83.2 % |
+| C (C3) | 91.2 % (91.2 / 90.8 / 91.8) | 97.2 % | 74.3 % |
+| D (C1) | 84.7 % (82.2 / 88.2 / 83.5) | 90.2 % | 64.4 % |
+
+The per-seed rates in brackets are, in order, seed 1 / seed 2 / seed 3.
+
+- **No combination beats the bar under any scoring, so the controller is the solution.** That is C4
+  under the audit, or C3 under the stored checks.
+  - Under the stored checks, A, B and C are within 2 points of C3, and none is significantly
+    different (p ≥ 0.07).
+  - Under the audit, B ties C4 at its own level (3 / 2 discordant episodes, p = 1). A, C and D are
+    significantly below C4.
+- **PPO lifts the weak bases to near the bar.** On the same episodes, audited:
+  - A over C0: 413 episodes only A succeeds, 0 only C0.
+  - D over C1: 353 to 3.
+
+  So a residual policy recovers about 35 points that the position-only bases lose.
+- **PPO adds little to the strong bases.**
+  - B equals C4 under every scoring.
+  - C is slightly above C3 under the audit (20 / 8, p = 0.04), but not under stored or strict
+    (p ≥ 0.3).
+- **Seeds are consistent for A, B and C, and spread for D** (82–88 % stored).
+- **Caveat: training used the stored checks.** The reward's scoop, clamp and success terms, and the
+  validation that picked the checkpoints and stopped training, all used them. The policies were
+  therefore trained against the same labelling errors the audit found, such as no credit for anchor
+  pass-through grasps. They are scored here with the audit but were not trained with it.
+
+E is on hold, so the comparison above covers A–D only.
 
 ## Commands
 
@@ -251,7 +309,8 @@ S=trossen_arm_mujoco/scripts/stage2_v2.py
 .venv/bin/python $S check_dist              # training draws come from exactly the test distribution
 .venv/bin/python $S bc                      # E's warm start and gate
 .venv/bin/python $S train                   # A1..E3, with continuation (resumes)
-.venv/bin/python $S eval                    # every finished run on the test set
+.venv/bin/python $S eval                    # every finished run on the test set, with the Stage 1 v2 audit
+.venv/bin/python trossen_arm_mujoco/scripts/stage2_v2_summary.py   # stored / audited / strict table
 ```
 
 **How v2 is selected in code:** `stage2_v2.py` sets `SCOOP_PROTOCOL=v2` before importing anything;
