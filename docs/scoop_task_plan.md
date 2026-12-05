@@ -12,7 +12,8 @@
 > scooped (the tip goes under the sheet during the close) and clamped (paper forces along the
 > closing direction from both sides). 50/50 in the pose sweep. This replaces the 85° choice of
 > §3.4, which only trapped the sheet, and the original 30 mm, perpendicular, 0.5 m definition
-> below, which is kept for the analysis it produced. The task lives in
+> below. §1 was recomputed for this task on 4 Dec 2026; §2 and §3.2 still describe the original
+> one. The task lives in
 > [`config/scoop_task.json`](../trossen_arm_mujoco/config/scoop_task.json); the fingertip–table
 > friction is set in the scene.
 
@@ -24,10 +25,13 @@ on the edge**. The opening is capped at **30 mm**, so the **left finger** rests 
 it. Closing the gripper slides the compliant finger under the edge and pinches the sheet against
 the left finger. Then lift the sheet 0.5 m off the table.
 
-The figures and numbers in §1–2 come from
-[`task_space_analysis.py`](../trossen_arm_mujoco/scripts/task_space_analysis.py), and those in §3
-from [`scoop_trajectories.py`](../trossen_arm_mujoco/scripts/scoop_trajectories.py). Rerun them to
-regenerate everything (about 2 and 3 minutes):
+The figures and numbers in §1 were **recomputed on 4 Dec 2026 for the configured task** (80°
+approach, 34 mm per carriage, lift to 200 mm) by
+[`task_space_analysis.py`](../trossen_arm_mujoco/scripts/task_space_analysis.py); the versions for
+the original task (perpendicular pinch, 30 mm opening, 0.5 m lift) are in git history before that
+date. §3.2's figures still come from
+[`scoop_trajectories.py`](../trossen_arm_mujoco/scripts/scoop_trajectories.py) and the original
+task. Rerun with (about 5 and 3 minutes):
 
 ```bash
 MUJOCO_GL=egl .venv/bin/python trossen_arm_mujoco/scripts/task_space_analysis.py
@@ -37,12 +41,12 @@ MUJOCO_GL=egl .venv/bin/python trossen_arm_mujoco/scripts/scoop_trajectories.py
 Raw numbers are in [`figures/summary.json`](figures/summary.json) and
 [`figures/trajectories_summary.json`](figures/trajectories_summary.json).
 
-![Scoop and lift poses found by the IK + validity pipeline](figures/scene_poses.png)
+![Grasp and lift poses of the nominal plan](figures/scene_poses.png)
 
-*Left: the side-pinch pose at the middle of the right edge. Middle: close-up from the far side of
-the table, so the right edge is on the left of the image. The compliant finger is on the table
-outside the edge and the left finger is on the paper. Right: the lift pose, 0.5 m up with the
-gripper level.*
+*Left: the grasp pose of the nominal plan (sheet centred, no aiming error), with the compliant
+fingertip pressed into the table outside the edge. Middle: close-up. Right: the top of the lift,
+`ee_site` at 200 mm with the gripper turned 40 % of the way to level (kinematics only; the sheet is
+not simulated in these renders).*
 
 ---
 
@@ -60,102 +64,96 @@ $$\mathcal{C} = \underbrace{[q_0,\dots,q_5]}_{\text{arm}} \times \underbrace{g}_
 | q3 wrist pitch | −y | ±90° | 100 / 5 / 7 N·m |
 | q4 wrist yaw | −z | ±90° | 50 / 5 / 7 N·m |
 | q5 wrist roll | x | ±180° | 50 / 5 / 7 N·m |
-| g gripper | slide | joint 0 … 44 mm per carriage (mirrored); **actuator capped at 15.6 mm** = 30 mm between the finger inner faces | 1000 / 50 / 400 N |
+| g gripper | slide | joint 0 … 44 mm per carriage (mirrored). The XML caps the actuator at −2 … 15.6 mm; `ScoopEnv` widens the cap to the task's **34 mm** (67 mm between the finger faces), and the task closes to **−2 mm** | 1000 / 50 / 400 N |
 | θ_f compliant distal finger | hinge | 0 … 80°, **unactuated** (k = 0.0036 N·m/rad) | — |
 
-The controllable space is the 7 actuated position setpoints. θ_f is a passive state that the
-policy can only observe; it is the part of the hand that deflects as it slides under the paper.
-The valid subset 𝒞_free excludes self-collision, non-finger contact with the table, and
-near-singular configurations (§2).
+The controllable space is the 7 actuated position setpoints. θ_f is a passive state that the policy
+can only observe; it bends about 50° when the fingertip is pressed 11 mm into the table at the
+grasp. The valid subset 𝒞_free excludes self-collision, non-finger contact with the table, and
+near-singular configurations (§2.1). Every episode starts at the home configuration (q = 0).
 
 ![Joint space](figures/joint_space.png)
 
-*(a) Each joint's range, shaded by the fraction of uniform samples that are valid at that value.
-q4 near ±90° is almost never valid: that is the wrist singularity, where the q5 axis lines up with
-the q3 axis. (b) A 2-D slice through q1–q2 with the wrist held at the scoop pose's setting
-(q0 = −0.17, q3 = −0.89, q4 = 0, q5 = −0.17); the star is that pose. A nearly closed elbow
-(q2 ≲ 0.2 rad) self-collides, and leaning the shoulder further forward than the pinch pose puts
-the forearm or wrist on the table, so the pinch sits about 0.3 rad of q1 from that boundary. The
-yellow diagonal band is a singular surface. It splits the slice into two valid regions, and only the
-right-hand one contains the pinch (this matters for trajectories, §3). (c) The smallest singular
-value of the scaled Jacobian. Of 60 000 uniform
-samples, 58.5 % are valid, 7.3 % self-collide, 17.2 % put a non-finger link on the table, and
-17.0 % are near-singular.*
+*(a) Each joint's range, shaded by the fraction of uniform samples that are valid at that value,
+with the gripper open at the task's 34 mm per carriage. q4 near ±90° is almost never valid: that is
+the wrist singularity. (b) A 2-D slice through q1–q2 with the other joints held at the nominal grasp
+pose (q0 = −0.20, q3 = −0.89, q4 = −0.17, q5 = −0.20; the star). A nearly closed elbow
+(q2 ≲ 0.2–0.5 rad) self-collides; leaning the shoulder further forward puts a non-finger link on the
+table, and the grasp sits about 0.2 rad of q1 inside that boundary. The yellow band is a singular
+surface; the grasp is on its right-hand side, the same side as home. (c) The smallest singular value
+of the scaled Jacobian. Of 60 000 uniform samples, **57.6 % are valid**, 7.3 % self-collide, 18.3 %
+put a non-finger link on the table and 16.9 % are near-singular. (At the original 30 mm opening:
+58.5 %, 7.3 %, 17.2 %, 17.0 %; the wider opening costs about 1 % to table contact.)*
 
 ### 1.2 Workspace
 
-The workspace is the set of end-effector positions (`ee_site`, at the fingertip) reachable by a
-**valid** configuration. Its maximum horizontal reach is 0.76 m and its maximum height is 0.84 m.
-The task only uses the part above the tabletop near the sheet, plus the column above the sheet up
-to z ≈ 0.55 m.
+The workspace is the set of `ee_site` positions (midway between the fingertips) reachable by a
+**valid** configuration: maximum horizontal reach 0.76 m, maximum height 0.84 m. The task uses a
+small part of it. The grasp puts `ee_site` at (0.301, −0.028, −0.005) m: 22 mm inside the sheet's
+right edge, because the compliant fingertip lands 12 mm outside the edge at an 80° approach, and
+5 mm below the table surface, because the fingertip is pressed 11 mm into it. The lift is a
+vertical column from there to `ee_site` at 200 mm.
 
 ![Workspace](figures/workspace.png)
 
-*(a) Top view of valid EE positions; the paper is the small square, the scooped right edge is
-red, and the star is the side-pinch point. (b) Side view through the plane of the right edge
-(y = −0.05 ± 0.03 m). (c) Cross-section across the edge at x = 0.30 ± 0.03 m, seen from the base.
-In both (b) and (c) the lift column (red arrow) from the pinch point to +0.5 m stays inside the
-sampled workspace, and the lift target sits below the top of the workspace (about 0.84 m), so
-the lift is not at the edge of reach. Points below z = 0 in (b) lie behind the table's back edge,
-where no table is in the way.*
+*(a) Top view of valid EE positions, with the planned `ee_site` path from home and the grasp point
+(star). (b) Side view through the grasp point's y. (c) Cross-section across the edge at the grasp
+point's x, seen from the base. The lift column to 200 mm (dashed line) is well inside the sampled
+workspace and about 0.64 m below its top, so the lift is far from the edge of reach. The path's
+curved part is the joint-space approach from home; the straight vertical part is the descent, peel
+and lift.*
 
 ### 1.3 Task space
 
-The task is not specified as an arbitrary SE(3) pose. It is specified by a small set of
-**task coordinates** that map onto an EE pose and a gripper setpoint:
+The task is specified by a small set of **task coordinates**, which the scripted planner
+(`plan_scoop`, §3) turns into a grasp pose, a lift and a gripper schedule. Values from
+[`config/scoop_task.json`](../trossen_arm_mujoco/config/scoop_task.json):
 
-| Symbol | Meaning | Nominal | Range explored |
+| Symbol | Meaning | Nominal | Varied in the experiments |
 |---|---|---|---|
-| x_e | Contact point along the right edge (y = −0.05) | 0.30 (middle) | 0.15 … 0.45 m |
-| h | Fingertip clearance above the table | 3 mm | — |
-| pitch | Tilt about world y. 90° = pointing straight down; lower = fingertips away from the base | 90° | 45 … 135° |
-| β | Lean about the edge (world x). Positive = fingertips angled in under the paper | 0° | −45 … 45° |
-| ψ | Yaw of the finger-opening axis away from the edge normal | 0° | — |
-| g | Gripper opening between the finger inner faces, centred on `ee_site` | 30 mm (cap) → closed | — |
-| Δz, pitch(z) | Lift height and the gripper pitch along the way | 0 → 0.5 m, 90° → 0° | map in (d) |
+| α | Approach angle: finger axis below horizontal (90° = straight down), leaning about the edge with the compliant fingertip leading | **80°** | — |
+| g_open | Opening per carriage before the close | **34 mm** | — |
+| d_out | Where the unbent compliant fingertip lands, outside the sheet's right edge | **12 mm** | aiming error: ±2 mm (task), ±8 mm (REALISTIC v2), ±5 mm (v1 REALISTIC) |
+| d_press | Fingertip's lowest point commanded below the table (gives the 50° bend) | **11.0 mm** | table height ±3 mm (REALISTIC) changes the real press |
+| g_closed | Gripper closed command per carriage | **−2 mm** | −3 … −1 mm in v1 REALISTIC only |
+| Δz_close | Arm lowered while closing: half the fingertip's rise along the tilted closing axis | 0.5 × 34 mm × sin 10° ≈ 3 mm | — |
+| Sheet placement | Shift along the edge, yaw | ±10 mm, ±5° | the same in every protocol |
+| z_lift | `ee_site` height at the top of the lift | **200 mm** | — |
+| Lift orientation | slerp from the grasp orientation toward level, in proportion to height, reaching level at 0.5 m | 40 % at 200 mm: finger angle 80° → 53° | — |
+| t_hold | Hold at the top | **1 s** | — |
 
-The EE target is `R = Rz(ψ)·Rx(β)·Ry(pitch)`, with `ee_site` at (x_e, −0.05, h). `ee_site` sits
-midway between the fingertips (within 0.6 mm), so this puts the gripper's centre on the edge. With
-pitch = 90°, the fingers point down and the opening axis lies along world +y. That puts the
-compliant (right) finger 15 mm outside the edge on the table and the left finger 15 mm inside it
-on the paper.
-
-The task runs in four phases:
-1. **Approach** to a pre-pinch pose a few centimetres above the edge.
-2. **Descend** until both fingertips touch: the left finger on the paper, the right finger on the
-   table.
-3. **Close** g while keeping light downward force. The compliant finger slides along the table,
-   its distal hinge deflects, and it slips under the edge, pinching the sheet against the left
-   finger.
-4. **Lift** 0.5 m, rotating the gripper toward level on the way up.
+Success is scored on the physics, not on the plan: lifted (both fingers ≥ 0.02 N throughout the
+hold), scooped (the tip goes under the sheet during the close) and clamped (paper forces along the
+closing direction from both sides).
 
 ![Task space](figures/task_space.png)
 
-*(a) The task coordinates, looking from the base. (b) Feasibility of the pinch pose (IK converged
-**and** the solution is valid) along the right edge, by lean β, with pitch at 90°. (c) Tilt tolerance
-around perpendicular (the star) at the middle of the edge. (d) Valid gripper pitches by height
-above the grasp, with a linear pitch schedule that the IK tracked continuously from the grasp to
-0.5 m. The two isolated valid cells near 75° are a different arm configuration that the continuous
-lift can't reach.*
+*(a) The nominal plan sample by sample: distance from singularity (σ_min), finger angle and
+`ee_site` height. (b) Whether the scripted planner finds a complete plan (every IK along it) by
+sheet shift along the edge and approach angle. (c) The same by sheet yaw and aiming error.
+(d) Lift: validity of `ee_site` heights above the table, at the grasp point's x and y, against the orientation along the
+planner's slerp from the grasp orientation (left) to level (right), with the planned lift.*
 
 **What the analysis shows:**
 
-1. **The perpendicular pinch is feasible along the whole right edge.** Every contact point from
-   x = 0.15 to 0.45 m is valid at pitch 90°, β = 0, which covers the paper's span with margin.
-   That leaves room to randomize the sheet's position along x.
-2. **There is a wide tolerance around perpendicular.** At the middle of the edge, pitch is valid
-   from 45° to 120° and lean from −37.5° to +37.5°. Past about ±40°, the outer finger carriage or
-   wrist reaches the table. Tilting in both directions at once shrinks the region, as figure (c)
-   shows. "Ideally perpendicular" can therefore be a soft target, such as a reward term or
-   controller setpoint, rather than a hard constraint.
-3. **The lift requires re-orientation.** Pointing straight down, the gripper only stays valid up to
-   about 0.15 m above the grasp. The higher it goes, the closer to level it must be: about 45° at
-   0.4 m and 15° or less at 0.5 m. A linear schedule, 90° at the grasp to 0° at 0.5 m, is valid at
-   every step when the IK tracks it continuously from the grasp. The lift phase should therefore
-   rotate the pinch line while climbing, with the sheet hanging from the pinch.
-4. **The gripper housing is no longer a constraint.** In the previous near-edge task, `link_6`'s
-   ±9.4 cm collision box forced an attack angle of at least 30°. With the fingers pointing down,
-   that box sits well above the table.
+1. **The nominal plan is valid at every 20 ms sample** (no self-collision, no non-finger table
+   contact, never near-singular, with the gripper at its planned opening). σ_min is lowest at the
+   start of the approach from home, 0.033 m (threshold 0.02 m), and ≥ 0.081 m from the descent on.
+2. **The planner is feasible far beyond the ranges used.** It finds a complete plan for every sheet
+   shift from −30 to +30 mm at every approach angle from 55° to 90°, and for every yaw from −10° to
+   +10° with aiming errors from −14 to +17 mm (task: ±10 mm, ±5°; REALISTIC v2: ±8 mm). Consistent
+   with this, none of the 2,000 Stage 1 v2 test episodes failed to plan. Kinematics is not what
+   limits the task; contact is (Stage 1).
+3. **The lift needs the partial re-orientation.** At the grasp orientation (80°), valid poses reach
+   only 175 mm above the table; at 200 mm the gripper must turn at least to about 78°, and higher up
+   it must turn further toward level (about 60° at 0.3 m, 45° at 0.4 m). The planner's slerp, 40 % of
+   the way to level at 200 mm (53°), stays inside the valid band all the way up, with margin on both
+   sides.
+4. **The lift is straight.** The peel and lift are Cartesian: `ee_site` moves 0.04 mm in x and
+   0.01 mm in y over the climb to 200 mm, so the sheet isn't dragged sideways while it peels.
+5. **The gripper housing is not a constraint at 80°.** As in the original analysis, the link_6
+   collision box stays above the table at this approach; the pose sweep found the housing reaches
+   the table only below about 46°.
 
 ---
 
@@ -175,7 +173,7 @@ Each check runs `mj_kinematics` + `mj_collision` with the gripper at the command
 The singularity check matters only where the controller works in task space: descending,
 closing, and lifting the sheet. In the free-space approach, joint-space motion through a
 singularity is harmless for position servos, so a trajectory can apply the check per phase
-(§3.3).
+(§3.2).
 
 A pose that will be **tracked**, not just reached, must also have a valid **path** to it. Interpolate
 in joint space (or slerp + lerp in SE(3) followed by IK) and run the same checks every ~1 cm or
@@ -215,8 +213,9 @@ example, it is the wrist hitting the table when the gripper leans outward.
    The weakness is that they rarely land on the exact scoop orientation.
 2. **Task-parameterized sampling + IK.** Sample the task coordinates from the feasible ranges
    found above: x_e along the right edge, pitch around 90° (e.g. ±15°), β ∈ [−15°, 30°],
-   a small offset of the centre from the edge (±3 mm), h ∈ [0, 5] mm, and g ≤ 30 mm. For the lift, sample Δz ∈ [0, 0.5] m with the pitch inside the
-   valid band of figure (d). Convert to an EE pose, solve multi-start IK, then validate. This
+   a small offset of the centre from the edge (±3 mm), h ∈ [0, 5] mm, and g ≤ 30 mm (original task;
+   the configured task's grasp is fixed by §1.3's coordinates). For the lift, sample heights up to
+   the 200 mm target with the orientation inside the valid band of figure 1.3(d). Convert to an EE pose, solve multi-start IK, then validate. This
    produces exactly the poses the task needs: pre-pinch, contact, grasp, and lift **waypoints**,
    plus **goal poses** for goal-conditioned PPO. It is also where the curriculum lives. Start with
    the edge pre-lifted (or the compliant finger already under it), then move toward a flat sheet.
@@ -232,117 +231,85 @@ example, it is the wrist hitting the table when the gripper leans outward.
 ## 3. Trajectory generation
 
 §2 gives valid **keyposes**. A trajectory connects them in time and is what the position actuators
-actually track: q_ref(t) for the six arm joints plus g_ref(t) for the gripper. Every method below
-produces the same output and goes through the same phases:
+track: q_ref(t) for the six arm joints plus g_ref(t) for the gripper, sampled every 20 ms (50 Hz).
 
-| Phase | From → to | Duration | What matters |
+**One method throughout.** Every experiment on this branch (Stage 0, Stage 1 v1 and v2, Stage 2 v1
+and v2) uses the same scripted planner, `plan_scoop` in
+[`src/scoop_planner.py`](../trossen_arm_mujoco/src/scoop_planner.py). **The trajectory-generation
+method was not varied in any experiment.** Controllers C0–C4 follow its reference (C0 replays it,
+C1–C4 track it with their own outer loops), PPO combinations A–D add a bounded residual to a
+controller that follows it, and E is warm-started by cloning it. The results are therefore
+conditional on this reference; §3.3 lists what was not tested.
+
+### 3.1 The trajectory used
+
+A hybrid of joint-space and Cartesian segments, re-planned at every reset for the placed sheet
+(about 0.17 s), always from home. Durations from
+[`config/scoop_task.json`](../trossen_arm_mujoco/config/scoop_task.json); the nominal plan is
+16.8 s long.
+
+| Phase (code label) | Segment | Generation | Duration |
 |---|---|---|---|
-| Approach | start → pre-pinch, 6 cm above the edge, pointing down | 2.5 s | Free space: stay valid, arrive in the right orientation |
-| Descend | pre-pinch → pinch, fingertips at the table | 1.5 s | Straight down, perpendicular, no sideways drift |
-| Close | gripper 30 mm → 0 (+0.3 s settle) | 1.3 s | Arm held still |
-| Lift | pinch → +0.5 m, gripper rotating from pointing down to level | 3.0 s | Peel the edge up first, stay valid with the sheet |
-| Hold | — | 1.0 s | — |
+| approach | home → pre-grasp, 5 cm back along the finger axis from the grasp pose | joint-space, minimum-jerk (10τ³ − 15τ⁴ + 6τ⁵) | 2.5 s |
+| descend | pre-grasp → grasp: fingertip 12 mm outside the edge, pressed 11 mm below the table, 80° approach | Cartesian straight line, damped-least-squares IK every 20 ms | 1.5 s |
+| close | gripper 34 → −2 mm per carriage (minimum-jerk) while the arm lowers by half the fingertip's rise (≈ 3 mm) | Cartesian | 2.0 s |
+| close (squeeze) | hold, gripper closed | — | 1.0 s |
+| lift (peel) | 5 cm straight up | Cartesian | 2.0 s |
+| lift | up to `ee_site` at 200 mm at 2.33 cm/s, orientation slerped 40 % of the way to level | Cartesian | 6.8 s |
+| hold | hold at the top | — | 1.0 s |
 
-Durations are the same for every method so that only the path differs. All segments use a
-minimum-jerk time profile (10τ³ − 15τ⁴ + 6τ⁵), so velocity and acceleration are zero at each
-keypose.
+- **Grasp pose:** multi-start IK on the arm model, accepted only if valid by §2.1's checks. The
+  pre-grasp and every Cartesian sample are warm-started from the previous IK solution; the plan is
+  rejected if any IK step fails (it never did in the 2,000 Stage 1 v2 test episodes, §1.3).
+- **Validity along the plan:** checked after the fact in §1.3 (every sample valid, σ_min ≥ 0.033 m).
+  Note that the planner's own validity checks use the library's default 15.6 mm opening, not the
+  task's 34 mm; §1.3's sample-by-sample check uses the planned opening.
+- **Perturbations aren't known to the planner.** It plans on the nominal world for the placed sheet
+  (with the aiming error added to where the fingertip lands); table height, friction, servo gains
+  and the other perturbations are applied after planning.
 
-### 3.1 Methods
+### 3.2 How the method was chosen (original task, kinematics only)
 
-1. **Joint-space interpolation** (`joint`). Solve IK once for each keypose, chained so they share
-   one arm branch, and interpolate q with the min-jerk profile between them. This is the cheapest
-   method (≈ 30 ms per plan) and the smoothest for the servos. The EE path is not controlled
-   between keyposes: it is a curve, not a line.
-2. **Cartesian straight lines** (`cartesian`). Interpolate the EE position linearly and the
-   orientation by slerp, then track each 20 ms sample with damped-least-squares IK warm-started
-   from the previous one. That is what the C1 controller would do online. The lift becomes a
-   vertical line with the pitch moving linearly from 90° to 0°, the schedule found feasible in
-   §1.3(d).
-3. **Sampling-based planning + Cartesian contact moves** (`rrt`). RRT-Connect in the valid joint
-   space plus random shortcutting, retimed with min-jerk along joint arc length. It is used for
-   the free-space segments: the approach, and the lift after a 5 cm vertical Cartesian peel. The
-   descent is a straight Cartesian line, because that is where task-space control matters. The
-   approach planner may cross near-singular configurations, as noted in §2.1, but the lift
-   planner may not.
+Before the task was settled, three generators were compared on the original task (perpendicular
+pinch, 30 mm opening, 0.5 m lift) with [`scoop_trajectories.py`](../trossen_arm_mujoco/scripts/scoop_trajectories.py):
+joint-space interpolation, Cartesian straight lines, and RRT-Connect for free-space segments with
+Cartesian contact moves. Each planned from 5 starts × 5 grasp points and was checked sample by
+sample; the home-start plans were also played in simulation. **This comparison scored kinematics
+only: no method lifted the sheet then**, because the compliant fingertip didn't get under the sheet
+in that task (resolved later by the pose sweep). It was not repeated on the configured task, and
+success was never compared across methods.
 
-Two further methods are worth adding once the environment exists. They were not run here:
+![Trajectory comparison (original task)](figures/trajectories.png)
 
-4. **Trajectory optimization** (CHOMP / TrajOpt style). Optimize the joint knots of the `joint` or
-   `rrt` trajectory to minimize jerk plus penalties on σ_min, table clearance and tilt during
-   contact, with the keyposes as constraints. This makes the strict-validity and smoothness
-   trade-offs explicit and tunable.
-5. **Learned or demonstration-based.** Fit dynamic movement primitives (DMPs) or a
-   probabilistic movement primitive to successful rollouts, so the trajectory generalizes over the
-   grasp point and the sheet pose. A further option is to let the PPO policy generate the
-   trajectory directly: I1 and I5 in §4.3, with a §3 trajectory as the residual base for I2.
+What it showed, and why the hybrid was chosen:
 
-### 3.2 How they compare
+1. **Joint space has separate regions.** From starts on the far side of a singular surface
+   (figure 1.1(b)), only joint interpolation and RRT found paths, and only with the singularity
+   check off in free space. Cartesian interpolation is local and failed there. With every episode
+   starting at home, on the same side as the grasp, this no longer arises.
+2. **Cartesian segments are cleaner in contact.** Sideways fingertip drift during the descent was
+   1.6 mm (joint interpolation) against 0.2–0.7 mm (Cartesian), and the Cartesian lift goes straight
+   up instead of swinging out about 7 cm.
+3. **The servos tracked every plan** (peak joint tracking error 0.06–0.075 rad), so the choice
+   didn't hinge on trackability.
 
-Each method planned from 5 start configurations × 5 grasp points along the right edge
-(x = 0.26–0.34 m). The starts were the home pose and 4 random valid configurations with the EE at
-least 10 cm above the table, standing in for "wherever the last attempt ended". Each plan was
-checked at every 20 ms sample with `Arm.classify`. The plan for the home start and the middle of
-the edge was also played on the position actuators in the full scene with the paper.
+Hence the hybrid in §3.1: joint-space for the free-space approach from home, Cartesian for the
+descent, close, peel and lift.
 
-![Trajectory comparison](figures/trajectories.png)
+### 3.3 Not tested
 
-*(a, b) EE paths for the nominal plan (start at home, grasp at the middle of the edge), from the
-side and from the base. (c) Distance from singularity along the nominal plan. (d) Tilt of the
-finger axis from straight down; it is ~0° through descend and close, and 90° at the top, where the
-gripper is level. (e) Joint tracking error of the position actuators when the plan is played in
-sim. (f) The sweep. "Strict" applies every validity check at every sample; "phase" skips the
-near-singular check in the free-space approach only.*
-
-**What the comparison shows:**
-
-1. **Joint space has separate regions, and that decides which planners work.** From the 3 random
-   starts that ended up on the other side of a singular surface (figure 1.1(b)), no plan was
-   strictly valid. Joint interpolation passes through σ_min ≈ 0.001–0.004 m, and RRT-Connect cannot
-   find a strictly valid path at all; with the singularity check removed, it finds one every time.
-   So a strict singularity check over the whole trajectory makes those starts unreachable.
-   Applying it per phase fixes this. With the phase-aware check, `joint` and `rrt` are valid for
-   all 25 plans.
-2. **Cartesian interpolation is local.** It failed on the same 15 plans: differential IK cannot
-   follow a straight line through a singularity, or across a large reorientation from a far start.
-   It is the right tool for the short descend and lift segments, and the wrong tool for getting
-   there.
-3. **In contact, the Cartesian segments are cleaner.** All three methods keep the gripper within
-   0.2° of perpendicular during descend and close. Sideways drift of the fingertips during the
-   descent is a median of 1.6 mm for joint interpolation, against 0.7 mm (`cartesian`) and 0.2 mm
-   (`rrt`'s Cartesian descent). At a 30 mm opening centred on a 50 mm half-width, 1.6 mm is
-   tolerable, but it grows with the descent height and with grasp points further from the base.
-4. **The lift paths differ a lot even though the endpoints are the same.** The Cartesian lift goes
-   straight up. Joint interpolation and the RRT lift swing out to x ≈ 0.37 m on the way up (a), which
-   drags the sheet sideways while it is still peeling off the table. That is the case for the
-   peel-first segment, and for the Cartesian or task-coordinate lift in general.
-5. **The servos track every plan.** In the nominal rollouts, no link other than the fingers
-   touched the table, and the peak joint tracking error was 0.06 rad (`joint`, `rrt`) to
-   0.075 rad (`cartesian`), largest during the fast part of the approach (e). The Cartesian plan
-   also has the highest peak joint speed (2.6 rad/s against 1.6), from the large reorientation
-   during the approach.
-6. **No plan lifted the sheet, and the trajectory is not the cause.** In all three rollouts the
-   fingers closed fully without capturing the edge. The compliant finger did not get under the
-   sheet: its hinge barely deflected, and the sheet was pushed about 3 mm instead. Commanding the
-   pinch 3, 6 and 10 mm below the table surface (with the `joint` method) did not change this. This
-   is the open item in §5 about the compliant finger and the hinge direction, and the reason C3
-   (force-regulated pressing) is in the controller plan. It has to be solved before the trajectory
-   or controller comparisons can be scored on success instead of kinematics.
-
-### 3.3 Recommendation
-
-Use a **hybrid**: plan free-space motion in joint space, and generate the contact and lift
-segments in task space.
-
-- **Approach:** joint interpolation from a start on the same side of the singular surface as the
-  pinch, and RRT-Connect otherwise, with the singularity check off in this phase only.
-- **Descend:** a Cartesian straight line, perpendicular, under C1 or C3.
-- **Lift:** a 5 cm vertical peel, then a Cartesian or task-coordinate lift that rotates the pitch
-  toward level inside the band of §1.3(d).
-- The optimization method (4) is worth adding only if the jerk, clearance or σ_min margins of this
-  hybrid turn out to matter in Stage 1. The learned method (5) is what §4 tests.
-
-For the PPO experiments, these trajectories give the scripted baseline (I0), the residual base
-(I2), and the phase structure for I4.
+- **No alternative trajectory on the configured task.** Joint-only or RRT-based plans,
+  trajectory optimization (CHOMP / TrajOpt style, trading jerk, clearance and σ_min), and learned
+  or demonstration-based generators (DMPs, ProMPs) were not run. Whether they would change
+  success is unknown.
+- **The reference's own parameters were fixed by the pose sweep** ([`pose_sweep.md`](pose_sweep.md))
+  and not re-tuned per controller: approach angle, opening, press depth, timings, lift speed and the
+  orientation schedule. Stage 1 found the nominal press has only 1–2 mm of margin, so a deeper
+  press or a scripted downward search would likely change C0–C2's numbers (`stage1.md`, Limits).
+- **Starts other than home** were out of scope, so the joint-space-region issue of §3.2 is untested
+  on the configured task.
+- **Learned trajectories:** E (v2) / D (v1) replace the reference with a policy's own setpoints,
+  but start from a clone of it, so they don't test an independent generator either.
 
 ### 3.4 Task-definition sweep (3 Dec 2026, `mj4`)
 
@@ -489,7 +456,7 @@ unknown.
 
 | Metric | Definition |
 |---|---|
-| Success | The sheet's lowest vertex is above z = 0.45 m and its centroid above 0.5 m − ε for ≥ 1 s, held in the gripper. |
+| Success | As configured (§1.3): the sheet scooped and clamped during the close, and lifted with `ee_site` at 200 mm and both fingers ≥ 0.02 N throughout the 1 s hold. (The original definition was a 0.5 m lift.) |
 | Sample efficiency | Environment steps to reach 50 % and 80 % success, and area under the learning curve. |
 | Time to success | Seconds per successful episode. |
 | Safety | Peak finger–table normal force, any non-finger table contact, any self-collision, the minimum σ_min reached, and time within 5° of a joint limit. |
@@ -500,8 +467,10 @@ unknown.
 ### 4.6 Staged experiment design
 
 > **Superseded for this project (3 Dec 2026):** the two-day plan actually run is in
-> [`stage2.md`](stage2.md): 4 combinations × 2 seeds × 5M steps, no Stage 3, sensor
-> ablations in Stage 4. The design below is the original full-scale version.
+> [`stage2.md`](stage2.md) (v1: 4 combinations × 2 seeds × 3M steps, plus B′) and, under the
+> REALISTIC protocol, [`stage1_v2.md`](stage1_v2.md) and [`stage2_v2.md`](stage2_v2.md) (5
+> combinations × 3 seeds); no Stage 3, sensor ablations in Stage 4. The design below is the
+> original full-scale version.
 
 1. **Stage 0: infrastructure.** Build a Gym-style env around `scene_wxai_paper.xml` with the
    success and safety metrics above, the pose library from §2, and logging of rejection reasons.
@@ -531,9 +500,9 @@ and log all seeds, scene parameters, and git SHAs per run.
 
 ## 5. Open items
 
-- The 30 mm cap lives in the gripper actuator's `ctrlrange` in `wxai_compliant.xml`, so it applies
-  to every controller using that model. The real arm needs the same limit set in its driver or
-  controller.
+- The gripper's actuator cap in `wxai_compliant.xml` is still 15.6 mm per carriage (30 mm between
+  the finger faces); `ScoopEnv` widens it to the task's 34 mm at run time. The real arm needs the
+  task's opening and closed command (−2 mm) set in its driver or controller.
 - ~~**Blocking:** in sim, the compliant finger does not get under the sheet.~~ Resolved on `mj4`:
   with real paper bending stiffness (MuJoCo 4.1) and a tilted approach, the pressed fingertip bends
   and the grasp lifts the sheet (§3.4). Straight down, the rigid left finger reaches the table

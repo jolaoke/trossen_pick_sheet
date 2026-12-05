@@ -1,6 +1,6 @@
 # Stage 1, REALISTIC protocol (v2): controller-only test of C0–C4
 
-**Branch:** `mj4` · **Protocol agreed:** 4 Dec 2026 · **Status:** planned, not run
+**Branch:** `mj4` · **Protocol agreed:** 4 Dec 2026 · **Status:** complete (4 Dec 2026, commit 251175d)
 **Code:** [`scoop_env.py`](../trossen_arm_mujoco/scoop_env.py) (perturbation hooks, force-estimate error),
 [`src/scoop_controllers.py`](../trossen_arm_mujoco/src/scoop_controllers.py) (C0–C4),
 [`scripts/stage1_v2.py`](../trossen_arm_mujoco/scripts/stage1_v2.py) (v2 settings on top of
@@ -141,7 +141,92 @@ decides whether the difference counts.
 
 ## Results
 
-Not run yet.
+Run 4 Dec 2026, 15:55–18:11, with `results/stage1_v2_chain.sh` (log `results/stage1_v2/run.log`),
+sharing the machine with a v1 PPO run. Before it: the v1 regression check reproduced 36/36 stored
+v1 episodes, and the training and test samplers draw the same distribution.
+
+### Summary
+
+- **The two force controllers are tied, and both are about 30 points better than the others.**
+  Test set (400 episodes each): **C3 92.0 %**, C4 90.3 %, C1 62.8 %, C2 61.0 %, C0 59.3 %. On the same
+  episodes, 25 succeeded only with C3 and 18 only with C4 (paired p = 0.36). The bar for Stage 2 v2 is
+  C3 at 92.0 %, with C4 statistically equivalent.
+- **C3 is unaffected by force-estimate error; C4 is not.** One at a time, C3 holds 100 % across
+  ±30 % effort scale error and ±15 % gravity-model error. C4's tuned integral term reads the estimate,
+  and C4 drops to 75–80 % at −10 % and +20–30 % scale error, and to 60–65 % at −10 to −15 % gravity
+  error. On a real arm with an imperfect effort reading, C3 is the safer of the two.
+- **Table height still separates the controllers.** C3 succeeds 95–100 % from −6 to +6 mm. C4 drops
+  to 60–85 % below −2 mm and to 50–60 % at +4 to +6 mm. C0–C2 fail every episode from −2 mm down.
+- **Position-only control gains little.** C1 and C2 tuned to their stiffest, most-tracking settings
+  and stay within 4 points of C0.
+
+### Tuning
+
+| Controller | Tuned gains | Success, last round (65 episodes) | Runner-ups (65 episodes) |
+|---|---|---|---|
+| C1 | K = 2.0, λ = 0.03 m | 0.62 | λ = 0.01 and 0.003, both 0.62 |
+| C2 | K_adm 8000 N/m, z axis, dead band 0.5 N, ω_n 15 rad/s (on C1's K, λ) | 0.58 | two other 8000 N/m settings, both 0.58 |
+| C3 | **F_n* = 10 N**, damping 1000 N·s/m, from the descent | **0.97** | 10 N from the close 0.95; 8 N from the descent 0.91 |
+| C4 | F_n* = 8 N, full press, **k_i = 2** | 0.95 | 10 N and 12 N with k_i = 0, both 0.92 |
+
+- **C1 and C2:** every C1 setting with K = 2 tied; the ranking came down to grip. C2 picked the stiffest
+  admittance, as in v1: yielding to the force lifts the fingertip.
+- **C3:** 10 N sits inside the grid (2–12 N), so the grid covers its optimum. Heavy damping and an
+  early start won.
+- **C4:** the k_i = 2 setting led the k_i = 0 settings by 2 episodes of 65. The one-at-a-time sweeps
+  show that choice costs it under force-estimate error (below).
+
+### Test set: all perturbations together
+
+| Controller | Success | 95 % CI | scooped / clamped / lifted | Grip margin, median | Peak fingertip–table force, median (max) |
+|---|---|---|---|---|---|
+| **C3** | **368/400 (92.0 %)** | 88.9–94.3 | 393 / 374 / 392 | 0.080 N | 11.6 (15.6) N |
+| C4 | 361/400 (90.3 %) | 86.9–92.8 | 380 / 378 / 398 | 0.104 N | 10.9 (13.4) N |
+| C1 | 251/400 (62.8 %) | 57.9–67.3 | 344 / 252 / 312 | 0.079 N | 10.4 (15.6) N |
+| C2 | 244/400 (61.0 %) | 56.1–65.7 | 334 / 244 / 314 | 0.077 N | 10.3 (15.4) N |
+| C0 | 237/400 (59.3 %) | 54.4–64.0 | 338 / 242 / 316 | 0.078 N | 8.5 (11.7) N |
+
+Paired comparisons (episodes where only one of the two succeeded): C3 vs C4 25 / 18, p = 0.36;
+C4 vs C1 138 / 28, p < 0.001; C1 vs C0 23 / 9, p = 0.02.
+
+- **Failure modes:** C0–C2 mostly scoop but don't clamp (about 340 scooped, 245 clamped). C3's misses
+  are clamps (374 clamped), C4's are scoops (380 scooped).
+- **Safety:** across all 2,000 test episodes, no controller touched the table with a non-finger link,
+  collided with itself, saturated a servo or went unstable.
+- **Nominal check:** C0 100/100, tuned C1–C4 20/20 each; the paper–table friction hook at its nominal
+  value also 20/20.
+
+### One at a time
+
+Each perturbation alone, 20 seeds per level (5,200,000–5,200,019), success in %. Levels go past the
+REALISTIC v2 ranges to find where each controller breaks.
+
+| Perturbation (v2 range) | Level | C0 | C1 | C2 | C3 | C4 |
+|---|---|---|---|---|---|---|
+| Table height (±3 mm) | −6 … −2 mm | 0 | 0 | 0 | **100** | 60–85 |
+| | +4 / +6 mm | 70 / 45 | 100 / 100 | 100 / 95 | 100 / 100 | 50 / 60 |
+| Aim (±8 mm) | +14 / +17 mm (outward) | 0 / 0 | 0 / 0 | 0 / 0 | 100 / 100 | 100 / 100 |
+| Servo kp (±30 %) | ×0.4 / ×0.55 / ×0.7 | 100 | 100 | 100 | 70 / 100 / 100 | 75 / 45 / 70 |
+| Finger–paper friction (0.2–0.6) | 0.15 / 0.2 / 0.25 | 0 / 15 / 40 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 50 | 0 / 85 / 85 |
+| | 0.6 | 5 | 20 | 20 | 100 | 100 |
+| Sheet stiffness (2–6 GPa) | 1 / 8 GPa | 100 / 100 | 100 / 100 | 100 / 100 | 50 / 100 | 0 / 80 |
+| Fingertip–table friction (0.2–0.6) | 0.1–1.0 | 100 | 100 | 100 | 100 | 90–100 |
+| Paper–table friction (0.2–0.6) | 0.1 | 100 | 80 | 80 | 95 | 100 |
+| Nudge (0–4 mm) | up to 30 mm | 100 | 100 | 100 | 100 | 90–100 |
+| Effort scale error (±10 %) | −10 / +20 / +30 % | 100 | 100 | 100 | **100** | 80 / 75 / 75 |
+| Gravity-model error (±5 %) | −15 / −10 % | 100 | 100 | 100 | **100** | 65 / 60 |
+
+C0 and C1 don't read the force estimate, so the two force-error rows can't affect them; C2 reads it
+but, at its tuned stiffness, isn't affected. Figures: `docs/figures/stage1_v2/oat_success.png` and
+`combined_success.png`; numbers in `results/stage1_v2/summary.json`.
+
+### What this means for Stage 2 v2
+
+- The bar is **C3, 92.0 %** on the test set.
+- B (residual on C4) and C (residual on C3) start from bases that are already near the bar; A and D
+  start about 30 points below it.
+- E's warm start clones C0, which succeeds about 55–59 % on this distribution, so E's gate can't be
+  the 90 % on REALISTIC v2 that `stage2_v2.md` specified (see there).
 
 ## Commands
 

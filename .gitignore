@@ -17,3 +17,7 @@ results/stage2/**/ckpt_*
 results/stage2/**/final.*
 results/stage2/sanity/
 results/stage2/bc/data.npz
+results/stage2_v2/**/ckpt_*
+results/stage2_v2/**/final.*
+results/stage2_v2/bc/data*.npz
+results/**/train.lock

@@ -1,6 +1,6 @@
 # Stage 2, REALISTIC protocol (v2): PPO combinations A–E
 
-**Branch:** `mj4` · **Protocol agreed:** 4 Dec 2026 · **Status:** planned, not run
+**Branch:** `mj4` · **Protocol agreed:** 4 Dec 2026 · **Status:** running (A–D, then E)
 **Builds on:** [Stage 1, REALISTIC protocol](stage1_v2.md) (tuned gains, the best controller,
 the test set) and [Stage 0](stage0.md) (environment, baseline)
 **Code (written, not yet run):** [`src/ppo_env.py`](../trossen_arm_mujoco/src/ppo_env.py) (environment, reward,
@@ -150,11 +150,20 @@ combination).
 As designed: about 200 C0 episodes collected under REALISTIC v2 (seeds 6,500,000+), with about
 0.01 rad action noise on the executed action and the clean reference as the label. E's actor does not
 see the reference setpoint. Actor fitted by MSE, critic on the episodes' discounted returns, and
-`VecNormalize` started from the data's statistics. **Gate:** the cloned policy alone must succeed in at
-least 90 % of 50 REALISTIC v2 episodes before PPO starts.
+`VecNormalize` started from the data's statistics.
 
-The v1 gate used nominal episodes; v2 uses its own distribution, so the gate may fail where v1's
-passed. If it does, the warm start gets more data or a larger network, as designed, before PPO starts.
+**Gate (revised 4 Dec, after the first attempt failed):** the cloned policy alone must reach at least
+**90 % of C0's success on the same 50 REALISTIC v2 gate episodes** (seeds 6,510,000+). The original
+gate (90 % absolute on REALISTIC v2) couldn't be met by any clone, since C0 itself succeeds only about
+60 % on this distribution; v1's 90 % was on nominal episodes, where C0 succeeds 100 %. On the gate
+episodes C0 succeeds 62 %, so the clone needs 56 %.
+
+**DAgger** (Ross, Gordon & Bagnell, AISTATS 2011), chosen 4 Dec to close the gap between the clone and
+its teacher: run the current clone (deterministic) on 100 new REALISTIC v2 episodes (seeds 6,600,000+),
+label every state it visits with C0's action (the reference setpoint relative to the measured
+position, the same label as the demonstrations), add these to the data, refit the actor and critic
+from scratch, and check the gate. Up to 6 rounds (`stage2_v2.py dagger`, log
+`results/stage2_v2/bc/dagger.jsonl`). E1–E3 start only after the gate passes.
 
 ### Run order
 
@@ -199,7 +208,34 @@ result: the controller is the solution, and Stages 4–5 run on it.
 
 ## Process
 
-Not run yet.
+**Checks before launch** (4 Dec): v1 regression 36/36 stored episodes identical; training and test
+samplers draw the same distribution; determinism identical for A–E; zero residual reproduces the
+Stage 1 v2 base controllers on 20 test episodes each (A–D, 80/80).
+
+**E's warm start failed its gate (18:24).** 200 C0 episodes under REALISTIC v2, actor MSE 0.0010,
+but the clone succeeds on only 10 of 50 REALISTIC v2 gate episodes (20 %). The gate as specified
+(90 % on REALISTIC v2) can't be met: the teacher, C0, itself succeeds only 53 % in the collected
+data and 59 % on the test set. v1's 90 % gate was on nominal episodes, where C0 succeeds 100 %.
+The clone also falls well short of its teacher (20 % against about 55 %), which is a separate gap.
+E is on hold until the gate and the warm start are decided.
+
+**E's warm start with DAgger (18:37–19:12).** Gate revised to 90 % of C0's success on the same
+episodes (C0: 31/50 = 62 %, so the clone needs 56 %).
+
+| Round | Clone rollouts (the policy being corrected) | Labelled states | Actor MSE | Gate |
+|---|---|---|---|---|
+| 0 (C0 demonstrations) | — | 166k | 0.0010 | 20 % |
+| 1 | 22 % | 250k | 0.0047 | 0 % |
+| 2 | 0 % | 330k | 0.0070 | **76 % (pass)** |
+
+The round-2 clone does better than its teacher on the gate episodes (76 % against 62 %, 50 episodes
+each). A plausible reason: the DAgger labels point back to C0's plan from wherever the clone is, so the
+clone acts as a feedback controller on the measured state, whereas C0 replays its plan open loop. This
+hasn't been checked beyond the 50 gate episodes. E1–E3 are queued after the A–D chain
+(`results/stage2_v2_chain_E.sh`, log `results/stage2_v2/train_E.log`).
+
+**A–D launched 18:27** with `results/stage2_v2_chain_AD.sh` (queue A1 B1 C1 D1, A2 … D3, then
+evaluation; log `results/stage2_v2/train.log`). E1–E3 follow once E's warm start passes.
 
 ## Results
 

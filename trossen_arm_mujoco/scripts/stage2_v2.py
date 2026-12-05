@@ -16,7 +16,8 @@ Everything goes to results/stage2_v2/. Commands:
     .venv/bin/python $S check          # determinism, A-E
     .venv/bin/python $S check_zero     # zero residual reproduces the Stage 1 v2 base controllers
     .venv/bin/python $S check_dist     # training draws come from exactly the test distribution
-    .venv/bin/python $S bc             # E's warm start and gate
+    .venv/bin/python $S bc             # E's warm start (C0 demonstrations) and gate
+    .venv/bin/python $S dagger         # DAgger rounds on E's clone until the teacher-relative gate passes
     .venv/bin/python $S train          # the queue, with continuation (resumes)
     .venv/bin/python $S eval           # every finished run on the test set
 """
@@ -114,6 +115,112 @@ def cmd_train(args):
         lock.unlink(missing_ok=True)
 
 
+# ---------------------------------------------------------------------------------- E's warm start: DAgger
+
+DAGGER_SEED = 6_600_000
+GATE_REL = 0.9  # the clone must reach 90 % of C0's success on the same gate episodes
+
+
+def _returns(rewards):
+    """Discounted return-to-go (critic target) and VecNormalize's running return, per step."""
+    g, run, gs, runs = 0.0, 0.0, [], []
+    for r in rewards[::-1]:
+        g = r + s2.GAMMA * g
+        gs.append(g)
+    for r in rewards:
+        run = run * s2.GAMMA + r
+        runs.append(run)
+    return np.array(gs[::-1]), np.array(runs)
+
+
+def _dagger_episode(job):
+    """Run the current clone (deterministic) and label every state it visits with C0's action."""
+    from trossen_arm_mujoco.src.ppo_env import FULL_ARM, FULL_GRIP
+    env = ppo_env.PPOScoopEnv("E", rank=job["seed"], force_signal="effort")
+    obs, _ = env.reset()
+    bound = np.r_[[FULL_ARM] * 6, FULL_GRIP]
+    A, C, Y, R = [], [], [], []
+    while True:
+        e = env.env
+        q, _, _ = e.sense()
+        here = np.r_[q, e.data.qpos[e.model.jnt_qposadr[e.left_jnt]]]
+        A.append(obs["actor"])
+        C.append(obs["critic"])
+        Y.append(np.clip((e.reference_action() - here) / bound, -1, 1))
+        obs, r, term, trunc, info = env.step(s2.act_np(job["params"], job["stats"], obs["actor"]))
+        R.append(r)
+        if term or trunc:
+            break
+    return np.array(A), np.array(C), np.array(Y), np.array(R), bool(info["success"])
+
+
+def _teacher_episode(i):
+    """C0 alone on gate episode i (the same seed and perturbation as the clone's gate)."""
+    from trossen_arm_mujoco.scoop_env import ScoopEnv
+    from trossen_arm_mujoco.src.scoop_controllers import make_controller
+    env = ScoopEnv(force_signal="effort")
+    env.reset(seed=s2.BC_SEED + 10_000 + i, options=dict(perturb=gate_perturb(i)))
+    ctrl = make_controller("C0")
+    ctrl.reset(env)
+    while True:
+        _, _, term, trunc, info = env.step(ctrl.act(env))
+        if term or trunc:
+            return bool(info["success"])
+
+
+def _clone_policy():
+    from stable_baselines3 import PPO
+    from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+    out = s2.OUT / "bc"
+    vn = VecNormalize.load(str(out / "E_bc.vecnorm.pkl"), DummyVecEnv([lambda: ppo_env.PPOScoopEnv("E")]))
+    model = PPO.load(str(out / "E_bc.zip"), device="cpu")
+    return s2.actor_params(model), s2.obs_stats(vn)
+
+
+def cmd_dagger(args):
+    """DAgger (Ross et al. 2011) for E's clone: roll out the clone, label its states with C0, aggregate,
+    refit (stage2.cmd_bc on the aggregated data), and repeat until the teacher-relative gate passes."""
+    out = s2.OUT / "bc"
+    gate_path, log = out / "gate.json", out / "dagger.jsonl"
+    with mp.get_context("forkserver").Pool(args.workers) as pool:
+        teacher = float(np.mean(pool.map(_teacher_episode, range(args.gate))))
+    need = GATE_REL * teacher
+    print(f"C0 on the {args.gate} gate episodes: {teacher:.2f}; the clone needs {need:.2f}", flush=True)
+    data = out / "data.npz"
+    if not (out / "data_bc.npz").exists():  # the original C0 demonstrations, kept as iteration 0
+        (out / "data_bc.npz").write_bytes(data.read_bytes())
+    done = len(log.read_text().splitlines()) if log.exists() else 0
+    for it in range(done + 1, args.iters + 1):
+        g = json.loads(gate_path.read_text())
+        if g["success"] >= need:
+            break
+        params, stats = _clone_policy()
+        jobs = [dict(seed=DAGGER_SEED + 1000 * it + i, params=params, stats=stats) for i in range(args.episodes)]
+        with mp.get_context("forkserver").Pool(args.workers) as pool:
+            eps = pool.map(_dagger_episode, jobs)
+        d = dict(np.load(data))
+        G, RET = zip(*[_returns(e[3]) for e in eps])
+        new = dict(A=np.concatenate([e[0] for e in eps]), C=np.concatenate([e[1] for e in eps]),
+                   Y=np.concatenate([e[2] for e in eps]), G=np.concatenate(G), RET=np.concatenate(RET))
+        np.savez(data, **{k: np.concatenate([d[k], new[k]]) for k in d})
+        rollout = float(np.mean([e[4] for e in eps]))
+        print(f"DAgger {it}: clone rollouts succeed {rollout:.2f}; +{len(new['A'])} labelled states, "
+              f"{len(d['A']) + len(new['A'])} in total", flush=True)
+        s2.cmd_bc(argparse.Namespace(episodes=0, epochs=args.epochs, gate=args.gate, workers=args.workers))
+        g = json.loads(gate_path.read_text())
+        g.update(teacher=teacher, need=need, dagger_iter=it)
+        gate_path.write_text(json.dumps(g))
+        with log.open("a") as f:
+            f.write(json.dumps(dict(iter=it, rollout_success=rollout, gate=g["success"], teacher=teacher,
+                                    samples=len(d["A"]) + len(new["A"]), time=time.time())) + "\n")
+        print(f"DAgger {it}: gate {g['success']:.2f} (need {need:.2f}) "
+              f"{'PASS' if g['success'] >= need else 'not yet'}", flush=True)
+    g = json.loads(gate_path.read_text())
+    g.update(teacher=teacher, need=need)
+    gate_path.write_text(json.dumps(g))
+    print(f"gate {g['success']:.2f}, need {need:.2f}: {'PASS' if g['success'] >= need else 'FAIL'}", flush=True)
+
+
 # ---------------------------------------------------------------------------------- checks
 
 def _zero_episode(job):
@@ -165,7 +272,7 @@ def cmd_check_dist(args):
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] in ("check_zero", "check_dist", "train"):
+    if len(sys.argv) > 1 and sys.argv[1] in ("check_zero", "check_dist", "train", "dagger"):
         p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
         sub = p.add_subparsers(dest="cmd", required=True)
         s = sub.add_parser("check_zero")
@@ -176,8 +283,14 @@ def main():
         s = sub.add_parser("train")
         s.add_argument("--runs", nargs="+")
         s.add_argument("--eval-workers", type=int, default=s2.N_ENVS)
+        s = sub.add_parser("dagger")
+        s.add_argument("--iters", type=int, default=6)
+        s.add_argument("--episodes", type=int, default=100, help="clone rollouts per iteration")
+        s.add_argument("--epochs", type=int, default=40)
+        s.add_argument("--gate", type=int, default=50)
+        s.add_argument("--workers", type=int, default=12)
         a = p.parse_args()
-        dict(check_zero=cmd_check_zero, check_dist=cmd_check_dist, train=cmd_train)[a.cmd](a)
+        dict(check_zero=cmd_check_zero, check_dist=cmd_check_dist, train=cmd_train, dagger=cmd_dagger)[a.cmd](a)
         return
     if len(sys.argv) > 1 and sys.argv[1] in ("timing", "sanity", "oat"):
         sys.exit(f"{sys.argv[1]} is not part of the v2 protocol")

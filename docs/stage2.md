@@ -14,7 +14,8 @@ This file has three parts: the plan as agreed before any PPO code was written (k
 apart from heading levels), what was run, and the results.
 
 **Outcome:** no PPO combination beats the best classical controller on `REALISTIC`. Residual PPO
-lifts weak base controllers by 24–29 points but adds nothing on top of C4. See
+lifts weak base controllers by 24–29 points but adds nothing on top of C4, or on top of the
+retuned C3 (B′). See
 [Results](#results) below.
 
 ## Plan
@@ -412,6 +413,8 @@ in `66166ab`.
 | C2 | 3.0M | 1.83 | 92 % (2.5M) | 250k / 2.0M | 1.23M / 1.59M / 1.93M |
 | D1 | 2.5M | 1.41 | 82 % (500k) | 500k / 500k | 892k / 1.06M / 1.23M |
 | D2 | 2.5M | 1.40 | 96 % (500k) | 250k / 250k | never left level 0 |
+| E1 (B′) | 2.5M | 1.27 | 96 % (250k) | 250k / 250k | 176k / 352k / 529k |
+| E2 (B′) | 2.5M | 1.63 | 98 % (500k) | 250k / 250k | 176k / 352k / 529k |
 
 Validation is 50 fixed `REALISTIC` episodes, every 250k steps. The full curves are in each run's
 `evals.jsonl`.
@@ -438,8 +441,9 @@ PPO policy. B itself is unchanged.
   12 successes; success, checks and peak fingertip force).
 - **Code:** the change to `ppo_env.py` only adds code, so A–D behave the same. It is recorded in
   `results/stage2/code_snapshot_E/`.
-- **Status:** launched 13:45 with `results/stage2_bprime.sh` (log `results/stage2/bprime.log`).
-  Results go below when the runs finish.
+- **Run:** 13:45–17:20 with `results/stage2_bprime.sh` (log `results/stage2/bprime.log`). Both seeds
+  early-stopped at 2.5M; their best checkpoints are early (250k and 500k), so the residual barely
+  moved from the base. Results are in the table below.
 
 ## Results
 
@@ -459,9 +463,11 @@ Paired McNemar tests count only the episodes where exactly one of the two succee
 | C2 | 81.5 % | 76–86 | +23.5 pts (60/13, p < 0.001) | worse (8/28, p = 0.001) | worse (4/31, p < 0.001) | 99 % |
 | D1, full setpoints | 79.5 % | 73–85 | +23.5 pts over C0 (71/24) | worse (10/34, p < 0.001) | worse (6/37, p < 0.001) | 99.5 % |
 | D2 | **95.0 %** | 91–97 | +39 pts over C0 (80/2) | tie (16/9, p = 0.23) | tie (9/9, p = 1.0) | 97.5 % |
+| E1, B′: residual on retuned C3 | **95.5 %** | 92–98 | = C3 retuned (3/2, p = 1.0) | tie (12/4, p = 0.08) | — | 100 % |
+| E2 | 91.5 % | 87–95 | worse than its base, not significant (2/9, p = 0.07) | tie (9/9, p = 1.0) | — | 100 % |
 
 Pooled over both seeds (400 episodes): A 85.2 % (81–88), **B 92.0 % (89–94)**, C 83.0 % (79–86),
-D 87.2 % (84–90). On `MODERATE` every combination is at 98.5–100 %, so that set doesn't separate
+D 87.2 % (84–90), **B′ 93.5 % (91–96)**. On `MODERATE` every combination is at 98.5–100 %, so that set doesn't separate
 them.
 
 ### Against the decision rule
@@ -469,7 +475,10 @@ them.
 1. **Success on `REALISTIC` against the best non-PPO controller.** No combination beats it on
    both seeds, whether the reference is C4 (91.5 %, the best in Stage 1's table) or the retuned C3
    (95 %). B ties C4 on both seeds; A and C are significantly worse. D2 ties both controllers,
-   but D1 is significantly worse, so D's result isn't consistent across seeds.
+   but D1 is significantly worse, so D's result isn't consistent across seeds. B′ (residual on the
+   retuned C3) ties its own base on E1 and falls 4 points below it on E2 (not significant); pooled it
+   is 93.5 % against C3's 95 %, so it doesn't beat the bar either. A better base gives a policy about
+   as good as the base, not better: the same pattern as B on C4.
 2. Edges of `TRAIN` and 3. force and smoothness only break ties between PPO combinations, and
    aren't needed once rule 1 has no winner.
 
