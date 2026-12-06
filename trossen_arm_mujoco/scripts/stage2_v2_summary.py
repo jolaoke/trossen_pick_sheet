@@ -57,3 +57,65 @@ for lab, f in LAB.items():
 text = "# Stage 2 v2 A-E on the test set: stored, audited and strict success\n" + "\n".join(out) + "\n"
 (S2 / "eval_audited_summary.md").write_text(text)
 print(text)
+
+
+def slide_table():
+    """Audited-only results table as an image for slides: docs/figures/stage2_v2/ppo_audited_table.png."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    f = LAB["audited"]
+    action = {"A": "joint residual on C0", "B": "joint residual on C4", "C": "joint residual on C3",
+              "D": "Cartesian residual on C1", "E": "full setpoints, no controller"}
+    name = {"A": "P0", "B": "P1", "C": "P2", "D": "P3", "E": "P4"}  # slide names
+    bar = "C4"
+    bar_rate = sum(f(r) for r in ctrl[bar].values()) / len(ctrl[bar])
+    head = ["Policy", "Action", "Base alone", "Seed 1", "Seed 2", "Seed 3", "Pooled (95 % CI)",
+            "Only PPO / only\nbase succeeds"]
+    cells = []
+    for combo, b in BASE.items():
+        rs = [runs[f"{combo}{s}"] for s in (1, 2, 3)]
+        seeds = sorted(set.intersection(*(set(x) for x in rs)) & set(ctrl["C0"]))
+        pol = [f(x[s]) for x in rs for s in seeds]
+        k, n = sum(pol), len(pol)
+        lo, hi = wilson(k, n)
+        x, y, _ = mcnemar(pol, [f(ctrl[b][s]) for _ in rs for s in seeds])
+        base = sum(f(ctrl[b][s]) for s in seeds) / len(seeds)
+        cells.append([name[combo], action[combo], f"{b}  {100 * base:.1f} %"]
+                     + [f"{100 * sum(f(r[s]) for s in seeds) / len(seeds):.1f} %" for r in rs]
+                     + [f"{100 * k / n:.1f} %  ({100 * lo:.1f}–{100 * hi:.1f})", f"{x} / {y}", k / n])
+    cells = [c[:-1] for c in sorted(cells, key=lambda c: -c[-1])]  # highest pooled success first
+
+    fig = plt.figure(figsize=(13, 3.9), dpi=200)
+    ax = fig.add_axes([0.01, 0.16, 0.98, 0.72])
+    ax.axis("off")
+    t = ax.table(cellText=cells, colLabels=head, bbox=[0, 0, 1, 1], cellLoc="center",
+                 colWidths=[0.06, 0.21, 0.12, 0.08, 0.08, 0.08, 0.20, 0.17])
+    t.auto_set_font_size(False)
+    t.set_fontsize(11)
+    for (i, j), c in t.get_celld().items():
+        c.set_edgecolor("#d0d0d0")
+        if i == 0:
+            c.set_facecolor("#2f3b4c")
+            c.set_text_props(color="white", weight="bold")
+        elif j == 0:
+            c.set_text_props(weight="bold")
+        if i > 0 and j == 6:
+            c.set_text_props(weight="bold")
+    ax.set_title(f"Stage 2 PPO on the test set, audited success (bar: C4 alone, {100 * bar_rate:.1f} %)",
+                 fontsize=14, weight="bold", loc="left", pad=8)
+    fig.text(0.01, 0.02,
+             "400 REALISTIC test episodes × 3 training seeds per combination (1,200 pooled), best-validation checkpoint. "
+             "Audited scoring: anchor pass-through grasps count as success.\n"
+             "No combination beats the bar (needs higher pooled success, paired McNemar p < 0.05, and 2 of 3 seeds above).",
+             fontsize=9, color="#444")
+    out = ROOT / "docs/figures/stage2_v2/ppo_audited_table.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.15, facecolor="white")
+    out.with_suffix(".tsv").write_text("\n".join("\t".join(r) for r in [head[:-1] + ["Only PPO / only base succeeds"]] + cells) + "\n")
+    print(out)
+
+
+if all(f"{c}{s}" in runs for c in BASE for s in (1, 2, 3)):
+    slide_table()
