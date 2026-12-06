@@ -1,4 +1,4 @@
-"""Stage 2 v2 A-D evaluation: stored vs audited (headline) vs strict success, with the v2 decision rule under each
+"""Stage 2 v2 A-E evaluation: stored vs audited (headline) vs strict success, with the v2 decision rule under each
 (docs/stage2_v2.md). Reads each run's eval_best_combined_realistic.audited.jsonl (stage2_v2.py eval) and the Stage 1 v2
 audit (stage1_v2_audit.py); writes results/stage2_v2/eval_audited_summary.md.
 
@@ -12,7 +12,7 @@ from trossen_arm_mujoco.scripts.stage1_v2_audit import load, mcnemar
 
 ROOT = Path(__file__).resolve().parents[2]
 S2 = ROOT / "results/stage2_v2"
-BASE = {"A": "C0", "B": "C4", "C": "C3", "D": "C1"}
+BASE = {"A": "C0", "B": "C4", "C": "C3", "D": "C1", "E": "C0"}  # E: C0 is its DAgger warm-start expert
 LAB = {"stored": lambda r: r["success"] if "stored" not in r else r["stored"]["success"],
        "audited": lambda r: r["geo"]["success"], "strict": lambda r: r["geo"]["success_strict"]}
 
@@ -20,7 +20,7 @@ ctrl = {}
 for r in load():
     ctrl.setdefault(r["ctrl"], {})[r["seed"]] = r
 runs = {}
-for combo in "ABCD":
+for combo in BASE:
     for s in (1, 2, 3):
         p = S2 / f"{combo}{s}" / "eval_best_combined_realistic.audited.jsonl"
         if p.exists():
@@ -35,7 +35,7 @@ for lab, f in LAB.items():
     out.append("| Combination (base) | Seed 1 | Seed 2 | Seed 3 | Pooled (95 % CI) | vs base: only policy / only base, p | "
                "vs bar: only policy / only bar, p | Beats the bar |")
     out.append("|---|---|---|---|---|---|---|---|")
-    for combo in "ABCD":
+    for combo in BASE:
         rs = [runs.get(f"{combo}{s}") for s in (1, 2, 3)]
         if not all(rs):
             out.append(f"| {combo} ({BASE[combo]}) | incomplete |||||||")
@@ -54,6 +54,6 @@ for lab, f in LAB.items():
         out.append(f"| {combo} ({BASE[combo]}) | " + " | ".join(f"{100 * v:.1f} %" for v in per)
                    + f" | {100 * k / n:.1f} % ({100 * lo:.1f}-{100 * hi:.1f}) | {cmp['base'][0]} / {cmp['base'][1]}, "
                    f"p = {cmp['base'][2]:.3g} | {x} / {y}, p = {p:.3g} | {'yes' if beats else 'no'} |")
-text = "# Stage 2 v2 A-D on the test set: stored, audited and strict success\n" + "\n".join(out) + "\n"
+text = "# Stage 2 v2 A-E on the test set: stored, audited and strict success\n" + "\n".join(out) + "\n"
 (S2 / "eval_audited_summary.md").write_text(text)
 print(text)

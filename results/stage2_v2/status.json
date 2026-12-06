@@ -1,1 +1,1 @@
-{"run": "D3", "steps": 2500020, "of": 3000000, "val_success": 0.78, "best": 0.86, "level": 0, "steps_per_s": 469, "time": "2026-12-05 10:46:45"}
+{"run": "E3", "steps": 2500020, "of": 3000000, "val_success": 0.68, "best": 0.92, "level": 0, "steps_per_s": 470, "time": "2026-12-05 19:06:41"}

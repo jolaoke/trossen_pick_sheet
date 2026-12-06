@@ -1,6 +1,6 @@
 # Stage 2, REALISTIC protocol (v2): PPO combinations A–E
 
-**Branch:** `mj4` · **Protocol agreed:** 4 Dec 2026 · **Status:** A–D complete and evaluated (5 Dec 2026); E on hold
+**Branch:** `mj4` · **Protocol agreed:** 4 Dec 2026 · **Status:** A–E complete and evaluated (5 Dec 2026)
 **Builds on:** [Stage 1, REALISTIC protocol](stage1_v2.md) (tuned gains, the best controller,
 the test set) and [Stage 0](stage0.md) (environment, baseline)
 **Code:** [`src/ppo_env.py`](../trossen_arm_mujoco/src/ppo_env.py) (environment, reward,
@@ -260,6 +260,18 @@ Two checks passed before the evaluation:
 **A–D evaluation:** 5 Dec, 12:08–14:12. One D3 episode (5300389) went numerically unstable and fails
 under every scoring.
 
+**E trained and evaluated after A–D:** 5 Dec, 14:44–19:37, from the DAgger round-2 clone
+(`results/stage2_v2_chain_E.sh`, log `results/stage2_v2/train_E.log`). Each run stopped early at
+2.5M steps after 1.4–1.5 h. The evaluation, with the audit attached, ran 19:06–19:37. Best
+validation success (50 episodes, stored checks):
+
+| | Seed 1 | Seed 2 | Seed 3 |
+|---|---|---|---|
+| E | 0.94 | 0.82 | 0.92 |
+
+E1's validation success fell to 0.10 by its last validation, at 2.5M steps. Its best checkpoint is
+the one evaluated, so the test result is not affected.
+
 ## Results
 
 Each run's best-validation checkpoint on Stage 1 v2's 400-episode test set, deterministic. Pooled
@@ -273,8 +285,10 @@ the tests against each base: `results/stage2_v2/eval_audited_summary.md`.
 | B (C4) | 90.2 % (90.2 / 90.0 / 90.2) | 99.6 % | 83.2 % |
 | C (C3) | 91.2 % (91.2 / 90.8 / 91.8) | 97.2 % | 74.3 % |
 | D (C1) | 84.7 % (82.2 / 88.2 / 83.5) | 90.2 % | 64.4 % |
+| E (C0) | 87.8 % (93.2 / 79.8 / 90.5) | 76.8 % (87.0 / 49.5 / 93.8) | 63.0 % (70.2 / 36.8 / 82.0) |
 
-The per-seed rates in brackets are, in order, seed 1 / seed 2 / seed 3.
+The per-seed rates in brackets are, in order, seed 1 / seed 2 / seed 3. E's base is C0, its
+warm-start expert.
 
 - **No combination beats the bar under any scoring, so the controller is the solution.** That is C4
   under the audit, or C3 under the stored checks.
@@ -291,13 +305,23 @@ The per-seed rates in brackets are, in order, seed 1 / seed 2 / seed 3.
   - B equals C4 under every scoring.
   - C is slightly above C3 under the audit (20 / 8, p = 0.04), but not under stored or strict
     (p ≥ 0.3).
-- **Seeds are consistent for A, B and C, and spread for D** (82–88 % stored).
+- **Seeds are consistent for A, B and C, and spread for D** (82–88 % stored) **and E** (80–93 %
+  stored, 50–94 % audited).
+- **E, with no controller, is the weakest under the audit and the only combination the audit scores
+  lower than the stored checks.** It beats C0 (audited 318 / 168, p = 1e-11) but is far below the
+  bar under every scoring.
+  - Under the stored checks E1 reaches 93.2 %, above C3, but E as a whole is significantly below C3
+    (75 / 125, p = 0.0005).
+  - E2 passes the stored checks in 149 episodes the audit fails. In 145 of them the audit finds the
+    sheet was not lifted: the policy reaches the stored lift check's 0.02 N grip without the sheet
+    coming up. E1 has 42 such episodes and E3 19, mostly unlifted (E1) or skewered (E3).
+  - So without a controller's structure, PPO exploits the stored checks rather than learning the
+    grasp. A–D, which keep their base controller, have at most 9 such episodes per run (0 for A and B).
 - **Caveat: training used the stored checks.** The reward's scoop, clamp and success terms, and the
   validation that picked the checkpoints and stopped training, all used them. The policies were
   therefore trained against the same labelling errors the audit found, such as no credit for anchor
-  pass-through grasps. They are scored here with the audit but were not trained with it.
-
-E is on hold, so the comparison above covers A–D only.
+  pass-through grasps. They are scored here with the audit but were not trained with it. E2 shows
+  what that can lead to.
 
 ## Commands
 
