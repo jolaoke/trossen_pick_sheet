@@ -25,6 +25,11 @@ current curriculum range (``set_scale``): each Stage 1 perturbation on with prob
 Protocol v2 (``SCOOP_PROTOCOL=v2`` or ``protocol="v2"``; docs/stage2_v2.md): combinations A (residual on
 C0), B (on C4), C (on C3), D (Cartesian through C1), E (full setpoints, cloned from C0), every base at
 its Stage 1 v2 gains, and training episodes drawn from REALISTIC v2 with no curriculum.
+
+Protocol v3 (``SCOOP_PROTOCOL=v3``; docs/stage2_v3.md): v2 with the geometric audit's headline labels
+as the success everywhere (ScoopEnv with ``SCOOP_SUCCESS=audited``): the hold-success reward, the
+scooped and clamped milestones (from the audit's running state), the critic's underside time, and
+every base at its Stage 1 v3 gains (tuned on the audited success).
 """
 
 from __future__ import annotations
@@ -85,6 +90,7 @@ REALISTIC_V2 = dict(table_dz=(-3e-3, 3e-3), aim=(-8e-3, 8e-3), mu_tip_table=(0.2
                     f_scale=(-0.10, 0.10), f_grav=(-0.05, 0.05))
 V2_KEYS = list(REALISTIC_V2)
 V2_TUNED = ROOT / "results/stage1_v2/tuned_gains.json"
+V3_TUNED = ROOT / "results/stage1_v3/tuned_gains.json"
 V2_COMBOS = {
     "A": dict(base="C0", kind="joint"),
     "B": dict(base="C4", kind="joint"),
@@ -159,18 +165,20 @@ class PPOScoopEnv(gymnasium.Env):
                  scale: float = 0.0, p_active: float = 0.7, p_nominal: float = 0.1, seed_base: int | None = None,
                  protocol: str | None = None):
         self.protocol = protocol or PROTOCOL
-        assert self.protocol in ("v1", "v2"), self.protocol
-        combos = V2_COMBOS if self.protocol == "v2" else COMBOS
+        assert self.protocol in ("v1", "v2", "v3"), self.protocol
+        self.audited = self.protocol == "v3"
+        combos = COMBOS if self.protocol == "v1" else V2_COMBOS
         assert combo in combos, combo
         assert set(hide) <= set(ACTOR_PARTS), hide
         self.combo, self.kind = combo, combos[combo]["kind"]
         self.hide = tuple(hide)
         self.env = ScoopEnv(force_signal=force_signal)
+        assert self.audited == (self.env.success_mode == "audited"), "v3 needs SCOOP_SUCCESS=audited, and only v3"
         self.scale, self.p_active, self.p_nominal = scale, p_active, p_nominal
         if seed_base is None:
-            seed_base = V2_TRAIN_SEED if self.protocol == "v2" else TRAIN_SEED
+            seed_base = TRAIN_SEED if self.protocol == "v1" else V2_TRAIN_SEED  # v3: the same episodes as v2
         self.rng = np.random.default_rng([seed_base, rank])
-        gains = load_gains(V2_TUNED if self.protocol == "v2" else combos[combo].get("tuned", TUNED))
+        gains = load_gains(dict(v2=V2_TUNED, v3=V3_TUNED).get(self.protocol) or combos[combo].get("tuned", TUNED))
         base = combos[combo]["base"]
         self.ctrl = ResidualC1(**gains["C1"]) if self.kind == "cart" else make_controller(base, **gains.get(base, {}))
         self.bound = {"joint": np.r_[[JOINT_BOUND] * ARM_DOF, GRIP_BOUND],
@@ -195,7 +203,7 @@ class PPOScoopEnv(gymnasium.Env):
             s = int(self.rng.integers(2**31)) if seed is None else seed
             if "perturb" in options:
                 p = options["perturb"]
-            elif self.protocol == "v2":  # no curriculum: always the full REALISTIC v2 distribution
+            elif self.protocol != "v1":  # no curriculum: always the full REALISTIC v2 distribution
                 p = sample_v2_perturb(self.rng)
             else:
                 p = sample_train_perturb(self.rng, self.scale, self.p_active, self.p_nominal)
@@ -281,13 +289,22 @@ class PPOScoopEnv(gymnasium.Env):
         r = 0.0
         parts, _ = env.sim.contact_detail()
         self.contact = (parts, env.step_stats["tip_table_n"])
-        if not f["scooped"] and env.mt["under_s"] >= env.ok.scoop_min_s:
+        run = env.auditor.running() if self.audited else None
+        if not f["scooped"] and (run["scooped"] if self.audited else env.mt["under_s"] >= env.ok.scoop_min_s):
             f["scooped"] = True
             r += R_SCOOPED
             t["milestones"] += R_SCOOPED
         fl, fr = parts["L"][0], parts["tip"][0] + parts["prox"][0]
         ph = env.phase_at(d.time)
-        if not f["clamped"] and ph >= 3 and min(fl, fr) >= env.ok.grip_min_n:
+        if not f["clamped"] and ph >= 3 and min(fl, fr) >= env.ok.grip_min_n and self.audited:
+            # the audit's clamp: fingers on opposite sides of the sheet; the right finger underneath is
+            # enough when the anchor has passed through (headline scoring)
+            sl, sr = run["side_l"], run["side_r"]
+            if (abs(sl) >= 0.6 and abs(sr) >= 0.6 and sl * sr < 0) or (run["anchor_through"] and sr <= -0.6):
+                f["clamped"] = True
+                r += R_CLAMPED
+                t["milestones"] += R_CLAMPED
+        elif not f["clamped"] and ph >= 3 and min(fl, fr) >= env.ok.grip_min_n:
             ax = d.xmat[env.model.jnt_bodyid[env.left_jnt]].reshape(3, 3) @ env.model.jnt_axis[env.left_jnt]
             a_l = parts["L"][1] @ ax / fl
             a_r = (parts["tip"][1] + parts["prox"][1]) @ ax / fr
@@ -365,11 +382,11 @@ class PPOScoopEnv(gymnasium.Env):
         actor += [self.pi_prev, ph, [t_left], self.edge_obs]
         actor = np.concatenate(actor)
         parts, tip_table = self.contact
-        pert = np.array([self._pert_norm(k) for k in (V2_KEYS if self.protocol == "v2" else V1_KEYS)])
+        pert = np.array([self._pert_norm(k) for k in (V1_KEYS if self.protocol == "v1" else V2_KEYS)])
         critic = np.concatenate([
             actor, d.qpos[:ARM_DOF], m["kp_true"], [m["hinge_true"]], env.true_gripper_force(),
             *[np.r_[parts[k][0], parts[k][1]] for k in ("L", "tip", "prox")], [tip_table],
-            [env.mt["under_s"], self.phi, float(d.flexvert_xpos[:, 2].min()) - self.z0_min],
+            [env.auditor.running()["under_s"] if self.audited else env.mt["under_s"], self.phi, float(d.flexvert_xpos[:, 2].min()) - self.z0_min],
             [float(v) for v in self.flags.values()], pert])
         return actor.astype(np.float32), critic.astype(np.float32)
 
@@ -383,7 +400,7 @@ class PPOScoopEnv(gymnasium.Env):
     def _pert_norm(self, k):
         p = self.env.perturb
         v = self.env.placement["aim_m"] if k == "aim" else p.get(k, NOMINAL[k])
-        lo, hi = (REALISTIC_V2 if self.protocol == "v2" else TRAIN)[k]
+        lo, hi = (TRAIN if self.protocol == "v1" else REALISTIC_V2)[k]
         return 0.0 if hi == lo else (2 * (v - lo) / (hi - lo) - 1)
 
     def _info(self, info=None):

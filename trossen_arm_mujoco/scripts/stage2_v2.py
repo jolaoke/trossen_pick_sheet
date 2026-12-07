@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import os
 
-os.environ["SCOOP_PROTOCOL"] = "v2"  # read by ppo_env in this process and every worker
+os.environ.setdefault("SCOOP_PROTOCOL", "v2")  # read by ppo_env in this process and every worker (v3 sets its own)
 os.environ["SCOOP_FORCE_SIGNAL"] = "effort"
 
 import argparse  # noqa: E402
@@ -42,7 +42,7 @@ import numpy as np  # noqa: E402
 from trossen_arm_mujoco.scripts import stage2 as s2  # noqa: E402
 from trossen_arm_mujoco.src import ppo_env  # noqa: E402
 
-assert ppo_env.PROTOCOL == "v2"
+assert ppo_env.PROTOCOL in ("v2", "v3")  # v3 (stage2_v3.py) reuses this module
 
 s2.OUT = s2.ROOT / "results" / "stage2_v2"
 s2.STAGE1 = s2.ROOT / "results" / "stage1_v2"
@@ -324,6 +324,7 @@ def cmd_check_dist(args):
 
 
 def main():
+    assert ppo_env.PROTOCOL == "v2" or s2.OUT.name != "stage2_v2", "SCOOP_PROTOCOL is set to v3: use stage2_v3.py"
     if len(sys.argv) > 1 and sys.argv[1] in ("check_zero", "check_dist", "train", "dagger"):
         p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
         sub = p.add_subparsers(dest="cmd", required=True)

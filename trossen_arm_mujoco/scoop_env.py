@@ -33,7 +33,9 @@ commands reach the servos ``latency`` control steps late.
 Episode: reset places the sheet with the task's randomization (shift along the edge, yaw,
 aiming error) and plans the task's reference trajectory (the scripted baseline). The episode
 lasts as long as the reference. Success needs all three of the task's checks: lifted, scooped,
-clamped. ``reference_action(t)`` returns the scripted setpoint, so the I0 baseline is
+clamped. With ``SCOOP_SUCCESS=audited`` (protocol v3) the checks and success come from the geometric
+audit (src/scoop_audit.py, headline scoring); the contact-force checks are kept in ``info["stored"]``.
+``reference_action(t)`` returns the scripted setpoint, so the I0 baseline is
 ``env.step(env.reference_action())``.
 
 Usage:
@@ -56,6 +58,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from trossen_arm_mujoco.src.scoop_audit import Auditor, headline
 from trossen_arm_mujoco.src.scoop_planner import PHASES, PlanParams, ScoopSim, placement, plan_scoop
 from trossen_arm_mujoco.src.scoop_task import DEFAULT_PATH, load_task
 from trossen_arm_mujoco.src.trajectory import DT as REF_DT
@@ -107,6 +110,9 @@ class ScoopEnv:
         # "effort": the servo's own output (actuator_force), like the real arm's effort reading
         self.force_signal = force_signal or os.environ.get("SCOOP_FORCE_SIGNAL", "error")
         assert self.force_signal in ("error", "effort"), self.force_signal
+        # "stored": the contact-force checks below; "audited": the geometric audit's headline labels
+        self.success_mode = os.environ.get("SCOOP_SUCCESS", "stored")
+        assert self.success_mode in ("stored", "audited"), self.success_mode
         self.ok = self.task.success
         self.sim = ScoopSim()
         self.model, self.data = self.sim.m, self.sim.d
@@ -153,6 +159,8 @@ class ScoopEnv:
         else:
             self.observation_space = (np.full(n_obs, -np.inf), np.full(n_obs, np.inf))
             self.action_space = (self.ctrl_lo.copy(), self.ctrl_hi.copy())
+        if self.success_mode == "audited":
+            self.auditor = Auditor(self)  # hooks _substep_metrics
 
     # ---------------------------------------------------------------------------------- reset
 
@@ -206,6 +214,8 @@ class ScoopEnv:
         self._sensed = None
         self.steps = 0
         self._reset_metrics()
+        if self.success_mode == "audited":
+            self.auditor.reset()
         return self._observation(), self._info()
 
     def _apply_perturbations(self, p):
@@ -309,6 +319,11 @@ class ScoopEnv:
         truncated = self.steps >= self.horizon
         if terminated or truncated:
             info.update(self._final())
+            if self.success_mode == "audited":
+                a = self.auditor.result()
+                info["stored"] = dict(success=info["success"], checks=info["checks"])
+                info["audit"] = a
+                info["success"], info["checks"] = headline(a, unstable=self.mt["unstable"])
         return self._observation(), self._reward(info), terminated, truncated, info
 
     def _substep_metrics(self):
