@@ -1,6 +1,6 @@
 # Stage 1, protocol v3: C0–C4 tuned and evaluated on the audited success
 
-**Branch:** `mj4` · **Protocol agreed:** 7 Dec 2026 · **Status:** plan, not yet run
+**Branch:** `mj4` · **Protocol agreed:** 7 Dec 2026 · **Status:** done, 8 Dec 2026
 **Builds on:** [Stage 1 v2](stage1_v2.md) (everything but the scoring) and its audit of the success checks
 **Code:** [`src/scoop_audit.py`](../trossen_arm_mujoco/src/scoop_audit.py) (the audit, now shared),
 [`scoop_env.py`](../trossen_arm_mujoco/scoop_env.py) (`SCOOP_SUCCESS=audited`),
@@ -77,13 +77,32 @@ the episodes where they disagree, and the range over the audit's 243 threshold s
 **The bar for Stage 2 v3:** the best controller on the audited test-set success; where intervals
 overlap, the paired test decides.
 
+## Results
+
+**C4 is the bar for Stage 2 v3: 395/400 = 98.8 %.**
+
+| Controller | Tuned gains | Audited | Stored | Strict | Audited over the 243 threshold settings |
+|---|---|---|---|---|---|
+| C0 | none | 64.2 % | 59.2 % | 47.0 % | 58.2–64.8 % |
+| C1 | K 2, λ 0.03 | 61.0 % | 62.7 % | 44.0 % | 53.0–64.8 % |
+| C2 | K_adm 8000, z, dead band 1.5 N, ω_n 15 | 63.2 % | 62.0 % | 43.8 % | 56.0–65.0 % |
+| C3 | F_n* 10 N, D 1000, start "close" | 96.5 % | 91.0 % | 72.8 % | 78.0–97.8 % |
+| **C4** | F_n* 12 N, press_frac 1, k_i 0 | **98.8 %** | 87.2 % | 82.5 % | 69.2–99.8 % |
+
+- C4 against C3, paired: 13 episodes only C4 succeeds on, 4 only C3, p = 0.049.
+- With k_i = 0, C4 uses no force feedback: it adds a fixed setpoint offset worth 12 N.
+- **The choice of C4 depends on the audit's depth threshold.** C4 is above C3 at 1.5 mm (default) and
+  2 mm, but at 1.25 mm C3 leads, 80.0 % to 69.2 %. C0–C2 are below C4 at all 243 settings.
+- The nominal check first ran before tuning, so C4 had untuned gains and failed it (0/20). Rerun with
+  the tuned gains, every controller passed. `v3_chain.sh` now tunes first.
+
 ## Commands
 
 ```bash
 S=trossen_arm_mujoco/scripts/stage1_v3.py
-.venv/bin/python $S check
 .venv/bin/python $S tune --ctrl C1
 .venv/bin/python $S tune --ctrl C2 C3 C4
+.venv/bin/python $S check  # after tuning: uses the tuned gains
 .venv/bin/python $S combined
 .venv/bin/python $S oat
 .venv/bin/python $S report

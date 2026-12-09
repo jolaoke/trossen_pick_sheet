@@ -1,0 +1,41 @@
+{
+ "git": "d702f92",
+ "results": {
+  "C0": {
+   "success": 100,
+   "episodes": 100,
+   "gains": {},
+   "grip_weaker_median_n": 0.10009457544046277
+  },
+  "C1": {
+   "success": 20,
+   "episodes": 20,
+   "gains": {},
+   "grip_weaker_median_n": 0.09999474733339733
+  },
+  "C2": {
+   "success": 20,
+   "episodes": 20,
+   "gains": {},
+   "grip_weaker_median_n": 0.09423864499077689
+  },
+  "C3": {
+   "success": 20,
+   "episodes": 20,
+   "gains": {},
+   "grip_weaker_median_n": 0.08152188389137528
+  },
+  "C4": {
+   "success": 0,
+   "episodes": 20,
+   "gains": {},
+   "grip_weaker_median_n": 0.0
+  },
+  "C0 mu_paper_table=0.4": {
+   "success": 20,
+   "episodes": 20,
+   "gains": {},
+   "grip_weaker_median_n": 0.08388547904755034
+  }
+ }
+}

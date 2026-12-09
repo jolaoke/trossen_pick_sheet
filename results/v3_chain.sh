@@ -10,7 +10,7 @@ set -o pipefail
 step() { echo "=== $(date '+%d %b %H:%M') $*"; }
 
 step "Stage 1 v3"
-$PY $S1 check && $PY $S1 tune --ctrl C1 && $PY $S1 tune --ctrl C2 C3 C4 && $PY $S1 combined && $PY $S1 oat \
+$PY $S1 tune --ctrl C1 && $PY $S1 tune --ctrl C2 C3 C4 && $PY $S1 check && $PY $S1 combined && $PY $S1 oat \
   && $PY $S1 report || { echo "Stage 1 v3 FAILED"; exit 1; }
 step "Stage 1 v3: done"
 

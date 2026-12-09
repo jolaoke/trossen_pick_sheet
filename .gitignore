@@ -20,4 +20,7 @@ results/stage2/bc/data.npz
 results/stage2_v2/**/ckpt_*
 results/stage2_v2/**/final.*
 results/stage2_v2/bc/data*.npz
+results/stage2_v3/**/ckpt_*
+results/stage2_v3/**/final.*
+results/stage2_v3/bc/data*.npz
 results/**/train.lock

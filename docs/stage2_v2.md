@@ -313,8 +313,8 @@ warm-start expert.
   - Under the stored checks E1 reaches 93.2 %, above C3, but E as a whole is significantly below C3
     (75 / 125, p = 0.0005).
   - E2 passes the stored checks in 149 episodes the audit fails. In 145 of them the audit finds the
-    sheet was not lifted: the policy reaches the stored lift check's 0.02 N grip without the sheet
-    coming up. E1 has 42 such episodes and E3 19, mostly unlifted (E1) or skewered (E3).
+    sheet only partly lifted: the policy keeps the stored lift check's 0.02 N grip while part of the
+    sheet still touches the table in the hold. E1 has 42 such episodes and E3 19, mostly partly lifted (E1) or skewered (E3).
   - So without a controller's structure, PPO exploits the stored checks rather than learning the
     grasp. A–D, which keep their base controller, have at most 9 such episodes per run (0 for A and B).
 - **Caveat: training used the stored checks.** The reward's scoop, clamp and success terms, and the

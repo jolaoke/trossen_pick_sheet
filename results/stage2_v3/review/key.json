@@ -1,0 +1,990 @@
+[
+{
+"i": 0,
+"run": "B2",
+"seed": 5300213,
+"audited": true,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 1,
+"run": "C2",
+"seed": 5300304,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 2,
+"run": "A3",
+"seed": 5300034,
+"audited": true,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 3,
+"run": "D2",
+"seed": 5300052,
+"audited": true,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 4,
+"run": "B1",
+"seed": 5300355,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 5,
+"run": "E2",
+"seed": 5300031,
+"audited": false,
+"stored": {
+"success": false,
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+{
+"i": 6,
+"run": "C1",
+"seed": 5300071,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": true
+}
+},
+{
+"i": 7,
+"run": "D2",
+"seed": 5300084,
+"audited": true,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 8,
+"run": "C3",
+"seed": 5300032,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 9,
+"run": "D3",
+"seed": 5300262,
+"audited": false,
+"stored": {
+"success": false,
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": false
+}
+},
+{
+"i": 10,
+"run": "E1",
+"seed": 5300315,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": false,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 11,
+"run": "D1",
+"seed": 5300171,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 12,
+"run": "D3",
+"seed": 5300203,
+"audited": false,
+"stored": {
+"success": false,
+"checks": {
+"lifted": false,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": false
+}
+},
+{
+"i": 13,
+"run": "A2",
+"seed": 5300167,
+"audited": false,
+"stored": {
+"success": false,
+"checks": {
+"lifted": false,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+{
+"i": 14,
+"run": "A3",
+"seed": 5300286,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 15,
+"run": "C2",
+"seed": 5300149,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 16,
+"run": "A1",
+"seed": 5300037,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 17,
+"run": "A2",
+"seed": 5300028,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 18,
+"run": "D3",
+"seed": 5300346,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 19,
+"run": "B1",
+"seed": 5300268,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 20,
+"run": "D3",
+"seed": 5300042,
+"audited": true,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 21,
+"run": "D3",
+"seed": 5300189,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 22,
+"run": "E3",
+"seed": 5300129,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 23,
+"run": "D3",
+"seed": 5300235,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 24,
+"run": "B1",
+"seed": 5300374,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 25,
+"run": "B3",
+"seed": 5300391,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 26,
+"run": "D1",
+"seed": 5300053,
+"audited": true,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 27,
+"run": "C2",
+"seed": 5300360,
+"audited": true,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 28,
+"run": "E3",
+"seed": 5300007,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 29,
+"run": "D3",
+"seed": 5300288,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": true
+}
+},
+{
+"i": 30,
+"run": "B3",
+"seed": 5300173,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 31,
+"run": "C1",
+"seed": 5300164,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 32,
+"run": "E2",
+"seed": 5300093,
+"audited": false,
+"stored": {
+"success": false,
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+{
+"i": 33,
+"run": "C3",
+"seed": 5300253,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 34,
+"run": "B1",
+"seed": 5300150,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 35,
+"run": "D3",
+"seed": 5300061,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 36,
+"run": "E1",
+"seed": 5300271,
+"audited": false,
+"stored": {
+"success": false,
+"checks": {
+"lifted": false,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+{
+"i": 37,
+"run": "E3",
+"seed": 5300046,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 38,
+"run": "E1",
+"seed": 5300332,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 39,
+"run": "B3",
+"seed": 5300187,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 40,
+"run": "C2",
+"seed": 5300300,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 41,
+"run": "A3",
+"seed": 5300357,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 42,
+"run": "E1",
+"seed": 5300108,
+"audited": false,
+"stored": {
+"success": false,
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+{
+"i": 43,
+"run": "E1",
+"seed": 5300082,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": false,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 44,
+"run": "D2",
+"seed": 5300091,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 45,
+"run": "B1",
+"seed": 5300084,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 46,
+"run": "E1",
+"seed": 5300294,
+"audited": false,
+"stored": {
+"success": false,
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+"checks": {
+"lifted": false,
+"scooped": false,
+"clamped": false
+}
+},
+{
+"i": 47,
+"run": "C2",
+"seed": 5300178,
+"audited": true,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 48,
+"run": "E3",
+"seed": 5300321,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 49,
+"run": "D3",
+"seed": 5300074,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": false,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 50,
+"run": "C1",
+"seed": 5300171,
+"audited": false,
+"stored": {
+"success": true,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+},
+{
+"i": 51,
+"run": "E1",
+"seed": 5300163,
+"audited": true,
+"stored": {
+"success": false,
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": false
+}
+},
+"checks": {
+"lifted": true,
+"scooped": true,
+"clamped": true
+}
+}
+]

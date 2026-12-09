@@ -1,0 +1,2196 @@
+{
+ "C1": {
+  "gains": {
+   "k": 2.0,
+   "lam": 0.03
+  },
+  "success": 0.676923076923077,
+  "episodes": 65,
+  "grip_n": 0.07677449201251055,
+  "rounds": [
+   [
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.06
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09946981113702048,
+     "peak_tip_table_n": 10.203572512564635
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.0979226519923982,
+     "peak_tip_table_n": 10.29068983426138
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.01
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09779834890631768,
+     "peak_tip_table_n": 10.371967829898077
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.003
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09744099536161292,
+     "peak_tip_table_n": 10.386815000639356
+    },
+    {
+     "gains": {
+      "k": 1.5,
+      "lam": 0.01
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.0958906038910313,
+     "peak_tip_table_n": 9.902429596309975
+    },
+    {
+     "gains": {
+      "k": 1.5,
+      "lam": 0.03
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09586189996733037,
+     "peak_tip_table_n": 9.856922353390534
+    },
+    {
+     "gains": {
+      "k": 1.5,
+      "lam": 0.003
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09584276473795131,
+     "peak_tip_table_n": 9.820349020590536
+    },
+    {
+     "gains": {
+      "k": 1.5,
+      "lam": 0.06
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.0956835293736174,
+     "peak_tip_table_n": 9.81159536501258
+    },
+    {
+     "gains": {
+      "k": 1.25,
+      "lam": 0.01
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09405480272826287,
+     "peak_tip_table_n": 9.153742122238183
+    },
+    {
+     "gains": {
+      "k": 1.25,
+      "lam": 0.003
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09400193743360188,
+     "peak_tip_table_n": 9.173596221670582
+    },
+    {
+     "gains": {
+      "k": 1.25,
+      "lam": 0.03
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09393911644189328,
+     "peak_tip_table_n": 9.22094456470068
+    },
+    {
+     "gains": {
+      "k": 1.25,
+      "lam": 0.06
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09388078157785901,
+     "peak_tip_table_n": 9.114270697479478
+    },
+    {
+     "gains": {
+      "k": 1.0,
+      "lam": 0.003
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.0938339427537709,
+     "peak_tip_table_n": 8.712709100224814
+    },
+    {
+     "gains": {
+      "k": 1.0,
+      "lam": 0.03
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09381673375805659,
+     "peak_tip_table_n": 8.67513839786067
+    },
+    {
+     "gains": {
+      "k": 1.0,
+      "lam": 0.01
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09378273033077993,
+     "peak_tip_table_n": 8.687197096261922
+    },
+    {
+     "gains": {
+      "k": 1.0,
+      "lam": 0.06
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09374640539369852,
+     "peak_tip_table_n": 8.356157400361614
+    },
+    {
+     "gains": {
+      "k": 0.75,
+      "lam": 0.03
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.0905430687227134,
+     "peak_tip_table_n": 8.059804426326624
+    },
+    {
+     "gains": {
+      "k": 0.75,
+      "lam": 0.01
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09040345727348129,
+     "peak_tip_table_n": 8.083206708234503
+    },
+    {
+     "gains": {
+      "k": 0.75,
+      "lam": 0.06
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09032643434344678,
+     "peak_tip_table_n": 8.097970364655648
+    },
+    {
+     "gains": {
+      "k": 0.75,
+      "lam": 0.003
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09014797379180935,
+     "peak_tip_table_n": 8.110340302459067
+    },
+    {
+     "gains": {
+      "k": 0.5,
+      "lam": 0.06
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.0777144503178635,
+     "peak_tip_table_n": 7.987934757317147
+    },
+    {
+     "gains": {
+      "k": 0.5,
+      "lam": 0.03
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.0748839007711837,
+     "peak_tip_table_n": 8.113262735201298
+    },
+    {
+     "gains": {
+      "k": 0.5,
+      "lam": 0.01
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.07484730846431867,
+     "peak_tip_table_n": 8.104986132969007
+    },
+    {
+     "gains": {
+      "k": 0.5,
+      "lam": 0.003
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.07175038169802045,
+     "peak_tip_table_n": 8.153995773881723
+    }
+   ],
+   [
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.003
+     },
+     "episodes": 15,
+     "success": 0.8666666666666667,
+     "grip_n": 0.09961821325878698,
+     "peak_tip_table_n": 10.583780758591098
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03
+     },
+     "episodes": 15,
+     "success": 0.8666666666666667,
+     "grip_n": 0.09623174427163304,
+     "peak_tip_table_n": 10.528953406502728
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.01
+     },
+     "episodes": 15,
+     "success": 0.8666666666666667,
+     "grip_n": 0.09113184818350942,
+     "peak_tip_table_n": 10.566213289359508
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.06
+     },
+     "episodes": 15,
+     "success": 0.8666666666666667,
+     "grip_n": 0.08841483613536524,
+     "peak_tip_table_n": 10.309859741426697
+    },
+    {
+     "gains": {
+      "k": 1.5,
+      "lam": 0.06
+     },
+     "episodes": 15,
+     "success": 0.8,
+     "grip_n": 0.08604892070854428,
+     "peak_tip_table_n": 9.50116546658514
+    },
+    {
+     "gains": {
+      "k": 1.5,
+      "lam": 0.03
+     },
+     "episodes": 15,
+     "success": 0.8,
+     "grip_n": 0.08568722054466278,
+     "peak_tip_table_n": 9.611713984535271
+    },
+    {
+     "gains": {
+      "k": 1.5,
+      "lam": 0.003
+     },
+     "episodes": 15,
+     "success": 0.8,
+     "grip_n": 0.08565640707325849,
+     "peak_tip_table_n": 9.647218970333048
+    },
+    {
+     "gains": {
+      "k": 1.5,
+      "lam": 0.01
+     },
+     "episodes": 15,
+     "success": 0.8,
+     "grip_n": 0.08485986442633552,
+     "peak_tip_table_n": 9.688020801892442
+    },
+    {
+     "gains": {
+      "k": 1.25,
+      "lam": 0.01
+     },
+     "episodes": 15,
+     "success": 0.8,
+     "grip_n": 0.07992280334475715,
+     "peak_tip_table_n": 9.137433049316574
+    },
+    {
+     "gains": {
+      "k": 1.25,
+      "lam": 0.003
+     },
+     "episodes": 15,
+     "success": 0.8,
+     "grip_n": 0.07986141238984107,
+     "peak_tip_table_n": 9.15832697831318
+    }
+   ],
+   [
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03
+     },
+     "episodes": 65,
+     "success": 0.676923076923077,
+     "grip_n": 0.07677449201251055,
+     "peak_tip_table_n": 10.668188910262304
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.01
+     },
+     "episodes": 65,
+     "success": 0.6615384615384615,
+     "grip_n": 0.07590598615202551,
+     "peak_tip_table_n": 10.740612674672768
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.003
+     },
+     "episodes": 65,
+     "success": 0.6615384615384615,
+     "grip_n": 0.07523856072685332,
+     "peak_tip_table_n": 10.758776341119574
+    }
+   ]
+  ],
+  "git": "d702f92"
+ },
+ "C2": {
+  "gains": {
+   "k": 2.0,
+   "lam": 0.03,
+   "stiff": 8000.0,
+   "axes": "z",
+   "db": 1.5,
+   "wn": 15.0
+  },
+  "success": 0.6615384615384615,
+  "episodes": 65,
+  "grip_n": 0.0681487674244972,
+  "rounds": [
+   [
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "xyz",
+      "db": 1.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.6,
+     "grip_n": 0.08059299751240347,
+     "peak_tip_table_n": 9.92765505267538
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "z",
+      "db": 1.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.6,
+     "grip_n": 0.08053068572250577,
+     "peak_tip_table_n": 9.927873459595716
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "xyz",
+      "db": 1.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.6,
+     "grip_n": 0.07527495742070611,
+     "peak_tip_table_n": 9.829604318370395
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "z",
+      "db": 1.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.6,
+     "grip_n": 0.0751705428908491,
+     "peak_tip_table_n": 9.830853541361218
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "z",
+      "db": 0.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.06603554428201655,
+     "peak_tip_table_n": 9.722919342622786
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "xyz",
+      "db": 0.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.06046100454508768,
+     "peak_tip_table_n": 9.713081139539103
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 2000.0,
+      "axes": "z",
+      "db": 0.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.05839509744537802,
+     "peak_tip_table_n": 8.953059350596227
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 2000.0,
+      "axes": "xyz",
+      "db": 0.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.05766537150906255,
+     "peak_tip_table_n": 8.927219755778708
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "xyz",
+      "db": 0.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.05758437663440007,
+     "peak_tip_table_n": 9.8438485636397
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "z",
+      "db": 0.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.05579855821473143,
+     "peak_tip_table_n": 9.847708722642182
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 2000.0,
+      "axes": "z",
+      "db": 1.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.05485058929262963,
+     "peak_tip_table_n": 9.313802139703864
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 2000.0,
+      "axes": "xyz",
+      "db": 1.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.05395369943301541,
+     "peak_tip_table_n": 9.312950547863924
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 500.0,
+      "axes": "z",
+      "db": 1.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.046744477959474964,
+     "peak_tip_table_n": 8.809618420536802
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 500.0,
+      "axes": "xyz",
+      "db": 1.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.04671078226993326,
+     "peak_tip_table_n": 8.809618420536802
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 2000.0,
+      "axes": "z",
+      "db": 1.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.2,
+     "grip_n": 0.04493669811435406,
+     "peak_tip_table_n": 9.647742363804813
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 2000.0,
+      "axes": "z",
+      "db": 0.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.2,
+     "grip_n": 0.04446044778612711,
+     "peak_tip_table_n": 9.39686838185961
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 2000.0,
+      "axes": "xyz",
+      "db": 0.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.2,
+     "grip_n": 0.04418143162913237,
+     "peak_tip_table_n": 9.37639802769722
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 2000.0,
+      "axes": "xyz",
+      "db": 1.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.2,
+     "grip_n": 0.04383693836541121,
+     "peak_tip_table_n": 9.646680703819474
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 500.0,
+      "axes": "xyz",
+      "db": 1.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.2,
+     "grip_n": 0.030749025203357337,
+     "peak_tip_table_n": 8.930295359552556
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 500.0,
+      "axes": "z",
+      "db": 1.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.2,
+     "grip_n": 0.030567793844373116,
+     "peak_tip_table_n": 8.931378833528699
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 500.0,
+      "axes": "z",
+      "db": 0.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.2,
+     "grip_n": 0.02641708406668276,
+     "peak_tip_table_n": 8.044744599620632
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 500.0,
+      "axes": "xyz",
+      "db": 0.5,
+      "wn": 15.0
+     },
+     "episodes": 5,
+     "success": 0.2,
+     "grip_n": 0.026409259947904655,
+     "peak_tip_table_n": 8.038880229434046
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 500.0,
+      "axes": "xyz",
+      "db": 0.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.003488259492450573,
+     "peak_tip_table_n": 8.615316817528825
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 500.0,
+      "axes": "z",
+      "db": 0.5,
+      "wn": 6.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.0034852171444605,
+     "peak_tip_table_n": 8.661210850842753
+    }
+   ],
+   [
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "z",
+      "db": 1.5,
+      "wn": 6.0
+     },
+     "episodes": 15,
+     "success": 0.6666666666666666,
+     "grip_n": 0.06854794629014217,
+     "peak_tip_table_n": 10.104063112923633
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "xyz",
+      "db": 1.5,
+      "wn": 6.0
+     },
+     "episodes": 15,
+     "success": 0.6666666666666666,
+     "grip_n": 0.0685210530598306,
+     "peak_tip_table_n": 10.103896058522869
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "z",
+      "db": 1.5,
+      "wn": 15.0
+     },
+     "episodes": 15,
+     "success": 0.6666666666666666,
+     "grip_n": 0.06629630884059598,
+     "peak_tip_table_n": 10.068306679098304
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "xyz",
+      "db": 1.5,
+      "wn": 15.0
+     },
+     "episodes": 15,
+     "success": 0.6666666666666666,
+     "grip_n": 0.06625266876551619,
+     "peak_tip_table_n": 10.067385846795565
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 2000.0,
+      "axes": "z",
+      "db": 0.5,
+      "wn": 15.0
+     },
+     "episodes": 15,
+     "success": 0.6666666666666666,
+     "grip_n": 0.0656970510062955,
+     "peak_tip_table_n": 9.604362264835679
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 2000.0,
+      "axes": "xyz",
+      "db": 0.5,
+      "wn": 15.0
+     },
+     "episodes": 15,
+     "success": 0.6666666666666666,
+     "grip_n": 0.0639843276284913,
+     "peak_tip_table_n": 9.579151018006872
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "z",
+      "db": 0.5,
+      "wn": 15.0
+     },
+     "episodes": 15,
+     "success": 0.6,
+     "grip_n": 0.06990485399623994,
+     "peak_tip_table_n": 9.9944288193055
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "xyz",
+      "db": 0.5,
+      "wn": 15.0
+     },
+     "episodes": 15,
+     "success": 0.6,
+     "grip_n": 0.06126969652939443,
+     "peak_tip_table_n": 9.987150654086776
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "xyz",
+      "db": 0.5,
+      "wn": 6.0
+     },
+     "episodes": 15,
+     "success": 0.6,
+     "grip_n": 0.060911189675077235,
+     "peak_tip_table_n": 10.06617798011
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "z",
+      "db": 0.5,
+      "wn": 6.0
+     },
+     "episodes": 15,
+     "success": 0.6,
+     "grip_n": 0.05991291124069788,
+     "peak_tip_table_n": 10.070242956322518
+    }
+   ],
+   [
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "z",
+      "db": 1.5,
+      "wn": 15.0
+     },
+     "episodes": 65,
+     "success": 0.6615384615384615,
+     "grip_n": 0.0681487674244972,
+     "peak_tip_table_n": 10.284198299031766
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "xyz",
+      "db": 1.5,
+      "wn": 6.0
+     },
+     "episodes": 65,
+     "success": 0.6461538461538462,
+     "grip_n": 0.06775435556226585,
+     "peak_tip_table_n": 10.331724847640997
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "stiff": 8000.0,
+      "axes": "z",
+      "db": 1.5,
+      "wn": 6.0
+     },
+     "episodes": 65,
+     "success": 0.6461538461538462,
+     "grip_n": 0.06693894411531473,
+     "peak_tip_table_n": 10.332051010511652
+    }
+   ]
+  ],
+  "git": "d702f92"
+ },
+ "C3": {
+  "gains": {
+   "k": 2.0,
+   "lam": 0.03,
+   "f_n": 10.0,
+   "damping": 1000.0,
+   "start": "close"
+  },
+  "success": 0.9846153846153847,
+  "episodes": 65,
+  "grip_n": 0.10524776111493951,
+  "rounds": [
+   [
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 12.0,
+      "damping": 300.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.11637131892386685,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 8.0,
+      "damping": 300.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.10795108342930015,
+     "peak_tip_table_n": 13.889349505029523
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 1000.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.1072363319201928,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 6.0,
+      "damping": 100.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.10336889054124154,
+     "peak_tip_table_n": 16.55500499973123
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 8.0,
+      "damping": 1000.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.10324208528246304,
+     "peak_tip_table_n": 11.021911843541044
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 100.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09862973453932511,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 12.0,
+      "damping": 300.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.0981589433242028,
+     "peak_tip_table_n": 15.547632474515556
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 8.0,
+      "damping": 100.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09739738094180936,
+     "peak_tip_table_n": 19.469573844582747
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 100.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09617461313012705,
+     "peak_tip_table_n": 20.97037193740183
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 300.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09577723766404643,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 12.0,
+      "damping": 100.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.0945064619338917,
+     "peak_tip_table_n": 21.406581478576335
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 6.0,
+      "damping": 1000.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.0936554669421476,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 8.0,
+      "damping": 100.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09326338065013125,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 6.0,
+      "damping": 300.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09303671369813164,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 12.0,
+      "damping": 100.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09293491986126354,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 300.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09268115722591982,
+     "peak_tip_table_n": 15.051966927495414
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 8.0,
+      "damping": 300.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.09182590269590926,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 8.0,
+      "damping": 1000.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.0911920505062594,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 6.0,
+      "damping": 100.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.08972310465775425,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 1000.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.12062416307408363,
+     "peak_tip_table_n": 11.244847051531176
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 12.0,
+      "damping": 1000.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.11638243354589403,
+     "peak_tip_table_n": 11.633877675081187
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 12.0,
+      "damping": 1000.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.10491567174060437,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 6.0,
+      "damping": 1000.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.08563156056777585,
+     "peak_tip_table_n": 10.983753730852126
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 4.0,
+      "damping": 1000.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.08466265501014411,
+     "peak_tip_table_n": 10.506362013082247
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 2.0,
+      "damping": 1000.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.08450206485548274,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 4.0,
+      "damping": 1000.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.08430594917154088,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 4.0,
+      "damping": 300.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.08325411163621745,
+     "peak_tip_table_n": 11.573972958150708
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 2.0,
+      "damping": 300.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.0801266282037634,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 2.0,
+      "damping": 100.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.08007620783881098,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 4.0,
+      "damping": 100.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.07995168802256679,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 4.0,
+      "damping": 100.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.07969781557330047,
+     "peak_tip_table_n": 14.571874377215583
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 4.0,
+      "damping": 300.0,
+      "start": "close"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.07921637842476552,
+     "peak_tip_table_n": 10.282278078543547
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 6.0,
+      "damping": 300.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.07384249002084058,
+     "peak_tip_table_n": 11.799721770711864
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 2.0,
+      "damping": 1000.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 0.6,
+     "grip_n": 0.06725648337915406,
+     "peak_tip_table_n": 9.886052872612161
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 2.0,
+      "damping": 100.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.05453086920367691,
+     "peak_tip_table_n": 10.621721543024956
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 2.0,
+      "damping": 300.0,
+      "start": "descend"
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.03830569589428052,
+     "peak_tip_table_n": 9.816523433657506
+    }
+   ],
+   [
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 12.0,
+      "damping": 300.0,
+      "start": "close"
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.10791321151329601,
+     "peak_tip_table_n": 9.927869537990452
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 1000.0,
+      "start": "close"
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.10741017153289317,
+     "peak_tip_table_n": 9.927869537990452
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 8.0,
+      "damping": 1000.0,
+      "start": "descend"
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.10600823043261658,
+     "peak_tip_table_n": 10.784110640559225
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 8.0,
+      "damping": 300.0,
+      "start": "descend"
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.10227135722980497,
+     "peak_tip_table_n": 13.604633971737709
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 6.0,
+      "damping": 100.0,
+      "start": "descend"
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.10068708017237335,
+     "peak_tip_table_n": 16.491969527290223
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 12.0,
+      "damping": 300.0,
+      "start": "descend"
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.09971581448347085,
+     "peak_tip_table_n": 15.486794435050465
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 100.0,
+      "start": "descend"
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.09898255589511953,
+     "peak_tip_table_n": 19.14269214108854
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 8.0,
+      "damping": 100.0,
+      "start": "descend"
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.09837300204692381,
+     "peak_tip_table_n": 17.837834168778393
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 100.0,
+      "start": "close"
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.09804023479420694,
+     "peak_tip_table_n": 9.927869537990452
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 300.0,
+      "start": "close"
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.09565815148164711,
+     "peak_tip_table_n": 9.927869537990452
+    }
+   ],
+   [
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 10.0,
+      "damping": 1000.0,
+      "start": "close"
+     },
+     "episodes": 65,
+     "success": 0.9846153846153847,
+     "grip_n": 0.10524776111493951,
+     "peak_tip_table_n": 10.260810308154046
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 12.0,
+      "damping": 300.0,
+      "start": "close"
+     },
+     "episodes": 65,
+     "success": 0.9846153846153847,
+     "grip_n": 0.10311386504339069,
+     "peak_tip_table_n": 10.260810308154046
+    },
+    {
+     "gains": {
+      "k": 2.0,
+      "lam": 0.03,
+      "f_n": 8.0,
+      "damping": 1000.0,
+      "start": "descend"
+     },
+     "episodes": 65,
+     "success": 0.9692307692307692,
+     "grip_n": 0.09889296298082023,
+     "peak_tip_table_n": 11.142556363136057
+    }
+   ]
+  ],
+  "git": "d702f92"
+ },
+ "C4": {
+  "gains": {
+   "lam": 0.03,
+   "f_n": 12.0,
+   "press_frac": 1.0,
+   "ki": 0.0
+  },
+  "success": 0.9846153846153847,
+  "episodes": 65,
+  "grip_n": 0.12203941698919275,
+  "rounds": [
+   [
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 4.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.128519906673038,
+     "peak_tip_table_n": 9.389873406818177
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 8.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.11712570544988363,
+     "peak_tip_table_n": 10.243047763749644
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 6.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.11587917311052694,
+     "peak_tip_table_n": 9.822439438292523
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 12.0,
+      "press_frac": 1.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.11522476495851734,
+     "peak_tip_table_n": 11.47377521649677
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 12.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.1125542314617547,
+     "peak_tip_table_n": 10.98920989674759
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 8.0,
+      "press_frac": 1.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.11232194381989088,
+     "peak_tip_table_n": 11.017012123159102
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 10.0,
+      "press_frac": 1.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.11217569444322542,
+     "peak_tip_table_n": 11.74734385051878
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 10.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.11133074201274366,
+     "peak_tip_table_n": 10.64828414636386
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 10.0,
+      "press_frac": 0.5,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.110686901064566,
+     "peak_tip_table_n": 8.839622935852367
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 8.0,
+      "press_frac": 0.5,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.11033297449986823,
+     "peak_tip_table_n": 9.198606007217677
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 10.0,
+      "press_frac": 0.5,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.11028497686947922,
+     "peak_tip_table_n": 9.77369728793782
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 12.0,
+      "press_frac": 0.5,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.11025510609671667,
+     "peak_tip_table_n": 9.051579470117051
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 12.0,
+      "press_frac": 0.5,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.10976108714386945,
+     "peak_tip_table_n": 9.52981488506749
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 4.0,
+      "press_frac": 1.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.10784823972496127,
+     "peak_tip_table_n": 9.757244985462469
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 6.0,
+      "press_frac": 0.5,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.10420154836699418,
+     "peak_tip_table_n": 8.739694160466271
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 6.0,
+      "press_frac": 1.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.10204506411881606,
+     "peak_tip_table_n": 10.389516178518878
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 2.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 1.0,
+     "grip_n": 0.08778766623557328,
+     "peak_tip_table_n": 9.10118791018775
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 4.0,
+      "press_frac": 0.5,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.09631351837209692,
+     "peak_tip_table_n": 8.60145083045733
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 8.0,
+      "press_frac": 0.5,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.09527988985851601,
+     "peak_tip_table_n": 8.493393496836035
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 8.0,
+      "press_frac": 0.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.08412397793253153,
+     "peak_tip_table_n": 8.191422358738484
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 10.0,
+      "press_frac": 0.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.08389556579954217,
+     "peak_tip_table_n": 8.341599531827168
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 12.0,
+      "press_frac": 0.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.08383730908879986,
+     "peak_tip_table_n": 8.027435362007205
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 2.0,
+      "press_frac": 1.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 0.8,
+     "grip_n": 0.07622191033958287,
+     "peak_tip_table_n": 9.073263010388574
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 6.0,
+      "press_frac": 0.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 0.6,
+     "grip_n": 0.05996976186054,
+     "peak_tip_table_n": 7.197471792215765
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 6.0,
+      "press_frac": 0.5,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.04087113105198108,
+     "peak_tip_table_n": 8.428938672223111
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 4.0,
+      "press_frac": 0.5,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 0.4,
+     "grip_n": 0.03668888081071268,
+     "peak_tip_table_n": 8.065094603185077
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 12.0,
+      "press_frac": 0.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 0.2,
+     "grip_n": 0.020259201087111805,
+     "peak_tip_table_n": 7.810481723462106
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 10.0,
+      "press_frac": 0.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.007473722100174993,
+     "peak_tip_table_n": 7.543281368797684
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 8.0,
+      "press_frac": 0.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.007460352404127374,
+     "peak_tip_table_n": 8.20532683226126
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 2.0,
+      "press_frac": 0.5,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.00027185888547692435,
+     "peak_tip_table_n": 7.5471588497076025
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 2.0,
+      "press_frac": 0.5,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.00022634626431207032,
+     "peak_tip_table_n": 7.570912205401098
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 2.0,
+      "press_frac": 0.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.0,
+     "peak_tip_table_n": 5.508203192995019
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 2.0,
+      "press_frac": 0.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.0,
+     "peak_tip_table_n": 6.0551770828486315
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 4.0,
+      "press_frac": 0.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.0,
+     "peak_tip_table_n": 6.462625844494579
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 6.0,
+      "press_frac": 0.0,
+      "ki": 0.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.0,
+     "peak_tip_table_n": 6.628428942876266
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 4.0,
+      "press_frac": 0.0,
+      "ki": 2.0
+     },
+     "episodes": 5,
+     "success": 0.0,
+     "grip_n": 0.0,
+     "peak_tip_table_n": 7.190333381844864
+    }
+   ],
+   [
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 12.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.12588810387812235,
+     "peak_tip_table_n": 10.699492698828937
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 8.0,
+      "press_frac": 1.0,
+      "ki": 2.0
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.1238048124744507,
+     "peak_tip_table_n": 10.92575729348539
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 4.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.12103024429310329,
+     "peak_tip_table_n": 9.597892926746356
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 6.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.12047978947428589,
+     "peak_tip_table_n": 10.015607897272139
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 8.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.11633870176123202,
+     "peak_tip_table_n": 10.260740143081255
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 8.0,
+      "press_frac": 0.5,
+      "ki": 2.0
+     },
+     "episodes": 15,
+     "success": 1.0,
+     "grip_n": 0.11555949005486313,
+     "peak_tip_table_n": 9.47523558312105
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 10.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 15,
+     "success": 0.9333333333333333,
+     "grip_n": 0.12972924911198952,
+     "peak_tip_table_n": 10.635346496505717
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 10.0,
+      "press_frac": 1.0,
+      "ki": 2.0
+     },
+     "episodes": 15,
+     "success": 0.9333333333333333,
+     "grip_n": 0.12858055630591775,
+     "peak_tip_table_n": 11.341263347457346
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 12.0,
+      "press_frac": 1.0,
+      "ki": 2.0
+     },
+     "episodes": 15,
+     "success": 0.9333333333333333,
+     "grip_n": 0.12343943691095562,
+     "peak_tip_table_n": 11.151467844106422
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 10.0,
+      "press_frac": 0.5,
+      "ki": 0.0
+     },
+     "episodes": 15,
+     "success": 0.9333333333333333,
+     "grip_n": 0.10970039029783527,
+     "peak_tip_table_n": 8.885652201377274
+    }
+   ],
+   [
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 12.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 65,
+     "success": 0.9846153846153847,
+     "grip_n": 0.12203941698919275,
+     "peak_tip_table_n": 10.752880681759175
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 8.0,
+      "press_frac": 1.0,
+      "ki": 2.0
+     },
+     "episodes": 65,
+     "success": 0.9846153846153847,
+     "grip_n": 0.11893238828946852,
+     "peak_tip_table_n": 10.961705861913222
+    },
+    {
+     "gains": {
+      "lam": 0.03,
+      "f_n": 4.0,
+      "press_frac": 1.0,
+      "ki": 0.0
+     },
+     "episodes": 65,
+     "success": 0.9538461538461539,
+     "grip_n": 0.11928464434908337,
+     "peak_tip_table_n": 9.449878330326207
+    }
+   ]
+  ],
+  "git": "d702f92"
+ }
+}
