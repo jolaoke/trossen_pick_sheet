@@ -65,13 +65,15 @@ def _episode(job):
         n += 1
         if term or trunc:
             break
-    m = info["metrics"]
-    return dict(seed=job["seed"], perturb=job["perturb"], success=bool(info["success"]), ret=ret, steps=n,
-                terminated=bool(term), terms=info["episode_terms"], flags=info["episode_flags"],
-                checks=info["checks"], stored=info["stored"], audit=info["audit"],
-                metrics={k: m[k] for k in ["hold_min_grip_n", "under_s", "along", "nonfinger_table_s",
-                                           "self_collision_s", "peak_tip_table_n", "min_sigma_m",
-                                           "near_joint_limit_s", "saturated_s", "peak_action_rate_rad_s"]})
+    row = dict(seed=job["seed"], perturb=job["perturb"], success=bool(info["success"]), ret=ret, steps=n,
+               terminated=bool(term), terms=info["episode_terms"], flags=info["episode_flags"])
+    if "metrics" in info:  # absent when the episode ended early (crash or drop): a failure on every scoring
+        m = info["metrics"]
+        row.update(checks=info["checks"], stored=info["stored"], audit=info["audit"])
+        row["metrics"] = {k: m[k] for k in ["hold_min_grip_n", "under_s", "along", "nonfinger_table_s",
+                                            "self_collision_s", "peak_tip_table_n", "min_sigma_m",
+                                            "near_joint_limit_s", "saturated_s", "peak_action_rate_rad_s"]}
+    return row
 
 
 def run_eval(run, which, jobs, path, workers):
