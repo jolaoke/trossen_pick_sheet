@@ -68,7 +68,6 @@ def slide_table():
     f = LAB["audited"]
     action = {"A": "joint residual on C0", "B": "joint residual on C4", "C": "joint residual on C3",
               "D": "Cartesian residual on C1", "E": "full setpoints, no controller"}
-    name = {"A": "P0", "B": "P1", "C": "P2", "D": "P3", "E": "P4"}  # slide names
     bar = "C4"
     bar_rate = sum(f(r) for r in ctrl[bar].values()) / len(ctrl[bar])
     head = ["Policy", "Action", "Base alone", "Seed 1", "Seed 2", "Seed 3", "Pooled (95 % CI)",
@@ -82,7 +81,7 @@ def slide_table():
         lo, hi = wilson(k, n)
         x, y, _ = mcnemar(pol, [f(ctrl[b][s]) for _ in rs for s in seeds])
         base = sum(f(ctrl[b][s]) for s in seeds) / len(seeds)
-        cells.append([name[combo], action[combo], f"{b}  {100 * base:.1f} %"]
+        cells.append([combo, action[combo], f"{b}  {100 * base:.1f} %"]
                      + [f"{100 * sum(f(r[s]) for s in seeds) / len(seeds):.1f} %" for r in rs]
                      + [f"{100 * k / n:.1f} %  ({100 * lo:.1f}–{100 * hi:.1f})", f"{x} / {y}", k / n])
     cells = [c[:-1] for c in sorted(cells, key=lambda c: -c[-1])]  # highest pooled success first

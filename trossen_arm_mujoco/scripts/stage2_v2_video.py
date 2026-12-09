@@ -1,4 +1,4 @@
-"""Stage 2 v2: a video of a successful test-set episode of the best PPO combination (P1 = B, residual on C4).
+"""Stage 2 v2: a video of a successful test-set episode of the best PPO combination (B, residual on C4).
 
 The episode is one the run succeeds on under every scoring (stored, audited and strict), with the
 perturbations closest (range-normalised) to the median of the 400 test episodes, so it shows typical
@@ -31,8 +31,8 @@ from trossen_arm_mujoco.src.ppo_env import REALISTIC_V2, PPOScoopEnv  # noqa: E4
 from trossen_arm_mujoco.src.scoop_planner import PHASES  # noqa: E402
 
 OUT = v1.s1.FIG.parent / "stage2_v2" / "videos"
-NAME = {"A": "P0 joint residual on C0", "B": "P1 joint residual on C4", "C": "P2 joint residual on C3",
-        "D": "P3 Cartesian residual on C1", "E": "P4 direct joint setpoints"}
+NAME = {"A": "A: joint residual on C0", "B": "B: joint residual on C4", "C": "C: joint residual on C3",
+        "D": "D: Cartesian residual on C1", "E": "E: direct joint setpoints"}
 
 
 def pick(run):
@@ -112,7 +112,7 @@ def main():
     run = ap.parse_args().run
     OUT.mkdir(parents=True, exist_ok=True)
     row, n_ok = pick(run)
-    path = OUT / f"{NAME[run[0]].split()[0]}_{run}_success_seed{row['seed']}.mp4"
+    path = OUT / f"{run}_success_seed{row['seed']}.mp4"
     render(run, row, n_ok, path)
     print(f"{run}: test seed {row['seed']} ({n_ok}/400 succeed under every scoring) -> {path}", flush=True)
 

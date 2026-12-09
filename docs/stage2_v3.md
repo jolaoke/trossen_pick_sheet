@@ -9,11 +9,9 @@
 **Data:** `results/stage2_v3/`
 
 Stage 2 v2 trained the policies on the contact-force checks (reward, validation, checkpoint choice)
-and scored them with the geometric audit only afterwards. One policy (E2, "P4") learned to pass the
-stored lift check without lifting the sheet. **v3 trains, selects and evaluates every policy on the
+and scored them with the geometric audit only afterwards. One policy (E2) learned to pass the
+stored lift check with the sheet only partly lifted. **v3 trains, selects and evaluates every policy on the
 audit's headline success**, the same scoring Stage 1 v3 tunes the controllers and sets the bar with.
-
-Slide names: P0 = A, P1 = B, P2 = C, P3 = D, P4 = E.
 
 ## Plan
 
